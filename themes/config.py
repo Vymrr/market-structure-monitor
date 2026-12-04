@@ -49,6 +49,18 @@ NEAR_BAND_PCT = 3.0
 # Daily return windows (sessions, not calendar days).
 RET_1M_SESSIONS = 21
 
+# Sub-stage (early / mid / late) rule-of-thumb guides, not tested signals.
+# Stage 2 / 4: weeks since the 30-week average turned up / down.
+SUBSTAGE_EARLY_WEEKS = 10
+SUBSTAGE_LATE_WEEKS = 30
+SUBSTAGE_NEAR_PCT = 10.0
+SUBSTAGE_EXTENDED_PCT = 25.0
+# Flattening: 4-week SMA slope vs this longer window.
+SUBSTAGE_SLOPE_LONG_WEEKS = 13
+SUBSTAGE_FLAT_RATIO = 1.0 / 3.0
+# Stage 1 / 3: weeks the average has been flat.
+SUBSTAGE_BASE_EARLY_WEEKS = 8
+
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 YAHOO_RANGE = "2y"
 USER_AGENT = (

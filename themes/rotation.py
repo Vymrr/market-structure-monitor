@@ -9,7 +9,7 @@ from typing import Any
 
 try:
     from .data import weekly_from_daily
-    from .stages import ThemeSnapshot, snapshot_for
+    from .stages import ThemeSnapshot, canonical_stage, snapshot_for
 except ImportError:
     from data import weekly_from_daily
     from stages import ThemeSnapshot, snapshot_for
@@ -28,7 +28,7 @@ STAGE_SHORT = {
     "Stage 2 attempt (unconfirmed)": "Stage 2 attempt",
     "Stage 3": "Stage 3",
     "Stage 1": "Stage 1",
-    "Stage 4 (early)": "Early Stage 4",
+    "Stage 4 (early)": "Stage 4",
     "Stage 4": "Stage 4",
 }
 
@@ -114,6 +114,10 @@ def history_record(
             "theme": s.theme,
             "stage": s.stage,
             "stage_short": s.stage_short,
+            "sub_stage": s.sub_stage,
+            "stage_weeks": s.stage_weeks,
+            "sub_stage": s.sub_stage,
+            "stage_weeks": s.stage_weeks,
             "ret_1d": s.ret_1d,
             "ret_5d": s.ret_5d,
             "ret_1m": s.ret_1m,
@@ -197,6 +201,8 @@ def _index_by_symbol(record: dict[str, Any] | None) -> dict[str, dict]:
 
 
 def _stage_direction(prev: str | None, now: str) -> str | None:
+    prev = canonical_stage(prev) if prev else prev
+    now = canonical_stage(now)
     if not prev or prev == now:
         return None
     a = STAGE_QUALITY.get(prev)
@@ -235,6 +241,8 @@ def compare_rotation(
             "symbol": row["symbol"],
             "theme": row["theme"],
             "stage": row["stage"],
+            "sub_stage": row.get("sub_stage"),
+            "stage_weeks": row.get("stage_weeks"),
             "stage_prev": stage_prev,
             "rank": rank,
             "rank_prev": rank_prev,
@@ -285,6 +293,8 @@ def compare_rotation(
                 "symbol": row["symbol"],
                 "theme": row.get("theme"),
                 "stage": row.get("stage"),
+                "sub_stage": row.get("sub_stage"),
+                "stage_weeks": row.get("stage_weeks"),
                 "ret_1d": ret,
                 "ret_5d": row.get("ret_5d"),
                 "ret_1m": row.get("ret_1m"),

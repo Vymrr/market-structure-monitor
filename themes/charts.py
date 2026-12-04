@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from matplotlib.font_manager import FontProperties, fontManager
 
+from .stages import format_stage_phrase, format_stage_pill
 from .config import (
     CHART_DPI,
     CHART_H_IN,
@@ -47,7 +48,7 @@ STAGE_STYLE = {
     },
     "Stage 3": {"fg": "#2A2100", "bg": AMBER, "edge": AMBER, "tag": "S3", "label": "Stage 3"},
     "Stage 4": {"fg": "#3A0B0B", "bg": RED, "edge": RED, "tag": "S4", "label": "Stage 4"},
-    "Stage 4 (early)": {"fg": "#3A0B0B", "bg": RED, "edge": RED, "tag": "S4e", "label": "Early Stage 4"},
+    "Stage 4 (early)": {"fg": "#3A0B0B", "bg": RED, "edge": RED, "tag": "S4", "label": "Stage 4"},
     "Stage 1": {"fg": "#101318", "bg": GREY, "edge": GREY, "tag": "S1", "label": "Stage 1"},
     "Unclassified": {"fg": "#101318", "bg": GREY, "edge": GREY, "tag": "?", "label": "Unclassified"},
 }
@@ -196,6 +197,23 @@ def _footer(fig) -> None:
     )
 
 
+
+
+def _stage_badge_text(snap) -> str:
+    sub = getattr(snap, "sub_stage", None)
+    if sub:
+        return format_stage_pill(snap.stage, sub)
+    st = STAGE_STYLE.get(snap.stage)
+    return st["tag"] if st else (snap.stage_short or "?")
+
+
+def _stage_caption_prefix(snap) -> str:
+    sub = getattr(snap, "sub_stage", None)
+    weeks = getattr(snap, "stage_weeks", None)
+    if sub:
+        return format_stage_phrase(snap.stage, sub, weeks) + ". "
+    return ""
+
 def _badge(fig, x, y, text, fg, bg, fontsize=PT_MIN, ha="center") -> None:
     fig.text(
         x,
@@ -237,7 +255,7 @@ def stage_pages(themes: list[ThemeSnapshot]) -> list[tuple[str, list[ThemeSnapsh
     band_titles = {
         ("Stage 2", "Stage 2 attempt (unconfirmed)"): "Stage 2 and attempts",
         ("Stage 3", "Stage 1"): "Stage 3 and Stage 1",
-        ("Stage 4 (early)",): "Early Stage 4",
+        ("Stage 4 (early)",): "Stage 4",
         ("Stage 4",): "Stage 4",
     }
     pages: list[tuple[str, list[ThemeSnapshot]]] = []
@@ -331,7 +349,7 @@ def _draw_returns_page(
             zorder=4,
         )
         # Badge at the right of the name row, clear of the value column.
-        _badge(fig, 0.94, name_y - 0.016, st["tag"], st["fg"], st["bg"], fontsize=PT_MIN, ha="right")
+        _badge(fig, 0.94, name_y - 0.016, _stage_badge_text(snap), st["fg"], st["bg"], fontsize=PT_MIN, ha="right")
         val_color = BAR_POS if snap.ret_1m >= 0 else BAR_NEG
         val_y = y_bar + bar_h * 0.55
         fig.text(
@@ -455,7 +473,7 @@ def _draw_stage_page(
             fig,
             0.94,
             title_top - 0.028,
-            st["label"],
+            _stage_badge_text(snap),
             st["fg"],
             st["bg"],
             fontsize=PT_MIN,
@@ -471,7 +489,7 @@ def _draw_stage_page(
             va="top",
             clip_on=False,
         )
-        cap = f"Close {snap.weekly_close:.2f} vs 30-week avg {snap.sma_30w:.2f}"
+        cap = f"{_stage_caption_prefix(snap)}Close {snap.weekly_close:.2f} vs 30-week avg {snap.sma_30w:.2f}"
         fig.text(
             0.06,
             title_bottom + 0.004,
@@ -697,7 +715,7 @@ def draw_rotation(comparison: dict, path: Path, title: str = "Rotation") -> None
             fig,
             0.94,
             y_of(top + 0.33),
-            st["label"],
+            format_stage_pill(rec.get("stage") or "", rec.get("sub_stage")),
             st["fg"],
             st["bg"],
             fontsize=PT_MIN,

@@ -23,7 +23,9 @@
       "slope_label": "rising",
       "dist_pct": 17.11412981960041,
       "stage": "Stage 2",
-      "stage_short": "S2",
+      "stage_short": "S2 \u00b7 Late",
+      "sub_stage": "late",
+      "stage_weeks": 30,
       "note": "Price is above a rising 30-week average."
     },
     {
@@ -47,7 +49,9 @@
       "slope_label": "rising",
       "dist_pct": 9.077895175007967,
       "stage": "Stage 2",
-      "stage_short": "S2",
+      "stage_short": "S2 \u00b7 Late",
+      "sub_stage": "late",
+      "stage_weeks": 66,
       "note": "Price is above a rising 30-week average."
     },
     {
@@ -71,7 +75,9 @@
       "slope_label": "falling",
       "dist_pct": -4.3177213602415225,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 7,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -95,7 +101,9 @@
       "slope_label": "falling",
       "dist_pct": -1.665872519075573,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Late",
+      "sub_stage": "late",
+      "stage_weeks": 14,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -118,8 +126,10 @@
       "prior_slope_pct": 5.941701536750998,
       "slope_label": "falling",
       "dist_pct": -8.44712936178854,
-      "stage": "Stage 4 (early)",
-      "stage_short": "S4e",
+      "stage": "Stage 4",
+      "stage_short": "S4 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 3,
       "note": "Price is below a 30-week average that has only just started falling after a prior advance."
     },
     {
@@ -143,7 +153,9 @@
       "slope_label": "falling",
       "dist_pct": -11.052446237057378,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 16,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -167,7 +179,9 @@
       "slope_label": "falling",
       "dist_pct": -23.231049072458443,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 24,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -191,7 +205,9 @@
       "slope_label": "falling",
       "dist_pct": -21.886376296921274,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 16,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -214,8 +230,10 @@
       "prior_slope_pct": 8.213930862490649,
       "slope_label": "falling",
       "dist_pct": -15.903578613347547,
-      "stage": "Stage 4 (early)",
-      "stage_short": "S4e",
+      "stage": "Stage 4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 3,
       "note": "Price is below a 30-week average that has only just started falling after a prior advance."
     },
     {
@@ -239,7 +257,9 @@
       "slope_label": "falling",
       "dist_pct": -7.282087180319596,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 6,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -263,7 +283,9 @@
       "slope_label": "falling",
       "dist_pct": -18.91815852469535,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 9,
       "note": "Price is below a falling 30-week average."
     },
     {
@@ -286,8 +308,10 @@
       "prior_slope_pct": 6.706954454836378,
       "slope_label": "flat",
       "dist_pct": -6.582263926183329,
-      "stage": "Stage 4 (early)",
-      "stage_short": "S4e",
+      "stage": "Stage 4",
+      "stage_short": "S4 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 3,
       "note": "Price has broken meaningfully below a flattening 30-week average after an advance."
     },
     {
@@ -312,6 +336,8 @@
       "dist_pct": 2.917246711486632,
       "stage": "Stage 2 attempt (unconfirmed)",
       "stage_short": "S2?",
+      "sub_stage": null,
+      "stage_weeks": null,
       "note": "Price closed back above the 30-week average this week after sitting below it last week. Not yet a confirmed Stage 2."
     },
     {
@@ -335,7 +361,9 @@
       "slope_label": "falling",
       "dist_pct": -10.839705240561448,
       "stage": "Stage 4",
-      "stage_short": "S4",
+      "stage_short": "S4 \u00b7 Mid",
+      "sub_stage": "mid",
+      "stage_weeks": 6,
       "note": "Price is below a falling 30-week average."
     }
   ],
@@ -361,7 +389,9 @@
       "slope_label": "flat",
       "dist_pct": -1.668218301436486,
       "stage": "Stage 3",
-      "stage_short": "S3",
+      "stage_short": "S3 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 2,
       "note": "The 30-week average has flattened after an advance, and price is chopping around it."
     },
     {
@@ -384,8 +414,10 @@
       "prior_slope_pct": 4.812025505546447,
       "slope_label": "flat",
       "dist_pct": -4.886926145352922,
-      "stage": "Stage 4 (early)",
-      "stage_short": "S4e",
+      "stage": "Stage 4",
+      "stage_short": "S4 \u00b7 Early",
+      "sub_stage": "early",
+      "stage_weeks": 3,
       "note": "Price has broken meaningfully below a flattening 30-week average after an advance."
     }
   ],

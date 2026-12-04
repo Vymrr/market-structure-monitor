@@ -10,7 +10,7 @@ const STAGE_LABELS = {
   "Stage 2 attempt (unconfirmed)": "Stage 2 attempt",
   "Stage 3": "Stage 3",
   "Stage 1": "Stage 1",
-  "Stage 4 (early)": "Early Stage 4",
+  "Stage 4 (early)": "Stage 4",
   "Stage 4": "Stage 4",
 };
 
@@ -19,7 +19,7 @@ const STAGE_TAGS = {
   "Stage 2 attempt (unconfirmed)": "S2?",
   "Stage 3": "S3",
   "Stage 1": "S1",
-  "Stage 4 (early)": "S4e",
+  "Stage 4 (early)": "S4",
   "Stage 4": "S4",
 };
 
@@ -161,12 +161,30 @@ function names(symbols) {
   return symbols.map((row) => row.symbol).join(", ");
 }
 
-function stageTag(stage) {
-  return STAGE_TAGS[stage] || stage || "—";
+function canonicalStage(stage) {
+  return stage === "Stage 4 (early)" ? "Stage 4" : stage;
+}
+
+function titleCase(value) {
+  if (!value) return "";
+  return String(value).charAt(0).toUpperCase() + String(value).slice(1);
+}
+
+function stageTag(stage, sub) {
+  const tag = STAGE_TAGS[stage] || STAGE_TAGS[canonicalStage(stage)] || stage || "—";
+  if (sub) return `${tag} · ${titleCase(sub)}`;
+  return tag;
+}
+
+function stagePhrase(stage, sub, weeks) {
+  const label = STAGE_LABELS[canonicalStage(stage)] || STAGE_LABELS[stage] || stage || "—";
+  if (sub && weeks != null) return `${label} · ${sub}, ${weeks} weeks`;
+  if (sub) return `${label} · ${sub}`;
+  return label;
 }
 
 function stageClass(stage) {
-  return STAGE_PILL_CLASS[stage] || "";
+  return STAGE_PILL_CLASS[stage] || STAGE_PILL_CLASS[canonicalStage(stage)] || "";
 }
 
 function maxAbs(values) {
@@ -212,11 +230,11 @@ function divergingBar(value, max, opts = {}) {
   return wrap;
 }
 
-function stageDot(stage) {
+function stageDot(stage, sub, weeks) {
   const dot = document.createElement("span");
   const klass = stageClass(stage);
   dot.className = "stage-dot" + (klass ? ` ${klass}` : "");
-  dot.title = STAGE_LABELS[stage] || stage || "";
+  dot.title = stagePhrase(stage, sub, weeks);
   return dot;
 }
 
@@ -237,6 +255,8 @@ function enrichBenches(rotation, snapshots) {
       symbol: row.symbol,
       theme: row.theme || snap.theme,
       stage: row.stage || snap.stage,
+      sub_stage: row.sub_stage || snap.sub_stage || null,
+      stage_weeks: row.stage_weeks != null ? row.stage_weeks : snap.stage_weeks,
       ret_1d,
       ret_5d,
       ret_1m,
@@ -290,6 +310,14 @@ function renderSummary(summary) {
         theme.className = "stage-theme";
         theme.textContent = row.theme;
         item.append(theme);
+      }
+      if (row.sub_stage) {
+        const sub = document.createElement("div");
+        sub.className = "stage-sub";
+        sub.textContent = row.stage_weeks != null
+          ? `${row.sub_stage}, ${row.stage_weeks} weeks`
+          : row.sub_stage;
+        item.append(sub);
       }
       list.append(item);
     }
@@ -373,7 +401,7 @@ function flowRow(row, max) {
   name.className = "flow-name";
   const top = document.createElement("div");
   top.className = "flow-top";
-  top.append(stageDot(row.stage));
+  top.append(stageDot(row.stage, row.sub_stage, row.stage_weeks));
   const ident = document.createElement("div");
   ident.className = "flow-id";
   const line = document.createElement("div");
@@ -395,6 +423,10 @@ function flowRow(row, max) {
     theme.textContent = row.theme;
     ident.append(theme);
   }
+  const stageLine = document.createElement("div");
+  stageLine.className = "flow-stage";
+  stageLine.textContent = stageTag(row.stage, row.sub_stage);
+  ident.append(stageLine);
   top.append(ident);
   const meta = document.createElement("div");
   meta.className = "flow-meta";
@@ -560,7 +592,7 @@ function rawRow(row, key, max, spyVal) {
   name.className = "flow-name";
   const top = document.createElement("div");
   top.className = "flow-top";
-  top.append(stageDot(row.stage));
+  top.append(stageDot(row.stage, row.sub_stage, row.stage_weeks));
   const ident = document.createElement("div");
   ident.className = "flow-id";
   const sym = document.createElement("div");
@@ -573,6 +605,10 @@ function rawRow(row, key, max, spyVal) {
     theme.textContent = row.theme;
     ident.append(theme);
   }
+  const stageLine = document.createElement("div");
+  stageLine.className = "flow-stage";
+  stageLine.textContent = stageTag(row.stage, row.sub_stage);
+  ident.append(stageLine);
   top.append(ident);
   name.append(top);
   const bar = divergingBar(value, max, { muted: Boolean(row.is_benchmark), ref: spyVal });
@@ -733,11 +769,12 @@ function renderWeeklyCharts(weekly) {
     const pill = document.createElement("span");
     const klass = stageClass(row.stage);
     pill.className = "pill" + (klass ? ` ${klass}` : "");
-    pill.textContent = stageTag(row.stage);
+    pill.textContent = stageTag(row.stage, row.sub_stage);
     head.append(id, pill);
     const cap = document.createElement("p");
     cap.className = "wk-cap";
-    cap.textContent = `Close ${fmtPx(row.close)} vs 30-wk avg ${fmtPx(row.sma_30w)}`;
+    const phrase = stagePhrase(row.stage, row.sub_stage, row.stage_weeks);
+    cap.textContent = `${phrase}. Close ${fmtPx(row.close)} vs 30-wk avg ${fmtPx(row.sma_30w)}`;
     const dates = row.dates || [];
     const axis = document.createElement("div");
     axis.className = "wk-axis";

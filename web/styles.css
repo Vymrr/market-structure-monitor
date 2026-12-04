@@ -368,6 +368,20 @@ body.themes-page footer {
   color: var(--muted);
   line-height: 1.2;
 }
+.stage-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.substage-note {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.35;
+}
 
 .theme-charts { display: flex; flex-direction: column; gap: 10px; }
 .wk-card {
@@ -395,7 +409,7 @@ body.themes-page footer {
   line-height: 1.25;
   margin-top: 1px;
 }
-.wk-card .pill { flex: 0 0 auto; font-size: 11px; padding: 3px 8px; }
+.wk-card .pill { flex: 0 0 auto; font-size: 11px; padding: 3px 8px; text-transform: none; letter-spacing: 0.02em; }
 .wk-cap {
   margin: 5px 0 7px;
   font-size: 12px;
@@ -645,6 +659,13 @@ body.themes-page footer {
   font-weight: 400;
   color: var(--muted);
   line-height: 1.25;
+}
+.flow-stage {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 .flow-meta {
   margin-top: 3px;

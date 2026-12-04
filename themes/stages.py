@@ -13,6 +13,13 @@ from .config import (
     SLOPE_FLAT_PCT,
     SLOPE_LOOKBACK_WEEKS,
     SMA_WEEKS,
+    SUBSTAGE_BASE_EARLY_WEEKS,
+    SUBSTAGE_EARLY_WEEKS,
+    SUBSTAGE_EXTENDED_PCT,
+    SUBSTAGE_FLAT_RATIO,
+    SUBSTAGE_LATE_WEEKS,
+    SUBSTAGE_NEAR_PCT,
+    SUBSTAGE_SLOPE_LONG_WEEKS,
 )
 
 
@@ -39,6 +46,8 @@ class ThemeSnapshot:
     dist_pct: float
     stage: str
     stage_short: str
+    sub_stage: str | None
+    stage_weeks: int | None
     note: str
 
     def as_plain(self) -> dict[str, Any]:
@@ -72,6 +81,182 @@ def _slope_label(slope_pct: float) -> str:
         return "falling"
     return "flat"
 
+
+
+def canonical_stage(stage: str) -> str:
+    """Map legacy labels onto the current stage names."""
+    if stage == "Stage 4 (early)":
+        return "Stage 4"
+    return stage
+
+
+def _week_slope(smas: list[float | None], i: int, weeks: int) -> float | None:
+    j = i - weeks
+    if j < 0 or i >= len(smas):
+        return None
+    now, then = smas[i], smas[j]
+    if now is None or then is None or then == 0:
+        return None
+    return pct_return(now, then)
+
+
+def slope_run_weeks(smas: list[float | None], direction: str) -> int:
+    """Trailing weeks the 30-week SMA has been rising (up) or falling (down)."""
+    weeks = 0
+    for i in range(len(smas) - 1, 0, -1):
+        now, prev = smas[i], smas[i - 1]
+        if now is None or prev is None:
+            break
+        if direction == "up" and now >= prev:
+            weeks += 1
+            continue
+        if direction == "down" and now <= prev:
+            weeks += 1
+            continue
+        break
+    return weeks
+
+
+def flat_run_weeks(
+    smas: list[float | None],
+    lookback: int = SLOPE_LOOKBACK_WEEKS,
+    flat_pct: float = SLOPE_FLAT_PCT,
+) -> int:
+    """Trailing weeks the 4-week SMA slope has stayed inside the flat band."""
+    weeks = 0
+    for i in range(len(smas) - 1, lookback - 1, -1):
+        slope = _week_slope(smas, i, lookback)
+        if slope is None or abs(slope) > flat_pct:
+            break
+        weeks += 1
+    return weeks
+
+
+def _is_flattening(
+    slope_4: float,
+    slope_13: float | None,
+    side: str,
+    weeks: int,
+) -> bool:
+    """True if the 4-week SMA slope has lost pace vs the 13-week slope.
+
+    The 13-week window is only meaningful once the current run is at least
+    that long; otherwise the longer slope still contains the prior trend
+    and would mark a fresh Stage 2 or Stage 4 as late.
+    """
+    if slope_13 is None or weeks < SUBSTAGE_SLOPE_LONG_WEEKS:
+        return False
+    if side == "up":
+        if slope_13 <= 0:
+            return False
+        return slope_4 < slope_13 * SUBSTAGE_FLAT_RATIO
+    if slope_13 >= 0:
+        return False
+    return slope_4 > slope_13 * SUBSTAGE_FLAT_RATIO
+
+
+def _range_position(closes: list[float], start: int) -> float | None:
+    """0 = range low, 1 = range high, over weekly closes from start to end."""
+    if start < 0:
+        start = 0
+    window = closes[start:]
+    if len(window) < 2:
+        return None
+    lo, hi = min(window), max(window)
+    if hi <= lo:
+        return None
+    return (window[-1] - lo) / (hi - lo)
+
+
+def classify_substage(
+    stage: str,
+    price: float,
+    sma: float,
+    smas: list[float | None],
+    weekly_closes: list[float],
+    slope_4w_pct: float,
+) -> tuple[str | None, int | None]:
+    """Return (early|mid|late or None, weeks in the current SMA run).
+
+    Rule-of-thumb guides only, not tested signals. Late overrides early/mid.
+    Stage 2 attempt has no sub-stage. Legacy "Stage 4 (early)" is treated as Stage 4.
+    """
+    stage = canonical_stage(stage)
+    i = len(smas) - 1
+    slope_13 = _week_slope(smas, i, SUBSTAGE_SLOPE_LONG_WEEKS)
+    dist = pct_return(price, sma) if sma else 0.0
+
+    if stage == "Stage 2":
+        weeks = slope_run_weeks(smas, "up")
+        late = (
+            weeks > SUBSTAGE_LATE_WEEKS
+            or dist > SUBSTAGE_EXTENDED_PCT
+            or _is_flattening(slope_4w_pct, slope_13, "up", weeks)
+        )
+        if late:
+            return "late", weeks
+        if weeks < SUBSTAGE_EARLY_WEEKS and dist <= SUBSTAGE_NEAR_PCT:
+            return "early", weeks
+        return "mid", weeks
+
+    if stage == "Stage 4":
+        weeks = slope_run_weeks(smas, "down")
+        late = weeks > SUBSTAGE_LATE_WEEKS or _is_flattening(slope_4w_pct, slope_13, "down", weeks)
+        if late:
+            return "late", weeks
+        if weeks < SUBSTAGE_EARLY_WEEKS and dist >= -SUBSTAGE_NEAR_PCT:
+            return "early", weeks
+        return "mid", weeks
+
+    if stage in {"Stage 1", "Stage 3"}:
+        weeks = flat_run_weeks(smas)
+        start = max(0, len(weekly_closes) - max(weeks, 1))
+        pos = _range_position(weekly_closes, start)
+        if stage == "Stage 1":
+            late = weeks >= SUBSTAGE_BASE_EARLY_WEEKS or (
+                pos is not None and pos >= 2.0 / 3.0 and slope_4w_pct > 0
+            )
+        else:
+            late = weeks >= SUBSTAGE_BASE_EARLY_WEEKS or (
+                pos is not None and pos <= 1.0 / 3.0 and slope_4w_pct < 0
+            )
+        return ("late" if late else "early"), weeks
+
+    return None, None
+
+
+def format_stage_pill(stage: str, sub_stage: str | None = None) -> str:
+    tags = {
+        "Stage 2": "S2",
+        "Stage 2 attempt (unconfirmed)": "S2?",
+        "Stage 3": "S3",
+        "Stage 1": "S1",
+        "Stage 4": "S4",
+        "Stage 4 (early)": "S4",
+        "Unclassified": "?",
+    }
+    tag = tags.get(stage, stage or "—")
+    if sub_stage:
+        return f"{tag} · {sub_stage.title()}"
+    return tag
+
+
+def format_stage_phrase(stage: str, sub_stage: str | None = None, weeks: int | None = None) -> str:
+    labels = {
+        "Stage 2": "Stage 2",
+        "Stage 2 attempt (unconfirmed)": "Stage 2 attempt",
+        "Stage 3": "Stage 3",
+        "Stage 1": "Stage 1",
+        "Stage 4": "Stage 4",
+        "Stage 4 (early)": "Stage 4",
+        "Unclassified": "Unclassified",
+    }
+    label = labels.get(stage, stage or "—")
+    if sub_stage and weeks is not None:
+        return f"{label} · {sub_stage}, {weeks} weeks"
+    if sub_stage:
+        return f"{label} · {sub_stage}"
+    return label
 
 def classify_stage(
     price: float,
@@ -117,8 +302,8 @@ def classify_stage(
     if below and falling:
         if after_advance:
             return (
-                "Stage 4 (early)",
-                "S4e",
+                "Stage 4",
+                "S4",
                 "Price is below a 30-week average that has only just started falling after a prior advance.",
             )
         return ("Stage 4", "S4", "Price is below a falling 30-week average.")
@@ -139,8 +324,8 @@ def classify_stage(
             )
         if below and after_advance:
             return (
-                "Stage 4 (early)",
-                "S4e",
+                "Stage 4",
+                "S4",
                 "Price has broken meaningfully below a flattening 30-week average after an advance.",
             )
         if above and after_decline:
@@ -221,6 +406,11 @@ def snapshot_for(symbol: str, theme: str, is_benchmark: bool, series: dict[str, 
         slope_pct=slope,
         prior_slope_pct=prior,
     )
+    sub_stage, stage_weeks = classify_substage(
+        stage, w_closes[i], sma, smas, w_closes, slope
+    )
+    if sub_stage:
+        tag = format_stage_pill(stage, sub_stage)
     as_of = daily[-1]["dt"].date()
     return ThemeSnapshot(
         symbol=symbol,
@@ -244,6 +434,8 @@ def snapshot_for(symbol: str, theme: str, is_benchmark: bool, series: dict[str, 
         dist_pct=pct_return(w_closes[i], sma),
         stage=stage,
         stage_short=tag,
+        sub_stage=sub_stage,
+        stage_weeks=stage_weeks,
         note=note,
     )
 

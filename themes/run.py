@@ -30,7 +30,7 @@ from .rotation import (
     resolve_prior_record,
     save_history,
 )
-from .stages import ThemeSnapshot, snapshot_for, weekly_plot_series
+from .stages import ThemeSnapshot, format_stage_phrase, snapshot_for, weekly_plot_series
 
 STAGE_ORDER = [
     "Stage 2",
@@ -79,7 +79,7 @@ def write_summary(
     lines.append("")
 
     def block(snap: ThemeSnapshot) -> None:
-        lines.append(f"**{snap.symbol} ({snap.theme}):** {snap.stage}.")
+        lines.append(f"**{snap.symbol} ({snap.theme}):** {format_stage_phrase(snap.stage, snap.sub_stage, snap.stage_weeks)}.")
         lines.append(
             f"Close {_fmt_px(snap.weekly_close)} vs 30-week average "
             f"{_fmt_px(snap.sma_30w)}, {snap.slope_label}. "
@@ -120,6 +120,8 @@ def _group_rows(snaps: list[ThemeSnapshot]) -> list[dict]:
                     {
                         "symbol": t.symbol,
                         "theme": t.theme,
+                        "sub_stage": t.sub_stage,
+                        "stage_weeks": t.stage_weeks,
                         "ret_5d": t.ret_5d,
                         "ret_1m": t.ret_1m,
                     }
@@ -133,7 +135,14 @@ def _group_rows(snaps: list[ThemeSnapshot]) -> list[dict]:
             {
                 "stage": "Other",
                 "symbols": [
-                    {"symbol": t.symbol, "theme": t.theme, "ret_5d": t.ret_5d, "ret_1m": t.ret_1m}
+                    {
+                        "symbol": t.symbol,
+                        "theme": t.theme,
+                        "sub_stage": t.sub_stage,
+                        "stage_weeks": t.stage_weeks,
+                        "ret_5d": t.ret_5d,
+                        "ret_1m": t.ret_1m,
+                    }
                     for t in leftover
                 ],
             }
@@ -185,6 +194,8 @@ def write_weekly_series(
                 "symbol": snap.symbol,
                 "theme": snap.theme,
                 "stage": snap.stage,
+                "sub_stage": snap.sub_stage,
+                "stage_weeks": snap.stage_weeks,
                 "close": snap.weekly_close,
                 "sma_30w": snap.sma_30w,
                 "ret_1m": snap.ret_1m,
@@ -389,14 +400,14 @@ def main() -> int:
     print(f"As of {as_of.isoformat()} ({label}) {day_cmp.get('quote_time_et', '')} / {day_cmp.get('quote_time_sgt', '')}")
     for s in themes:
         print(
-            f"  {s.symbol:5} {s.stage:<32} {_fmt_px(s.weekly_close):>8} vs "
+            f"  {s.symbol:5} {format_stage_phrase(s.stage, s.sub_stage, s.stage_weeks):<36} {_fmt_px(s.weekly_close):>8} vs "
             f"{_fmt_px(s.sma_30w):<8} {s.slope_label:<7}  "
             f"5d {_signed(s.ret_5d):>7}  1m {_signed(s.ret_1m):>7}"
         )
     print("Benchmarks:")
     for s in benches:
         print(
-            f"  {s.symbol:5} {s.stage:<32} {_fmt_px(s.weekly_close):>8} vs "
+            f"  {s.symbol:5} {format_stage_phrase(s.stage, s.sub_stage, s.stage_weeks):<36} {_fmt_px(s.weekly_close):>8} vs "
             f"{_fmt_px(s.sma_30w):<8} {s.slope_label:<7}  "
             f"5d {_signed(s.ret_5d):>7}  1m {_signed(s.ret_1m):>7}"
         )
