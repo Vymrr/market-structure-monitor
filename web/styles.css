@@ -9,6 +9,7 @@
   --red: #ff5d6c;
   --amber: #f0b429;
   --blue: #6cb6ff;
+  --stage-1: #d5dbe2;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
 }
 
@@ -433,9 +434,10 @@ body.themes-page footer {
   color: var(--muted);
 }
 
+.pill.s1 { color: #101318; background: var(--stage-1); border-color: transparent; }
 .pill.s2 { color: #08371f; background: var(--green); border-color: transparent; }
 .pill.s2a { color: #062636; background: var(--blue); border-color: transparent; }
-.pill.s3, .pill.s1 { color: #3b2a05; background: var(--amber); border-color: transparent; }
+.pill.s3 { color: #3b2a05; background: var(--amber); border-color: transparent; }
 .pill.s4, .pill.s4e { color: #3b0a10; background: var(--red); border-color: transparent; }
 
 .h-note { color: var(--muted); }
@@ -490,9 +492,10 @@ body.themes-page footer {
   flex: 0 0 8px;
   background: #8b9bb0;
 }
+.stage-dot.s1 { background: var(--stage-1); }
 .stage-dot.s2 { background: var(--green); }
 .stage-dot.s2a { background: var(--blue); }
-.stage-dot.s3, .stage-dot.s1 { background: var(--amber); }
+.stage-dot.s3 { background: var(--amber); }
 .stage-dot.s4, .stage-dot.s4e { background: var(--red); }
 
 .div-bar { position: relative; width: 100%; height: 12px; }
@@ -696,3 +699,43 @@ details.flow-group.neutral summary {
   list-style: none;
 }
 details.flow-group.neutral summary::-webkit-details-marker { display: none; }
+
+.stage-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.stage-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stage-legend .stage-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+}
+.tag-help {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tag-help summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tag-help ul {
+  margin: 6px 0 0;
+  padding: 0 0 0 1.15em;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tag-help li { margin: 0 0 4px; }
+.tag-help li:last-child { margin-bottom: 0; }
+.tag-help strong { color: var(--text); font-weight: 600; }

@@ -25,14 +25,16 @@ INK = "#FFFFFF"
 MUTED = "#D0D5DC"
 DIM = "#C8CED6"
 ZERO = "#E8EDF2"
-GREEN = "#3CFFB0"
-RED = "#FF7A7A"
+GREEN = "#3DD68C"
+RED = "#FF5D6C"
 GOLD = "#FFD24A"
-BLUE = "#7EDCFF"
+AMBER = "#F0B429"
+BLUE = "#6CB6FF"
+GREY = "#D5DBE2"
 PRICE = "#FFFFFF"
 SMA = "#FFD24A"
-BAR_POS = "#3CFFB0"
-BAR_NEG = "#FF7A7A"
+BAR_POS = GREEN
+BAR_NEG = RED
 
 STAGE_STYLE = {
     "Stage 2": {"fg": "#083322", "bg": GREEN, "edge": GREEN, "tag": "S2", "label": "Stage 2"},
@@ -43,11 +45,11 @@ STAGE_STYLE = {
         "tag": "S2?",
         "label": "Stage 2 attempt",
     },
-    "Stage 3": {"fg": "#2A2100", "bg": GOLD, "edge": GOLD, "tag": "S3", "label": "Stage 3"},
+    "Stage 3": {"fg": "#2A2100", "bg": AMBER, "edge": AMBER, "tag": "S3", "label": "Stage 3"},
     "Stage 4": {"fg": "#3A0B0B", "bg": RED, "edge": RED, "tag": "S4", "label": "Stage 4"},
     "Stage 4 (early)": {"fg": "#3A0B0B", "bg": RED, "edge": RED, "tag": "S4e", "label": "Early Stage 4"},
-    "Stage 1": {"fg": "#101318", "bg": "#D5DBE2", "edge": "#D5DBE2", "tag": "S1", "label": "Stage 1"},
-    "Unclassified": {"fg": "#101318", "bg": "#D5DBE2", "edge": "#D5DBE2", "tag": "?", "label": "Unclassified"},
+    "Stage 1": {"fg": "#101318", "bg": GREY, "edge": GREY, "tag": "S1", "label": "Stage 1"},
+    "Unclassified": {"fg": "#101318", "bg": GREY, "edge": GREY, "tag": "?", "label": "Unclassified"},
 }
 
 STAGE_BANDS: list[tuple[str, ...]] = [
