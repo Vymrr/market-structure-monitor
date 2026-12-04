@@ -261,6 +261,30 @@ def compare_rotation(
                     "direction": direction,
                 }
             )
+    spy_1d = None
+    for row in today.get("benchmarks") or []:
+        if row.get("symbol") == "SPY":
+            spy_1d = row.get("ret_1d")
+            break
+    benchmarks: list[dict[str, Any]] = []
+    for row in today.get("benchmarks") or []:
+        ret = row.get("ret_1d")
+        rs = None
+        if ret is not None and spy_1d is not None:
+            rs = ret - spy_1d
+        benchmarks.append(
+            {
+                "symbol": row["symbol"],
+                "theme": row.get("theme"),
+                "stage": row.get("stage"),
+                "ret_1d": ret,
+                "ret_5d": row.get("ret_5d"),
+                "ret_1m": row.get("ret_1m"),
+                "rs_spy_1d": rs,
+                "is_benchmark": True,
+            }
+        )
+
     return {
         "as_of": as_of.isoformat(),
         "versus": versus_date.isoformat() if versus_date else None,
@@ -269,4 +293,5 @@ def compare_rotation(
         "prior_backfill": bool(prior and prior.get("backfill")),
         "stage_changes": stage_changes,
         "rows": rows,
+        "benchmarks": benchmarks,
     }

@@ -1,6 +1,7 @@
 const SUMMARY_URL = "themes/latest/summary.json";
 const MANIFEST_URL = "themes/latest/manifest.json";
 const ROTATION_URL = "themes/latest/rotation.json";
+const SNAPSHOTS_URL = "themes/latest/snapshots.json";
 const IMAGE_DIR = "themes/latest/";
 
 const STAGE_LABELS = {
@@ -10,6 +11,15 @@ const STAGE_LABELS = {
   "Stage 1": "Stage 1",
   "Stage 4 (early)": "Early Stage 4",
   "Stage 4": "Stage 4",
+};
+
+const STAGE_TAGS = {
+  "Stage 2": "S2",
+  "Stage 2 attempt (unconfirmed)": "S2?",
+  "Stage 3": "S3",
+  "Stage 1": "S1",
+  "Stage 4 (early)": "S4e",
+  "Stage 4": "S4",
 };
 
 function formatCloseDate(iso) {
@@ -43,14 +53,18 @@ function signed(value) {
 }
 
 function toneClass(value) {
-  if (value === null || value === undefined || Number(value) === 0) return "flat";
-  return Number(value) > 0 ? "up" : "down";
+  if (value === null || value === undefined || Number.isNaN(value)) return "flat";
+  const n = Math.round(Number(value) * 10) / 10;
+  if (n === 0) return "flat";
+  return n > 0 ? "up" : "down";
 }
 
 function names(symbols) {
-  return symbols
-    .map((row) => (row.theme ? `${row.symbol} (${row.theme})` : row.symbol))
-    .join(", ");
+  return symbols.map((row) => row.symbol).join(", ");
+}
+
+function stageTag(stage) {
+  return STAGE_TAGS[stage] || stage || "—";
 }
 
 function renderSummary(summary) {
@@ -62,7 +76,7 @@ function renderSummary(summary) {
     return;
   }
   for (const group of groups) {
-    const block = document.createElement("article");
+    const block = document.createElement("div");
     block.className = "stage-block";
     const h = document.createElement("h2");
     h.textContent = STAGE_LABELS[group.stage] || group.stage;
@@ -71,22 +85,120 @@ function renderSummary(summary) {
     block.append(h, p);
     root.append(block);
   }
-  const benches = summary.benchmarks || [];
-  if (benches.length) {
-    const block = document.createElement("article");
-    block.className = "stage-block";
-    const h = document.createElement("h2");
-    h.textContent = "Benchmarks";
-    const p = document.createElement("p");
-    p.textContent = benches
-      .map((row) => `${row.symbol} ${STAGE_LABELS[row.stage] || row.stage}`)
-      .join("; ");
-    block.append(h, p);
-    root.append(block);
+}
+
+function benchmarksFrom(rotation, snapshots) {
+  if (rotation && Array.isArray(rotation.benchmarks) && rotation.benchmarks.length) {
+    return rotation.benchmarks;
+  }
+  const benches = (snapshots && snapshots.benchmarks) || [];
+  const spy = benches.find((row) => row.symbol === "SPY");
+  const spy1d = spy ? spy.ret_1d : null;
+  return benches.map((row) => ({
+    symbol: row.symbol,
+    theme: row.theme,
+    stage: row.stage,
+    ret_1d: row.ret_1d,
+    rs_spy_1d:
+      row.ret_1d != null && spy1d != null ? row.ret_1d - spy1d : null,
+    is_benchmark: true,
+  }));
+}
+
+function rankCell(row) {
+  const cell = document.createElement("div");
+  cell.className = "rank-cell";
+  if (row.is_benchmark) {
+    const flat = document.createElement("span");
+    flat.className = "rank-move flat";
+    flat.textContent = "—";
+    cell.append(flat);
+    return cell;
+  }
+  const rank = document.createElement("span");
+  rank.textContent = row.rank != null ? `#${row.rank}` : "#—";
+  cell.append(rank, document.createTextNode(" "));
+  const move = document.createElement("span");
+  const change = row.rank_change;
+  if (change == null && row.rank_prev == null) {
+    move.className = "rank-move flat";
+    move.textContent = "new";
+  } else if (!change) {
+    move.className = "rank-move flat";
+    move.textContent = "—";
+  } else if (change > 0) {
+    move.className = "rank-move up";
+    move.textContent = `▲${change}`;
+  } else {
+    move.className = "rank-move down";
+    move.textContent = `▼${Math.abs(change)}`;
+  }
+  cell.append(move);
+  return cell;
+}
+
+function themeCell(row) {
+  const name = document.createElement("div");
+  name.className = "rotation-name";
+  const sym = document.createElement("span");
+  sym.className = "rotation-sym";
+  sym.textContent = row.symbol;
+  const theme = document.createElement("span");
+  theme.className = "rotation-theme";
+  theme.textContent = row.theme || "";
+  name.append(sym, theme);
+  return name;
+}
+
+const STAGE_PILL_CLASS = {
+  "Stage 2": "s2",
+  "Stage 2 attempt (unconfirmed)": "s2a",
+  "Stage 3": "s3",
+  "Stage 1": "s1",
+  "Stage 4 (early)": "s4e",
+  "Stage 4": "s4",
+};
+
+function stageCell(row) {
+  const badge = document.createElement("span");
+  const klass = STAGE_PILL_CLASS[row.stage] || "";
+  badge.className = "pill" + (klass ? ` ${klass}` : "");
+  badge.textContent = stageTag(row.stage);
+  badge.title = STAGE_LABELS[row.stage] || row.stage || "";
+  return badge;
+}
+
+function numCell(value) {
+  const el = document.createElement("div");
+  el.className = "num " + toneClass(value);
+  el.textContent = signed(value);
+  return el;
+}
+
+function appendRows(table, rows, extraClass) {
+  for (const row of rows) {
+    const item = document.createElement("div");
+    item.className = "rotation-row" + (row.highlight ? " highlight" : "") + (extraClass ? ` ${extraClass}` : "");
+    item.append(rankCell(row), themeCell(row), stageCell(row), numCell(row.ret_1d), numCell(row.rs_spy_1d));
+    table.append(item);
   }
 }
 
-function renderRotation(rotation) {
+function headerRow() {
+  const head = document.createElement("div");
+  head.className = "rotation-head";
+  head.setAttribute("aria-hidden", "true");
+  const labels = ["Rank", "Theme", "St", "1d", "RS"];
+  for (const label of labels) {
+    const el = document.createElement("div");
+    if (label === "1d" || label === "RS") el.className = "num";
+    el.textContent = label;
+    head.append(el);
+  }
+  return head;
+}
+
+function renderRotation(rotation, snapshots) {
   const root = document.getElementById("rotation");
   const sub = document.getElementById("rotation-sub");
   root.innerHTML = "";
@@ -97,7 +209,7 @@ function renderRotation(rotation) {
   const versus = rotation.versus ? formatShortDate(rotation.versus) : null;
   const label = rotation.versus_label || "previous session";
   sub.textContent = versus
-    ? `Versus ${versus} (${label}), ranked by 1-month return. Green is up or an inflow versus SPY; red is down.`
+    ? `Versus ${versus} (${label}), ranked by 1-month return. RS is the 1-day return versus SPY.`
     : "No prior session to compare yet.";
 
   const banners = document.createElement("div");
@@ -112,63 +224,19 @@ function renderRotation(rotation) {
   }
   if (banners.childElementCount) root.append(banners);
 
-  const list = document.createElement("div");
-  list.className = "rotation-list";
-  for (const row of rotation.rows || []) {
-    const item = document.createElement("article");
-    item.className = "rotation-row" + (row.highlight ? " highlight" : "");
-
-    const top = document.createElement("div");
-    top.className = "rotation-top";
-    const name = document.createElement("div");
-    const sym = document.createElement("span");
-    sym.className = "rotation-sym";
-    sym.textContent = row.symbol;
-    const theme = document.createElement("span");
-    theme.className = "rotation-theme";
-    theme.textContent = row.theme || "";
-    name.append(sym, theme);
-    const badge = document.createElement("span");
-    badge.className = "pill";
-    badge.textContent = STAGE_LABELS[row.stage] || row.stage || "";
-    top.append(name, badge);
-
-    const mid = document.createElement("div");
-    mid.className = "rotation-rank";
-    const rank = document.createElement("span");
-    rank.className = "rank-now";
-    rank.textContent = row.rank != null ? `#${row.rank}` : "#—";
-    const move = document.createElement("span");
-    const change = row.rank_change;
-    if (change == null && row.rank_prev == null) {
-      move.className = "rank-move flat";
-      move.textContent = "new";
-    } else if (!change) {
-      move.className = "rank-move flat";
-      move.textContent = "—";
-    } else if (change > 0) {
-      move.className = "rank-move up" + (row.highlight ? " jump" : "");
-      move.textContent = `▲ ${change}` + (row.rank_prev != null ? `  (was #${row.rank_prev})` : "");
-    } else {
-      move.className = "rank-move down" + (row.highlight ? " jump" : "");
-      move.textContent = `▼ ${Math.abs(change)}` + (row.rank_prev != null ? `  (was #${row.rank_prev})` : "");
-    }
-    mid.append(rank, move);
-
-    const stats = document.createElement("div");
-    stats.className = "rotation-stats";
-    const ret = document.createElement("span");
-    ret.className = "stat " + toneClass(row.ret_1d);
-    ret.textContent = `1d ${signed(row.ret_1d)}`;
-    const rs = document.createElement("span");
-    rs.className = "stat " + toneClass(row.rs_spy_1d);
-    rs.textContent = `RS vs SPY ${signed(row.rs_spy_1d)}`;
-    stats.append(ret, rs);
-
-    item.append(top, mid, stats);
-    list.append(item);
+  const table = document.createElement("div");
+  table.className = "rotation-table";
+  table.append(headerRow());
+  appendRows(table, rotation.rows || []);
+  const benches = benchmarksFrom(rotation, snapshots);
+  if (benches.length) {
+    const divider = document.createElement("div");
+    divider.className = "rotation-group-label";
+    divider.textContent = "Benchmarks";
+    table.append(divider);
+    appendRows(table, benches, "benchmark");
   }
-  root.append(list);
+  root.append(table);
 }
 
 function renderCharts(manifest) {
@@ -199,10 +267,11 @@ function renderCharts(manifest) {
 async function load() {
   const asOf = document.getElementById("as-of");
   try {
-    const [summaryRes, manifestRes, rotationRes] = await Promise.all([
+    const [summaryRes, manifestRes, rotationRes, snapshotsRes] = await Promise.all([
       fetch(SUMMARY_URL, { cache: "no-store" }),
       fetch(MANIFEST_URL, { cache: "no-store" }),
       fetch(ROTATION_URL, { cache: "no-store" }),
+      fetch(SNAPSHOTS_URL, { cache: "no-store" }),
     ]);
     if (!summaryRes.ok || !manifestRes.ok) {
       throw new Error(`Missing theme files (${summaryRes.status}, ${manifestRes.status})`);
@@ -210,8 +279,9 @@ async function load() {
     const summary = await summaryRes.json();
     const manifest = await manifestRes.json();
     const rotation = rotationRes.ok ? await rotationRes.json() : null;
+    const snapshots = snapshotsRes.ok ? await snapshotsRes.json() : null;
     asOf.textContent = formatCloseDate(summary.as_of || manifest.as_of);
-    renderRotation(rotation);
+    renderRotation(rotation, snapshots);
     renderSummary(summary);
     renderCharts(manifest);
   } catch (err) {
