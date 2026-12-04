@@ -1,0 +1,9 @@
+Inter
+Copyright (c) The Inter Project Authors
+License: SIL Open Font License 1.1
+https://github.com/rsms/inter
+
+IBM Plex Mono
+Copyright (c) 2017 IBM Corp. and the IBM Plex authors
+License: SIL Open Font License 1.1
+https://github.com/IBM/plex

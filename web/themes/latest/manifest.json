@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-03",
+  "source": "Yahoo Finance chart API, raw closes",
+  "generated_at": "2026-12-04T11:30:49Z",
+  "images": [
+    {
+      "file": "rotation.png",
+      "kind": "rotation",
+      "title": "Rotation vs previous session"
+    },
+    {
+      "file": "returns_1.png",
+      "kind": "returns",
+      "title": "Returns 1"
+    },
+    {
+      "file": "returns_2.png",
+      "kind": "returns",
+      "title": "Returns 2"
+    },
+    {
+      "file": "returns_3.png",
+      "kind": "returns",
+      "title": "Returns 3"
+    },
+    {
+      "file": "stages_1.png",
+      "kind": "stages",
+      "title": "Weekly stages 1"
+    },
+    {
+      "file": "stages_2.png",
+      "kind": "stages",
+      "title": "Weekly stages 2"
+    },
+    {
+      "file": "stages_3.png",
+      "kind": "stages",
+      "title": "Weekly stages 3"
+    },
+    {
+      "file": "stages_4.png",
+      "kind": "stages",
+      "title": "Weekly stages 4"
+    },
+    {
+      "file": "stages_5.png",
+      "kind": "stages",
+      "title": "Weekly stages 5"
+    },
+    {
+      "file": "stages_6.png",
+      "kind": "stages",
+      "title": "Weekly stages 6"
+    },
+    {
+      "file": "stages_7.png",
+      "kind": "stages",
+      "title": "Weekly stages 7"
+    },
+    {
+      "file": "stages_8.png",
+      "kind": "stages",
+      "title": "Weekly stages 8"
+    },
+    {
+      "file": "leaders.png",
+      "kind": "leaders",
+      "title": "Stage 2 leaders"
+    }
+  ]
+}

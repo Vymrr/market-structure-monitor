@@ -32,7 +32,9 @@ The first scan **seeds a baseline and stays quiet**. After that you only get a p
 
 The live page is **https://vymrr.github.io/market-structure-monitor/**
 
-GitHub Actions is asked to refresh it every 5 minutes on weekday US hours. GitHub’s own scheduler is **best-effort** (often 20–60 minutes, sometimes longer). Use **Refresh** to reload the latest snapshot, or **New scan** → **Run workflow** for an on-demand update. The ntfy topic is not published. Anyone with the link can see the tape; that is the cost of a free host.
+A second page, **[Theme stages](https://vymrr.github.io/market-structure-monitor/themes.html)**, shows Weinstein-style stages for a fixed list of theme ETFs (plus SPY and QQQ as unranked context), and a daily **Rotation** section versus the previous trading day (rank by 1-month return, 1-day return, and relative strength versus SPY). Stages use the weekly 30-week simple moving average on raw closes. They are research context only, not a buy gate. Each close is saved under `web/themes/history/YYYY-MM-DD.json`. If yesterday's file is missing, it is backfilled from price history so the first view already has a comparison.
+
+GitHub Actions is asked to refresh the scanner every 5 minutes on weekday US hours. The Themes charts are rebuilt once a day after the US close (22:30 UTC, Monday–Friday; 6:30am SGT Tuesday–Saturday) by `.github/workflows/themes.yml`. Generated charts and history files are committed under `web/themes/latest/` and `web/themes/history/` so the existing scan deploy still publishes them. The themes job also deploys Pages, first restoring the live `snapshot.json`, so it does not wipe the scanner snapshot. GitHub’s own scheduler is **best-effort** (often 20–60 minutes, sometimes longer). Use **Refresh** to reload the latest snapshot, or **New scan** → **Run workflow** for an on-demand update. The ntfy topic is not published. Anyone with the link can see the tape; that is the cost of a free host.
 
 ## Quick start (Windows)
 
@@ -106,9 +108,22 @@ The 0–100 **structure score** is a weighted blend of SPY trend alignment, dail
 
 ```
 msm/            detector, alerts, local web server
-web/            dashboard
+themes/         theme-ETF stage charts (python -m themes --out DIR)
+web/            dashboard and Theme stages page
+web/themes/     generated theme charts (latest) and per-day history
 data/           local state (not for git)
-config.json     watchlist, scan interval, alert channels
+config.json     symbols, scan interval, alert channels
 run.bat         start dashboard
 scan.bat        one scan
 ```
+
+To rebuild the Theme stages charts locally:
+
+```powershell
+pip install matplotlib fonttools
+python -m themes --out web/themes/latest --history-dir web/themes/history
+```
+
+## Future: Options page (not built yet)
+
+A later Options page can sit on this site behind a **client-side password-encrypted page** (StatiCrypt-style): the published files stay scrambled until the password is entered in the browser. Do not publish options data, or add a login that leaves the data files readable, until that encryption is in place. This placeholder is documentation only.
