@@ -7,7 +7,7 @@
   <title>Theme stages</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect fill='%230b0f14' width='32' height='32'/><path fill='%233dd68c' d='M4 24 L12 14 L18 18 L28 6 L28 24 Z'/></svg>" />
 </head>
@@ -28,16 +28,19 @@
 
   <main>
     <p id="as-of" class="as-of">Loading close date…</p>
-    <p class="lede">Weinstein stages from the weekly 30-week simple moving average, using raw (unadjusted) closes. Research context only — not a buy gate.</p>
 
-    <h2>Rotation</h2>
-    <p id="rotation-sub" class="lede rotation-sub">Versus the previous trading day, ranked by 1-month return.</p>
+    <h2>Rotation <span id="rotation-sub" class="h-note"></span></h2>
     <section id="rotation" class="rotation" aria-live="polite"></section>
+
+    <h2>Returns</h2>
+    <div id="returns-tabs" class="chart-tabs" role="tablist" aria-label="Return window"></div>
+    <section id="returns-chart" class="returns-chart"></section>
+    <p class="chart-legend">Green is up, red is down. The dashed line is SPY. Muted bars are SPY and QQQ.</p>
 
     <h2>Stages</h2>
     <section id="summary" class="stage-summary" aria-live="polite"></section>
 
-    <h2>Charts</h2>
+    <h2>Weekly stages</h2>
     <section id="charts" class="theme-charts"></section>
   </main>
 

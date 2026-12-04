@@ -22,17 +22,43 @@ const STAGE_TAGS = {
   "Stage 4": "S4",
 };
 
+const STAGE_PILL_CLASS = {
+  "Stage 2": "s2",
+  "Stage 2 attempt (unconfirmed)": "s2a",
+  "Stage 3": "s3",
+  "Stage 1": "s1",
+  "Stage 4 (early)": "s4e",
+  "Stage 4": "s4",
+};
+
+const ROTATION_METRICS = [
+  { key: "ret_1d", label: "1d" },
+  { key: "rs_spy_1d", label: "RS" },
+];
+
+const RETURN_WINDOWS = [
+  { key: "ret_1d", label: "1d" },
+  { key: "ret_5d", label: "5d" },
+  { key: "ret_1m", label: "1m" },
+];
+
+const state = {
+  rotation: null,
+  snapshots: null,
+  rotationMetric: "ret_1d",
+  returnsWindow: "ret_1d",
+};
+
 function formatCloseDate(iso) {
   if (!iso) return "Close date unavailable";
   const [year, month, day] = iso.split("-").map(Number);
   const d = new Date(Date.UTC(year, month - 1, day));
-  const text = new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(d);
-  return `${text} close`;
+  }).format(d) + " close";
 }
 
 function formatShortDate(iso) {
@@ -67,6 +93,92 @@ function stageTag(stage) {
   return STAGE_TAGS[stage] || stage || "—";
 }
 
+function stageClass(stage) {
+  return STAGE_PILL_CLASS[stage] || "";
+}
+
+function maxAbs(values) {
+  const nums = values.filter((v) => v != null && !Number.isNaN(Number(v))).map((v) => Math.abs(Number(v)));
+  return Math.max(0.1, ...nums);
+}
+
+function metricValue(row, key) {
+  if (row[key] != null) return row[key];
+  return null;
+}
+
+function divergingBar(value, max, opts = {}) {
+  const wrap = document.createElement("div");
+  wrap.className = "div-bar" + (opts.small ? " div-bar-sm" : "") + (opts.muted ? " muted" : "");
+  const track = document.createElement("div");
+  track.className = "div-bar-track";
+  const zero = document.createElement("div");
+  zero.className = "div-bar-zero";
+  track.append(zero);
+  if (opts.ref != null && max > 0) {
+    const ref = document.createElement("div");
+    ref.className = "div-bar-ref";
+    ref.style.left = `${50 + (Number(opts.ref) / max) * 50}%`;
+    ref.title = "SPY " + signed(opts.ref);
+    track.append(ref);
+  }
+  const fill = document.createElement("div");
+  const tone = toneClass(value);
+  fill.className = "div-bar-fill " + tone;
+  const pct = max > 0 && value != null ? Math.min(50, (Math.abs(Number(value)) / max) * 50) : 0;
+  if (tone !== "flat" && pct > 0) {
+    if (Number(value) > 0) {
+      fill.style.left = "50%";
+      fill.style.width = pct + "%";
+    } else {
+      fill.style.left = 50 - pct + "%";
+      fill.style.width = pct + "%";
+    }
+    track.append(fill);
+  }
+  wrap.append(track);
+  return wrap;
+}
+
+function stageDot(stage) {
+  const dot = document.createElement("span");
+  const klass = stageClass(stage);
+  dot.className = "stage-dot" + (klass ? ` ${klass}` : "");
+  dot.title = STAGE_LABELS[stage] || stage || "";
+  return dot;
+}
+
+function enrichBenches(rotation, snapshots) {
+  const fromRot = (rotation && rotation.benchmarks) || [];
+  const fromSnap = (snapshots && snapshots.benchmarks) || [];
+  const bySym = Object.fromEntries(fromSnap.map((row) => [row.symbol, row]));
+  const spy = bySym.SPY || fromRot.find((row) => row.symbol === "SPY");
+  const source = fromRot.length ? fromRot : fromSnap;
+  return source.map((row) => {
+    const snap = bySym[row.symbol] || {};
+    const ret_1d = row.ret_1d != null ? row.ret_1d : snap.ret_1d;
+    const ret_5d = row.ret_5d != null ? row.ret_5d : snap.ret_5d;
+    const ret_1m = row.ret_1m != null ? row.ret_1m : snap.ret_1m;
+    const spy1d = spy && (spy.ret_1d != null ? spy.ret_1d : spy.ret_1d);
+    const spySrc = spy || {};
+    return {
+      symbol: row.symbol,
+      theme: row.theme || snap.theme,
+      stage: row.stage || snap.stage,
+      ret_1d,
+      ret_5d,
+      ret_1m,
+      rs_spy_1d:
+        row.rs_spy_1d != null
+          ? row.rs_spy_1d
+          : ret_1d != null && spySrc.ret_1d != null
+            ? ret_1d - spySrc.ret_1d
+            : null,
+      is_benchmark: true,
+    };
+  });
+}
+
 function renderSummary(summary) {
   const root = document.getElementById("summary");
   root.innerHTML = "";
@@ -87,37 +199,20 @@ function renderSummary(summary) {
   }
 }
 
-function benchmarksFrom(rotation, snapshots) {
-  if (rotation && Array.isArray(rotation.benchmarks) && rotation.benchmarks.length) {
-    return rotation.benchmarks;
-  }
-  const benches = (snapshots && snapshots.benchmarks) || [];
-  const spy = benches.find((row) => row.symbol === "SPY");
-  const spy1d = spy ? spy.ret_1d : null;
-  return benches.map((row) => ({
-    symbol: row.symbol,
-    theme: row.theme,
-    stage: row.stage,
-    ret_1d: row.ret_1d,
-    rs_spy_1d:
-      row.ret_1d != null && spy1d != null ? row.ret_1d - spy1d : null,
-    is_benchmark: true,
-  }));
-}
-
-function rankCell(row) {
+function rankCell(row, rankMax) {
   const cell = document.createElement("div");
   cell.className = "rank-cell";
   if (row.is_benchmark) {
     const flat = document.createElement("span");
     flat.className = "rank-move flat";
     flat.textContent = "—";
-    cell.append(flat);
+    cell.append(flat, divergingBar(0, rankMax, { small: true, muted: true }));
     return cell;
   }
+  const top = document.createElement("div");
+  top.className = "rank-line";
   const rank = document.createElement("span");
   rank.textContent = row.rank != null ? `#${row.rank}` : "#—";
-  cell.append(rank, document.createTextNode(" "));
   const move = document.createElement("span");
   const change = row.rank_change;
   if (change == null && row.rank_prev == null) {
@@ -133,53 +228,34 @@ function rankCell(row) {
     move.className = "rank-move down";
     move.textContent = `▼${Math.abs(change)}`;
   }
-  cell.append(move);
+  top.append(rank, move);
+  cell.append(top, divergingBar(change || 0, rankMax, { small: true }));
   return cell;
 }
 
 function themeCell(row) {
   const name = document.createElement("div");
   name.className = "rotation-name";
+  name.title = row.theme ? `${row.symbol} · ${row.theme}` : row.symbol;
+  name.append(stageDot(row.stage));
   const sym = document.createElement("span");
   sym.className = "rotation-sym";
   sym.textContent = row.symbol;
-  const theme = document.createElement("span");
-  theme.className = "rotation-theme";
-  theme.textContent = row.theme || "";
-  name.append(sym, theme);
+  name.append(sym);
   return name;
 }
 
-const STAGE_PILL_CLASS = {
-  "Stage 2": "s2",
-  "Stage 2 attempt (unconfirmed)": "s2a",
-  "Stage 3": "s3",
-  "Stage 1": "s1",
-  "Stage 4 (early)": "s4e",
-  "Stage 4": "s4",
-};
-
-function stageCell(row) {
-  const badge = document.createElement("span");
-  const klass = STAGE_PILL_CLASS[row.stage] || "";
-  badge.className = "pill" + (klass ? ` ${klass}` : "");
-  badge.textContent = stageTag(row.stage);
-  badge.title = STAGE_LABELS[row.stage] || row.stage || "";
-  return badge;
-}
-
-function numCell(value) {
-  const el = document.createElement("div");
-  el.className = "num " + toneClass(value);
-  el.textContent = signed(value);
-  return el;
-}
-
-function appendRows(table, rows, extraClass) {
+function appendVisualRows(table, rows, extraClass, metricKey, valueMax, rankMax) {
   for (const row of rows) {
     const item = document.createElement("div");
     item.className = "rotation-row" + (row.highlight ? " highlight" : "") + (extraClass ? ` ${extraClass}` : "");
-    item.append(rankCell(row), themeCell(row), stageCell(row), numCell(row.ret_1d), numCell(row.rs_spy_1d));
+    const value = metricValue(row, metricKey);
+    const muted = Boolean(row.is_benchmark);
+    const bar = divergingBar(value, valueMax, { muted });
+    const num = document.createElement("div");
+    num.className = "num " + toneClass(value);
+    num.textContent = signed(value);
+    item.append(rankCell(row, rankMax), themeCell(row), bar, num);
     table.append(item);
   }
 }
@@ -187,64 +263,153 @@ function appendRows(table, rows, extraClass) {
 function headerRow() {
   const head = document.createElement("div");
   head.className = "rotation-head";
-  head.setAttribute("aria-hidden", "true");
-  const labels = ["Rank", "Theme", "St", "1d", "RS"];
-  for (const label of labels) {
-    const el = document.createElement("div");
-    if (label === "1d" || label === "RS") el.className = "num";
-    el.textContent = label;
-    head.append(el);
+  const rank = document.createElement("div");
+  rank.textContent = "Rank";
+  const theme = document.createElement("div");
+  theme.textContent = "Theme";
+  const metric = document.createElement("div");
+  metric.className = "mini-tabs";
+  metric.setAttribute("role", "tablist");
+  metric.setAttribute("aria-label", "Rotation bar");
+  for (const item of ROTATION_METRICS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = item.label;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", item.key === state.rotationMetric ? "true" : "false");
+    btn.addEventListener("click", () => {
+      if (state.rotationMetric === item.key) return;
+      state.rotationMetric = item.key;
+      paintRotation();
+    });
+    metric.append(btn);
   }
+  const val = document.createElement("div");
+  val.className = "num";
+  val.textContent = "";
+  head.append(rank, theme, metric, val);
   return head;
 }
 
-function renderRotation(rotation, snapshots) {
+function paintRotation() {
   const root = document.getElementById("rotation");
   const sub = document.getElementById("rotation-sub");
+  const rotation = state.rotation;
   root.innerHTML = "";
   if (!rotation) {
-    sub.textContent = "Rotation data has not been published yet.";
+    sub.textContent = "";
+    root.innerHTML = "<p class=\"muted\">Rotation data has not been published yet.</p>";
     return;
   }
   const versus = rotation.versus ? formatShortDate(rotation.versus) : null;
-  const label = rotation.versus_label || "previous session";
-  sub.textContent = versus
-    ? `Versus ${versus} (${label}), ranked by 1-month return. RS is the 1-day return versus SPY.`
-    : "No prior session to compare yet.";
+  sub.textContent = versus ? `vs ${versus}` : "";
 
   const banners = document.createElement("div");
   banners.className = "rotation-banners";
   for (const change of rotation.stage_changes || []) {
     const el = document.createElement("p");
     el.className = `rotation-banner ${change.direction || "change"}`;
-    const from = STAGE_LABELS[change.from] || change.from;
-    const to = STAGE_LABELS[change.to] || change.to;
-    el.textContent = `${change.symbol}: ${from} → ${to}`;
+    el.textContent = `${change.symbol}: ${STAGE_LABELS[change.from] || change.from} → ${STAGE_LABELS[change.to] || change.to}`;
     banners.append(el);
   }
   if (banners.childElementCount) root.append(banners);
 
+  const rows = rotation.rows || [];
+  const benches = enrichBenches(rotation, state.snapshots);
+  const metricKey = state.rotationMetric;
+  const all = rows.concat(benches);
+  const valueMax = maxAbs(all.map((row) => metricValue(row, metricKey)));
+  const rankMax = maxAbs(rows.map((row) => row.rank_change || 0));
+
   const table = document.createElement("div");
   table.className = "rotation-table";
   table.append(headerRow());
-  appendRows(table, rotation.rows || []);
-  const benches = benchmarksFrom(rotation, snapshots);
+  appendVisualRows(table, rows, "", metricKey, valueMax, rankMax);
   if (benches.length) {
     const divider = document.createElement("div");
     divider.className = "rotation-group-label";
     divider.textContent = "Benchmarks";
     table.append(divider);
-    appendRows(table, benches, "benchmark");
+    appendVisualRows(table, benches, "benchmark", metricKey, valueMax, rankMax);
   }
   root.append(table);
+}
+
+function chartUniverse() {
+  const rotation = state.rotation || {};
+  const snapshots = state.snapshots || {};
+  const themes = (rotation.rows && rotation.rows.length
+    ? rotation.rows
+    : snapshots.themes || []
+  ).map((row) => ({ ...row, is_benchmark: false }));
+  const benches = enrichBenches(rotation, snapshots);
+  return themes.concat(benches);
+}
+
+function paintReturnsChart() {
+  const root = document.getElementById("returns-chart");
+  const tabs = document.getElementById("returns-tabs");
+  root.innerHTML = "";
+  tabs.innerHTML = "";
+  const rows = chartUniverse();
+  if (!rows.length) {
+    root.innerHTML = "<p class=\"muted\">Returns are not available yet.</p>";
+    return;
+  }
+  for (const item of RETURN_WINDOWS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = item.label;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", item.key === state.returnsWindow ? "true" : "false");
+    btn.addEventListener("click", () => {
+      if (state.returnsWindow === item.key) return;
+      state.returnsWindow = item.key;
+      paintReturnsChart();
+    });
+    tabs.append(btn);
+  }
+
+  const key = state.returnsWindow;
+  const spy = rows.find((row) => row.symbol === "SPY");
+  const spyVal = spy ? metricValue(spy, key) : null;
+  const sorted = rows
+    .filter((row) => metricValue(row, key) != null)
+    .sort((a, b) => metricValue(b, key) - metricValue(a, key));
+  const max = maxAbs(sorted.map((row) => metricValue(row, key)));
+
+  const list = document.createElement("div");
+  list.className = "ret-list";
+  for (const row of sorted) {
+    const value = metricValue(row, key);
+    const item = document.createElement("div");
+    item.className = "ret-row" + (row.is_benchmark ? " muted" : "");
+    const label = document.createElement("div");
+    label.className = "ret-label";
+    label.title = STAGE_LABELS[row.stage] || row.stage || "";
+    label.append(stageDot(row.stage));
+    const sym = document.createElement("span");
+    sym.className = "ret-sym";
+    sym.textContent = row.symbol;
+    label.append(sym);
+    const bar = divergingBar(value, max, { muted: Boolean(row.is_benchmark), ref: spyVal });
+    const num = document.createElement("div");
+    num.className = "num " + toneClass(value);
+    num.textContent = signed(value);
+    item.append(label, bar, num);
+    list.append(item);
+  }
+  root.append(list);
 }
 
 function renderCharts(manifest) {
   const root = document.getElementById("charts");
   root.innerHTML = "";
-  const images = (manifest.images || []).filter((item) => item.kind !== "rotation");
+  const images = (manifest.images || []).filter(
+    (item) => item.kind === "stages" || item.kind === "leaders"
+  );
   if (!images.length) {
-    root.innerHTML = "<p class=\"muted\">Charts have not been published yet.</p>";
+    root.innerHTML = "<p class=\"muted\">Weekly stage charts have not been published yet.</p>";
     return;
   }
   const bust = encodeURIComponent(manifest.generated_at || manifest.as_of || "");
@@ -278,10 +443,11 @@ async function load() {
     }
     const summary = await summaryRes.json();
     const manifest = await manifestRes.json();
-    const rotation = rotationRes.ok ? await rotationRes.json() : null;
-    const snapshots = snapshotsRes.ok ? await snapshotsRes.json() : null;
+    state.rotation = rotationRes.ok ? await rotationRes.json() : null;
+    state.snapshots = snapshotsRes.ok ? await snapshotsRes.json() : null;
     asOf.textContent = formatCloseDate(summary.as_of || manifest.as_of);
-    renderRotation(rotation, snapshots);
+    paintRotation();
+    paintReturnsChart();
     renderSummary(summary);
     renderCharts(manifest);
   } catch (err) {
@@ -289,6 +455,7 @@ async function load() {
     document.getElementById("summary").innerHTML =
       "<p class=\"muted\">They appear after the first daily run following the US close.</p>";
     document.getElementById("charts").innerHTML = "";
+    document.getElementById("returns-chart").innerHTML = "";
     document.getElementById("rotation-sub").textContent = "";
     console.warn(err);
   }
