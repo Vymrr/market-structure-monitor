@@ -17,14 +17,16 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages-and-scan
-  cancel-in-progress: true
-
+# Scan work is in its own group so a new 5-minute scan can cancel an older
+# scan. Pages deploys share pages-and-scan with Theme stages and wait
+# instead of cancelling a mid-session themes deploy.
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: market-structure-scan
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,6 +53,26 @@ jobs:
           else
             python -m msm scan
           fi
+      - name: Keep live theme charts
+        run: |
+          # Mid-day Theme stages deploys are not committed. Re-attach the
+          # live themes/latest JSON so this scan deploy does not roll the
+          # rotation page back to the last official close.
+          BASE="https://vymrr.github.io/market-structure-monitor/themes/latest"
+          TMP="$(mktemp -d)"
+          ok=0
+          for f in rotation.json snapshots.json summary.json weekly.json manifest.json summary.md; do
+            if curl -fsSL --retry 2 --retry-delay 1 "$BASE/$f" -o "$TMP/$f"; then
+              ok=$((ok + 1))
+            fi
+          done
+          if [ "$ok" -ge 4 ] && python3 -c "import json; json.load(open('$TMP/rotation.json'))"; then
+            mkdir -p web/themes/latest
+            cp "$TMP"/* web/themes/latest/
+            echo "Restored live theme latest ($ok files)"
+          else
+            echo "Could not restore live theme files; keeping checkout copies."
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload dashboard
@@ -61,6 +83,9 @@ jobs:
     needs: scan
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: pages-and-scan
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
