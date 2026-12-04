@@ -244,5 +244,27 @@
       "rs_spy_1m_change": 1.1381887652591534,
       "highlight": false
     }
+  ],
+  "benchmarks": [
+    {
+      "symbol": "SPY",
+      "theme": "S&P 500",
+      "stage": "Stage 3",
+      "ret_1d": 0.04331095614367175,
+      "ret_5d": 3.1365955191662964,
+      "ret_1m": -2.011000649714745,
+      "rs_spy_1d": 0.0,
+      "is_benchmark": true
+    },
+    {
+      "symbol": "QQQ",
+      "theme": "Nasdaq 100",
+      "stage": "Stage 4 (early)",
+      "ret_1d": 0.8855346700129552,
+      "ret_5d": 6.0306312858591005,
+      "ret_1m": -1.9145539912793663,
+      "rs_spy_1d": 0.8422237138692834,
+      "is_benchmark": true
+    }
   ]
 }
