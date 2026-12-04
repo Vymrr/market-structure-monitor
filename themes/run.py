@@ -22,6 +22,7 @@ import requests
 from .charts import draw_leaders, draw_return_pages, draw_rotation, draw_stage_pages
 from .config import BENCHMARKS, THEMES, USER_AGENT
 from .data import FetchError, fetch_symbol
+from .session import decide_run_mode, format_quote_stamp, write_gate_output
 from .rotation import (
     compare_rotation,
     history_record,
@@ -145,6 +146,7 @@ def write_summary_json(
     as_of: date,
     themes: list[ThemeSnapshot],
     benchmarks: list[ThemeSnapshot],
+    stamp: dict | None = None,
 ) -> dict:
     payload = {
         "as_of": as_of.isoformat(),
@@ -156,6 +158,8 @@ def write_summary_json(
         ],
         "disclaimer": "Research only. Not advice.",
     }
+    if stamp:
+        payload.update(stamp)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
 
@@ -167,6 +171,7 @@ def write_weekly_series(
     snaps: list[ThemeSnapshot],
     series_map: dict,
     lookback_weeks: int = 52,
+    stamp: dict | None = None,
 ) -> None:
     """Last year of weekly closes and 30-week SMAs, for the native page charts."""
     series = []
@@ -195,6 +200,8 @@ def write_weekly_series(
         "lookback_weeks": lookback_weeks,
         "series": series,
     }
+    if stamp:
+        payload.update(stamp)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 
@@ -205,6 +212,7 @@ def write_manifest(
     stage_paths: list[Path],
     leaders_path: Path,
     rotation_path: Path | None = None,
+    stamp: dict | None = None,
 ) -> dict:
     images: list[dict] = []
     if rotation_path is not None and rotation_path.exists():
@@ -221,7 +229,17 @@ def write_manifest(
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "images": images,
     }
+    if stamp:
+        payload.update(stamp)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return payload
+
+
+
+def attach_stamp(payload: dict, *, intraday: bool, quote_time) -> dict:
+    payload["intraday"] = bool(intraday)
+    if quote_time is not None:
+        payload.update(format_quote_stamp(quote_time))
     return payload
 
 
@@ -230,7 +248,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--out",
         type=Path,
-        required=True,
+        default=None,
         help="Output directory (for example web/themes/latest)",
     )
     p.add_argument(
@@ -239,11 +257,31 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Directory for per-day history JSON (default: <out>/../history if out ends in latest, else <out>/history)",
     )
+    p.add_argument(
+        "--intraday",
+        action="store_true",
+        help="Use the latest live price for 1d/rank/RS and do not write a history file",
+    )
+    p.add_argument(
+        "--session-gate",
+        action="store_true",
+        help="Print GitHub Actions outputs for skip/mode and exit (no fetch)",
+    )
     return p.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.session_gate:
+        import os
+        event = os.environ.get("THEMES_EVENT") or os.environ.get("GITHUB_EVENT_NAME") or ""
+        cron = os.environ.get("THEMES_CRON") or ""
+        mode, reason = decide_run_mode(event, cron)
+        write_gate_output(mode, reason)
+        return 0
+    if args.out is None:
+        print("error: --out is required unless --session-gate is set", file=sys.stderr)
+        return 2
     t0 = time.time()
     session = requests.Session()
     session.headers.update(
@@ -262,7 +300,7 @@ def main() -> int:
     for row, is_bench in universe:
         symbol = row["symbol"]
         try:
-            series = fetch_symbol(symbol, session)
+            series = fetch_symbol(symbol, session, include_in_progress=args.intraday)
             series_map[symbol] = series
             snaps.append(snapshot_for(symbol, row["theme"], is_bench, series))
         except (FetchError, ValueError, KeyError) as exc:
@@ -298,13 +336,20 @@ def main() -> int:
         history_dir = out_dir / "history"
 
     today_record = history_record(as_of, snaps, backfill=False)
-    save_history(history_dir, today_record)
+    if args.intraday:
+        print(f"Intraday run: not writing history for {as_of.isoformat()} (close-to-close is reserved for the post-close job)")
+    else:
+        save_history(history_dir, today_record)
 
     prev_date = previous_session(as_of, series_map)
     prev_record, prev_backfill = resolve_prior_record(prev_date, history_dir, universe, series_map)
     day_cmp = compare_rotation(as_of, today_record, prev_record, prev_date, "previous session")
     if prev_backfill:
         print(f"Backfilled history for {prev_date.isoformat()} from price history")
+
+    quote_times = [series.get("quote_time") for series in series_map.values() if series.get("quote_time")]
+    quote_time = max(quote_times) if quote_times else datetime.now(timezone.utc)
+    attach_stamp(day_cmp, intraday=args.intraday, quote_time=quote_time)
 
     leaders_path = out_dir / "leaders.png"
     rotation_path = out_dir / "rotation.png"
@@ -319,23 +364,29 @@ def main() -> int:
     return_paths = draw_return_pages(themes, benches, as_of, out_dir)
     stage_paths = draw_stage_pages(themes, series_map, as_of, out_dir)
     draw_leaders(themes, series_map, as_of, leaders_path)
+    stamp = attach_stamp({}, intraday=args.intraday, quote_time=quote_time)
     write_summary(summary_path, as_of, themes, benches)
-    write_summary_json(summary_json_path, as_of, themes, benches)
+    write_summary_json(summary_json_path, as_of, themes, benches, stamp=stamp)
     weekly_path = out_dir / "weekly.json"
-    write_weekly_series(weekly_path, as_of, themes + benches, series_map)
+    write_weekly_series(weekly_path, as_of, themes + benches, series_map, stamp=stamp)
 
-    payload = {
-        "as_of": as_of.isoformat(),
-        "source": "Yahoo Finance chart API, raw closes",
-        "themes": [s.as_plain() for s in themes],
-        "benchmarks": [s.as_plain() for s in benches],
-        "errors": errors,
-    }
+    payload = attach_stamp(
+        {
+            "as_of": as_of.isoformat(),
+            "source": "Yahoo Finance chart API, raw closes",
+            "themes": [s.as_plain() for s in themes],
+            "benchmarks": [s.as_plain() for s in benches],
+            "errors": errors,
+        },
+        intraday=args.intraday,
+        quote_time=quote_time,
+    )
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    write_manifest(manifest_path, as_of, return_paths, stage_paths, leaders_path, rotation_path)
+    write_manifest(manifest_path, as_of, return_paths, stage_paths, leaders_path, rotation_path, stamp=stamp)
 
     elapsed = time.time() - t0
-    print(f"As of {as_of.isoformat()} close")
+    label = "intraday" if args.intraday else "close"
+    print(f"As of {as_of.isoformat()} ({label}) {day_cmp.get('quote_time_et', '')} / {day_cmp.get('quote_time_sgt', '')}")
     for s in themes:
         print(
             f"  {s.symbol:5} {s.stage:<32} {_fmt_px(s.weekly_close):>8} vs "

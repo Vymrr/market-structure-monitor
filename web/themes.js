@@ -71,6 +71,52 @@ function formatCloseDate(iso) {
   }).format(d) + " close";
 }
 
+function formatHm(iso, timeZone) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+  }).formatToParts(d);
+  const hour = parts.find((p) => p.type === "hour")?.value;
+  const minute = parts.find((p) => p.type === "minute")?.value;
+  return hour && minute ? `${hour}:${minute}` : "";
+}
+
+function asOfParts(summary, rotation, manifest) {
+  const src = [rotation, summary, manifest].find((obj) => obj && obj.as_of) || {};
+  const iso = src.as_of;
+  const quote = src.quote_time;
+  const intraday = Boolean(src.intraday);
+  if (!intraday || !quote) return { title: formatCloseDate(iso), sub: "" };
+  const datePart = formatCloseDate(iso).replace(/ close$/, "");
+  const et = src.quote_time_et || `${formatHm(quote, "America/New_York")} ET`;
+  const sgt = src.quote_time_sgt || `${formatHm(quote, "Asia/Singapore")} SGT`;
+  return { title: datePart, sub: `As of ${et} / ${sgt}` };
+}
+
+function paintAsOf(summary, rotation, manifest) {
+  const el = document.getElementById("as-of");
+  const { title, sub } = asOfParts(summary, rotation, manifest);
+  el.textContent = title;
+  let extra = document.getElementById("as-of-time");
+  if (sub) {
+    if (!extra) {
+      extra = document.createElement("span");
+      extra.id = "as-of-time";
+      extra.className = "as-of-time";
+      el.append(document.createElement("br"), extra);
+    }
+    extra.textContent = sub;
+  } else if (extra) {
+    extra.remove();
+    const br = el.querySelector("br");
+    if (br) br.remove();
+  }
+}
+
 function formatShortDate(iso) {
   if (!iso) return "";
   const [year, month, day] = iso.split("-").map(Number);
@@ -584,7 +630,7 @@ async function load() {
     state.rotation = rotationRes.ok ? await rotationRes.json() : null;
     state.snapshots = snapshotsRes.ok ? await snapshotsRes.json() : null;
     state.weekly = weeklyRes.ok ? await weeklyRes.json() : null;
-    asOf.textContent = formatCloseDate(summary.as_of || manifest.as_of);
+    paintAsOf(summary, state.rotation, manifest);
     paintRotation();
     paintReturnsChart();
     renderSummary(summary);

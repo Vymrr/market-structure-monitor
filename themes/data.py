@@ -109,10 +109,43 @@ def weekly_from_daily(daily: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(weeks.values())
 
 
-def fetch_symbol(symbol: str, session: requests.Session) -> dict[str, Any]:
+def apply_live_quote(daily: list[dict[str, Any]], meta: dict[str, Any], now: datetime | None = None) -> list[dict[str, Any]]:
+    """If Yahoo has a live regular-session price for today, use it as the last close."""
+    if not daily:
+        return daily
+    price = meta.get("regularMarketPrice")
+    if price is None:
+        return daily
+    now_ny = (now or datetime.now(timezone.utc)).astimezone(NY)
+    last = daily[-1]
+    if last["dt"].date() != now_ny.date():
+        return daily
+    last = dict(last)
+    last["close"] = float(price)
+    return daily[:-1] + [last]
+
+
+def quote_datetime(meta: dict[str, Any]) -> datetime | None:
+    ts = meta.get("regularMarketTime")
+    if ts is None:
+        return None
+    try:
+        return datetime.fromtimestamp(int(ts), tz=timezone.utc)
+    except (TypeError, ValueError, OSError):
+        return None
+
+
+def fetch_symbol(
+    symbol: str,
+    session: requests.Session,
+    include_in_progress: bool = False,
+) -> dict[str, Any]:
     daily_raw, daily_meta = parse_bars(fetch_chart(symbol, "1d", session=session))
     weekly_raw, weekly_meta = parse_bars(fetch_chart(symbol, "1wk", session=session))
-    daily = drop_in_progress_daily(daily_raw, daily_meta)
+    if include_in_progress:
+        daily = apply_live_quote(daily_raw, daily_meta)
+    else:
+        daily = drop_in_progress_daily(daily_raw, daily_meta)
     weekly = weekly_from_daily(daily)
     name = daily_meta.get("shortName") or daily_meta.get("longName") or symbol
     return {
@@ -123,4 +156,5 @@ def fetch_symbol(symbol: str, session: requests.Session) -> dict[str, Any]:
         "weekly_yahoo": weekly_raw,
         "meta": daily_meta,
         "weekly_meta": weekly_meta,
+        "quote_time": quote_datetime(daily_meta),
     }

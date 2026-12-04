@@ -153,6 +153,16 @@ body.themes-page .as-of {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  white-space: pre-line;
+  line-height: 1.3;
+}
+body.themes-page .as-of-time {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 body.themes-page h2 .h-note {
   margin-left: 8px;
