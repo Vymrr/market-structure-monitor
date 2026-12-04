@@ -172,6 +172,13 @@ body.themes-page h2 .h-note {
   font-size: 12px;
   color: var(--muted);
 }
+.rot-caption {
+  margin: -2px 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.35;
+}
 body.themes-page .lede {
   margin: 0 0 10px;
   color: var(--muted);
@@ -209,7 +216,7 @@ body.themes-page footer {
 .rotation-head,
 .rotation-row {
   display: grid;
-  grid-template-columns: 48px minmax(118px, 0.9fr) minmax(0, 1.2fr) 48px;
+  grid-template-columns: 56px minmax(110px, 0.9fr) minmax(0, 1.2fr) 48px;
   gap: 6px;
   align-items: center;
   padding: 0 8px;
@@ -225,6 +232,16 @@ body.themes-page footer {
   background: var(--bg-elev-2);
 }
 .rotation-head .num { color: var(--muted); font-weight: 600; }
+.rank-head {
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+.rank-head span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
 .rotation-row {
   min-height: 52px;
   padding-top: 6px;
@@ -439,7 +456,7 @@ body.themes-page footer {
   color: var(--muted);
   border: none;
   border-radius: 0;
-  padding: 3px 9px;
+  padding: 3px 8px;
   font: 600 12px "IBM Plex Sans", system-ui, sans-serif;
   cursor: pointer;
 }

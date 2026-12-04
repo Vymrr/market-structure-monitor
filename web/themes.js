@@ -42,9 +42,16 @@ const STAGE_SORT = {
 };
 
 const ROTATION_METRICS = [
+  { key: "ret_1m", label: "1m" },
   { key: "ret_1d", label: "1d" },
   { key: "rs_spy_1d", label: "RS" },
 ];
+
+const ROTATION_CAPTIONS = {
+  ret_1m: "Ranked by 1-month return; arrows = rank change vs previous close",
+  ret_1d: "Bars show 1-day return; rows stay ranked by 1-month return",
+  rs_spy_1d: "Bars show 1-day return vs SPY; rows stay ranked by 1-month return",
+};
 
 const RETURN_WINDOWS = [
   { key: "ret_1d", label: "1d" },
@@ -55,7 +62,7 @@ const RETURN_WINDOWS = [
 const state = {
   rotation: null,
   snapshots: null,
-  rotationMetric: "ret_1d",
+  rotationMetric: "ret_1m",
   returnsWindow: "ret_1d",
 };
 
@@ -343,7 +350,11 @@ function headerRow() {
   const head = document.createElement("div");
   head.className = "rotation-head";
   const rank = document.createElement("div");
+  rank.className = "rank-head";
   rank.textContent = "Rank";
+  const rankHint = document.createElement("span");
+  rankHint.textContent = "(1-month)";
+  rank.append(document.createElement("br"), rankHint);
   const theme = document.createElement("div");
   theme.textContent = "Theme";
   const metric = document.createElement("div");
@@ -377,11 +388,17 @@ function paintRotation() {
   root.innerHTML = "";
   if (!rotation) {
     sub.textContent = "";
+    const cap = document.getElementById("rotation-caption");
+    if (cap) cap.textContent = "";
     root.innerHTML = "<p class=\"muted\">Rotation data has not been published yet.</p>";
     return;
   }
   const versus = rotation.versus ? formatShortDate(rotation.versus) : null;
   sub.textContent = versus ? `vs ${versus}` : "";
+  const caption = document.getElementById("rotation-caption");
+  if (caption) {
+    caption.textContent = ROTATION_CAPTIONS[state.rotationMetric] || ROTATION_CAPTIONS.ret_1m;
+  }
 
   const banners = document.createElement("div");
   banners.className = "rotation-banners";
