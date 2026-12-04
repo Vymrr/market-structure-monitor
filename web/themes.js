@@ -41,28 +41,37 @@ const STAGE_SORT = {
   "Stage 4": 5,
 };
 
-const ROTATION_METRICS = [
-  { key: "ret_1m", label: "1m" },
-  { key: "ret_1d", label: "1d" },
-  { key: "rs_spy_1d", label: "RS" },
-];
-
-const ROTATION_CAPTIONS = {
-  ret_1m: "Ranked by 1-month return; arrows = rank change vs previous close",
-  ret_1d: "Bars show 1-day return; rows stay ranked by 1-month return",
-  rs_spy_1d: "Bars show 1-day return vs SPY; rows stay ranked by 1-month return",
-};
-
-const RETURN_WINDOWS = [
+const ROTATION_VIEWS = [
+  { key: "flow", label: "In / out" },
   { key: "ret_1d", label: "1d" },
   { key: "ret_5d", label: "5d" },
   { key: "ret_1m", label: "1m" },
 ];
 
+const FLOW_CAPTION =
+  "Rotating in = beating SPY over the past 5 days; rotating out = lagging. Strength is that 5-day margin. Leading already led the month; Improving is catching up.";
+
+const RAW_CAPTIONS = {
+  ret_1d: "Raw 1-day returns, strongest first. The dashed line is SPY.",
+  ret_5d: "Raw 5-day returns, strongest first. The dashed line is SPY.",
+  ret_1m: "Raw 1-month returns, strongest first. The dashed line is SPY.",
+};
+
+const QUAD_LABELS = {
+  leading: "Leading",
+  improving: "Improving",
+  weakening: "Weakening",
+  lagging: "Lagging",
+};
+
+// Inside ± this many percentage points of SPY over 5 days is Neutral.
+const NEUTRAL_BAND = 0.5;
+
 const state = {
   rotation: null,
   snapshots: null,
-  rotationMetric: "ret_1m",
+  weekly: null,
+  rotationView: "flow",
   returnsWindow: "ret_1d",
 };
 
@@ -237,6 +246,18 @@ function enrichBenches(rotation, snapshots) {
           : ret_1d != null && spySrc.ret_1d != null
             ? ret_1d - spySrc.ret_1d
             : null,
+      rs_spy_5d:
+        row.rs_spy_5d != null
+          ? row.rs_spy_5d
+          : ret_5d != null && spySrc.ret_5d != null
+            ? ret_5d - spySrc.ret_5d
+            : null,
+      rs_spy_1m:
+        row.rs_spy_1m != null
+          ? row.rs_spy_1m
+          : ret_1m != null && spySrc.ret_1m != null
+            ? ret_1m - spySrc.ret_1m
+            : null,
       is_benchmark: true,
     };
   });
@@ -277,128 +298,322 @@ function renderSummary(summary) {
   }
 }
 
-function rankCell(row, rankMax) {
-  const cell = document.createElement("div");
-  cell.className = "rank-cell";
-  if (row.is_benchmark) {
-    const flat = document.createElement("span");
-    flat.className = "rank-move flat";
-    flat.textContent = "—";
-    cell.append(flat, divergingBar(0, rankMax, { small: true, muted: true }));
-    return cell;
-  }
-  const top = document.createElement("div");
-  top.className = "rank-line";
-  const rank = document.createElement("span");
-  rank.textContent = row.rank != null ? `#${row.rank}` : "#—";
-  const move = document.createElement("span");
-  const change = row.rank_change;
-  if (change == null && row.rank_prev == null) {
-    move.className = "rank-move flat";
-    move.textContent = "new";
-  } else if (!change) {
-    move.className = "rank-move flat";
-    move.textContent = "—";
-  } else if (change > 0) {
-    move.className = "rank-move up";
-    move.textContent = `▲${change}`;
-  } else {
-    move.className = "rank-move down";
-    move.textContent = `▼${Math.abs(change)}`;
-  }
-  top.append(rank, move);
-  cell.append(top, divergingBar(change || 0, rankMax, { small: true }));
-  return cell;
+function spyBench() {
+  const benches = enrichBenches(state.rotation, state.snapshots);
+  return benches.find((row) => row.symbol === "SPY") || null;
 }
 
-function themeCell(row) {
-  const name = document.createElement("div");
-  name.className = "rotation-name";
-  name.title = row.theme ? `${row.symbol} · ${row.theme}` : row.symbol;
-  const text = document.createElement("div");
-  text.className = "rotation-text";
-  const sym = document.createElement("span");
-  sym.className = "rotation-sym";
-  sym.textContent = row.symbol;
-  text.append(sym);
-  if (row.theme) {
-    const theme = document.createElement("span");
-    theme.className = "rotation-theme";
-    theme.textContent = row.theme;
-    text.append(theme);
-  }
-  name.append(stageDot(row.stage), text);
-  return name;
+function rsVsSpy(row, windowKey, spy) {
+  if (!spy) return null;
+  const direct = {
+    ret_1d: row.rs_spy_1d,
+    ret_5d: row.rs_spy_5d,
+    ret_1m: row.rs_spy_1m,
+  }[windowKey];
+  if (direct != null) return direct;
+  const ret = row[windowKey];
+  const bench = spy[windowKey];
+  if (ret == null || bench == null) return null;
+  return ret - bench;
 }
 
-function appendVisualRows(table, rows, extraClass, metricKey, valueMax, rankMax) {
-  for (const row of rows) {
-    const item = document.createElement("div");
-    item.className = "rotation-row" + (row.highlight ? " highlight" : "") + (extraClass ? ` ${extraClass}` : "");
-    const value = metricValue(row, metricKey);
-    const muted = Boolean(row.is_benchmark);
-    const bar = divergingBar(value, valueMax, { muted });
-    const num = document.createElement("div");
-    num.className = "num " + toneClass(value);
-    num.textContent = signed(value);
-    item.append(rankCell(row, rankMax), themeCell(row), bar, num);
-    table.append(item);
+function flowMetrics(row, spy) {
+  const rs5 = rsVsSpy(row, "ret_5d", spy);
+  const rs1m = rsVsSpy(row, "ret_1m", spy);
+  let quad = "";
+  if (rs5 != null && rs1m != null) {
+    if (rs5 >= 0 && rs1m >= 0) quad = "leading";
+    else if (rs5 >= 0 && rs1m < 0) quad = "improving";
+    else if (rs5 < 0 && rs1m >= 0) quad = "weakening";
+    else quad = "lagging";
+  } else if (rs5 != null) {
+    quad = rs5 >= 0 ? "improving" : "lagging";
   }
+  let group = "neutral";
+  if (rs5 != null) {
+    if (rs5 > NEUTRAL_BAND) group = "in";
+    else if (rs5 < -NEUTRAL_BAND) group = "out";
+  }
+  return { rs5, rs1m, quad, group, score: rs5 };
 }
 
-function headerRow() {
-  const head = document.createElement("div");
-  head.className = "rotation-head";
-  const rank = document.createElement("div");
-  rank.className = "rank-head";
-  rank.textContent = "Rank";
-  const rankHint = document.createElement("span");
-  rankHint.textContent = "(1-month)";
-  rank.append(document.createElement("br"), rankHint);
-  const theme = document.createElement("div");
-  theme.textContent = "Theme";
-  const metric = document.createElement("div");
-  metric.className = "mini-tabs";
-  metric.setAttribute("role", "tablist");
-  metric.setAttribute("aria-label", "Rotation bar");
-  for (const item of ROTATION_METRICS) {
+function scoredThemes() {
+  const rotation = state.rotation || {};
+  const spy = spyBench();
+  const rows = rotation.rows || [];
+  return rows.map((row) => {
+    const m = flowMetrics(row, spy);
+    return { ...row, ...m, is_benchmark: false };
+  });
+}
+
+function paintViewTabs() {
+  const tabs = document.getElementById("rotation-tabs");
+  if (!tabs) return;
+  tabs.innerHTML = "";
+  for (const item of ROTATION_VIEWS) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = item.label;
     btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", item.key === state.rotationMetric ? "true" : "false");
+    btn.setAttribute("aria-selected", item.key === state.rotationView ? "true" : "false");
     btn.addEventListener("click", () => {
-      if (state.rotationMetric === item.key) return;
-      state.rotationMetric = item.key;
+      if (state.rotationView === item.key) return;
+      state.rotationView = item.key;
       paintRotation();
     });
-    metric.append(btn);
+    tabs.append(btn);
   }
+}
+
+function flowRow(row, max) {
+  const item = document.createElement("div");
+  item.className = "flow-row" + (row.group ? ` ${row.group}` : "");
+  const name = document.createElement("div");
+  name.className = "flow-name";
+  const top = document.createElement("div");
+  top.className = "flow-top";
+  top.append(stageDot(row.stage));
+  const ident = document.createElement("div");
+  ident.className = "flow-id";
+  const line = document.createElement("div");
+  line.className = "flow-sym-line";
+  const sym = document.createElement("div");
+  sym.className = "flow-sym";
+  sym.textContent = row.symbol;
+  line.append(sym);
+  if (row.quad && QUAD_LABELS[row.quad]) {
+    const tag = document.createElement("span");
+    tag.className = "quad-tag " + row.quad;
+    tag.textContent = QUAD_LABELS[row.quad];
+    line.append(tag);
+  }
+  ident.append(line);
+  if (row.theme) {
+    const theme = document.createElement("div");
+    theme.className = "flow-theme";
+    theme.textContent = row.theme;
+    ident.append(theme);
+  }
+  top.append(ident);
+  const meta = document.createElement("div");
+  meta.className = "flow-meta";
+  const nums = document.createElement("span");
+  nums.className = "flow-rs";
+  nums.textContent = `5d ${signed(row.rs5)}  ·  1m ${signed(row.rs1m)}`;
+  meta.append(nums);
+  name.append(top, meta);
+  const bar = divergingBar(row.score, max);
   const val = document.createElement("div");
-  val.className = "num";
-  val.textContent = "";
-  head.append(rank, theme, metric, val);
-  return head;
+  val.className = "num " + toneClass(row.score);
+  val.textContent = signed(row.score);
+  item.append(name, bar, val);
+  return item;
+}
+
+function appendGroup(root, title, rows, max, emptyText, kind) {
+  const box = document.createElement("div");
+  box.className = "flow-group" + (kind ? " " + kind : "");
+  const h = document.createElement("h3");
+  h.textContent = rows.length ? `${title} · ${rows.length}` : title;
+  box.append(h);
+  if (!rows.length) {
+    const p = document.createElement("p");
+    p.className = "flow-empty";
+    p.textContent = emptyText;
+    box.append(p);
+  } else {
+    const list = document.createElement("div");
+    list.className = "flow-list";
+    for (const row of rows) list.append(flowRow(row, max));
+    box.append(list);
+  }
+  root.append(box);
+}
+
+function appendNeutral(root, rows, max) {
+  if (!rows.length) return;
+  const wrap = document.createElement("details");
+  wrap.className = "flow-group neutral";
+  const h = document.createElement("summary");
+  h.textContent = `Neutral · ${rows.length}`;
+  wrap.append(h);
+  const list = document.createElement("div");
+  list.className = "flow-list";
+  for (const row of rows) list.append(flowRow(row, max));
+  wrap.append(list);
+  root.append(wrap);
+}
+
+function rrgChart(rows) {
+  const pts = rows.filter((r) => r.rs5 != null && r.rs1m != null);
+  if (pts.length < 3) return null;
+  const w = 400, h = 220, padL = 36, padR = 36, padT = 22, padB = 24;
+  const xs = pts.map((r) => r.rs1m);
+  const ys = pts.map((r) => r.rs5);
+  const maxX = Math.max(4, ...xs.map(Math.abs));
+  const maxY = Math.max(4, ...ys.map(Math.abs));
+  const xAt = (v) => padL + ((v + maxX) / (2 * maxX)) * (w - padL - padR);
+  const yAt = (v) => padT + (1 - (v + maxY) / (2 * maxY)) * (h - padT - padB);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("class", "rrg-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Relative strength vs SPY: 1-month on the x-axis, 5-day on the y-axis");
+
+  const add = (name, attrs, text) => {
+    const el = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text != null) el.textContent = text;
+    svg.append(el);
+    return el;
+  };
+  add("line", { x1: xAt(0), y1: padT, x2: xAt(0), y2: h - padB, class: "rrg-axis" });
+  add("line", { x1: padL, y1: yAt(0), x2: w - padR, y2: yAt(0), class: "rrg-axis" });
+  const qFont = { "font-size": "10", "font-family": "IBM Plex Sans, system-ui, sans-serif", class: "rrg-quad" };
+  add("text", { x: w - padR - 2, y: padT + 10, "text-anchor": "end", ...qFont }, "Leading");
+  add("text", { x: padL + 2, y: padT + 10, "text-anchor": "start", ...qFont }, "Improving");
+  add("text", { x: padL + 2, y: h - padB - 4, "text-anchor": "start", ...qFont }, "Lagging");
+  add("text", { x: w - padR - 2, y: h - padB - 4, "text-anchor": "end", ...qFont }, "Weakening");
+
+  const placed = [];
+  const boxOf = (t, text) => {
+    const width = text.length * 6.2;
+    const left = t.anchor === "end" ? t.x - width : t.x;
+    return { left, right: left + width, top: t.y - 8, bottom: t.y + 2 };
+  };
+  const overlaps = (a, b) => a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom + 1 && b.top < a.bottom + 1;
+  const ordered = pts.slice().sort((a, b) => Math.abs(b.rs5) + Math.abs(b.rs1m) - (Math.abs(a.rs5) + Math.abs(a.rs1m)));
+  const labelAt = [];
+  for (const row of ordered) {
+    const px = xAt(row.rs1m);
+    const py = yAt(row.rs5);
+    const tries = [];
+    for (const dy of [-4, 12, -14, 20, -22, 28]) {
+      tries.push({ x: px + 6, y: py + dy });
+      tries.push({ x: px - 6, y: py + dy, anchor: "end" });
+    }
+    let chosen = null;
+    for (const t of tries) {
+      const box = boxOf(t, row.symbol);
+      if (box.left < padL - 4 || box.right > w - 2) continue;
+      if (!placed.some((p) => overlaps(p, box))) {
+        chosen = t;
+        placed.push(box);
+        break;
+      }
+    }
+    labelAt.push({ row, px, py, ...(chosen || tries[0]), hideLabel: !chosen });
+  }
+  for (const item of labelAt) {
+    add("circle", {
+      cx: item.px.toFixed(1),
+      cy: item.py.toFixed(1),
+      r: "3.2",
+      class: "rrg-dot " + (item.row.group || item.row.quad || ""),
+    });
+  }
+  for (const item of labelAt) {
+    if (item.hideLabel) continue;
+    add(
+      "text",
+      {
+        x: item.x.toFixed(1),
+        y: item.y.toFixed(1),
+        "text-anchor": item.anchor || "start",
+        "font-size": "10",
+        "font-family": "IBM Plex Sans, system-ui, sans-serif",
+        class: "rrg-label",
+      },
+      item.row.symbol,
+    );
+  }
+  add("text", { x: w / 2, y: h - 4, "text-anchor": "middle", "font-size": "10", "font-family": "IBM Plex Sans, system-ui, sans-serif", class: "rrg-axis-label" }, "1-month RS vs SPY →");
+  return svg;
+}
+
+function paintFlow(root, rows) {
+  const incoming = rows.filter((r) => r.group === "in").sort((a, b) => b.score - a.score);
+  const outgoing = rows.filter((r) => r.group === "out").sort((a, b) => a.score - b.score);
+  const neutral = rows.filter((r) => r.group === "neutral").sort((a, b) => b.score - a.score);
+  const max = maxAbs(rows.map((r) => r.score));
+  appendGroup(root, "Rotating in", incoming, max, "None this close — no theme beat SPY over the past 5 days.", "in");
+  appendGroup(root, "Rotating out", outgoing, max, "None this close — no theme lagged SPY over the past 5 days.", "out");
+  appendNeutral(root, neutral, max);
+  const chart = rrgChart(rows);
+  if (chart) {
+    const fig = document.createElement("figure");
+    fig.className = "rrg-wrap";
+    const cap = document.createElement("figcaption");
+    cap.textContent = "Right of centre beat SPY over the month; above the mid-line beat SPY over 5 days.";
+    fig.append(chart, cap);
+    root.append(fig);
+  }
+}
+
+function rawRow(row, key, max, spyVal) {
+  const value = metricValue(row, key);
+  const item = document.createElement("div");
+  item.className = "flow-row raw" + (row.is_benchmark ? " muted" : "");
+  const name = document.createElement("div");
+  name.className = "flow-name";
+  const top = document.createElement("div");
+  top.className = "flow-top";
+  top.append(stageDot(row.stage));
+  const ident = document.createElement("div");
+  ident.className = "flow-id";
+  const sym = document.createElement("div");
+  sym.className = "flow-sym";
+  sym.textContent = row.symbol;
+  ident.append(sym);
+  if (row.theme) {
+    const theme = document.createElement("div");
+    theme.className = "flow-theme";
+    theme.textContent = row.theme;
+    ident.append(theme);
+  }
+  top.append(ident);
+  name.append(top);
+  const bar = divergingBar(value, max, { muted: Boolean(row.is_benchmark), ref: spyVal });
+  const val = document.createElement("div");
+  val.className = "num " + toneClass(value);
+  val.textContent = signed(value);
+  item.append(name, bar, val);
+  return item;
+}
+
+function paintRaw(root, key) {
+  const spy = spyBench();
+  const themes = scoredThemes();
+  const benches = enrichBenches(state.rotation, state.snapshots);
+  const rows = themes.concat(benches).filter((row) => metricValue(row, key) != null);
+  rows.sort((a, b) => metricValue(b, key) - metricValue(a, key));
+  const max = maxAbs(rows.map((row) => metricValue(row, key)));
+  const spyVal = spy ? metricValue(spy, key) : null;
+  const list = document.createElement("div");
+  list.className = "flow-list raw-list";
+  for (const row of rows) list.append(rawRow(row, key, max, spyVal));
+  root.append(list);
 }
 
 function paintRotation() {
   const root = document.getElementById("rotation");
   const sub = document.getElementById("rotation-sub");
+  const caption = document.getElementById("rotation-caption");
   const rotation = state.rotation;
   root.innerHTML = "";
+  paintViewTabs();
   if (!rotation) {
     sub.textContent = "";
-    const cap = document.getElementById("rotation-caption");
-    if (cap) cap.textContent = "";
+    if (caption) caption.textContent = "";
     root.innerHTML = "<p class=\"muted\">Rotation data has not been published yet.</p>";
     return;
   }
   const versus = rotation.versus ? formatShortDate(rotation.versus) : null;
   sub.textContent = versus ? `vs ${versus}` : "";
-  const caption = document.getElementById("rotation-caption");
-  if (caption) {
-    caption.textContent = ROTATION_CAPTIONS[state.rotationMetric] || ROTATION_CAPTIONS.ret_1m;
-  }
+  const view = state.rotationView;
+  if (caption) caption.textContent = view === "flow" ? FLOW_CAPTION : (RAW_CAPTIONS[view] || "");
 
   const banners = document.createElement("div");
   banners.className = "rotation-banners";
@@ -410,101 +625,8 @@ function paintRotation() {
   }
   if (banners.childElementCount) root.append(banners);
 
-  const rows = rotation.rows || [];
-  const benches = enrichBenches(rotation, state.snapshots);
-  const metricKey = state.rotationMetric;
-  const all = rows.concat(benches);
-  const valueMax = maxAbs(all.map((row) => metricValue(row, metricKey)));
-  const rankMax = maxAbs(rows.map((row) => row.rank_change || 0));
-
-  const table = document.createElement("div");
-  table.className = "rotation-table";
-  table.append(headerRow());
-  appendVisualRows(table, rows, "", metricKey, valueMax, rankMax);
-  if (benches.length) {
-    const divider = document.createElement("div");
-    divider.className = "rotation-group-label";
-    divider.textContent = "Benchmarks";
-    table.append(divider);
-    appendVisualRows(table, benches, "benchmark", metricKey, valueMax, rankMax);
-  }
-  root.append(table);
-}
-
-function chartUniverse() {
-  const rotation = state.rotation || {};
-  const snapshots = state.snapshots || {};
-  const themes = (rotation.rows && rotation.rows.length
-    ? rotation.rows
-    : snapshots.themes || []
-  ).map((row) => ({ ...row, is_benchmark: false }));
-  const benches = enrichBenches(rotation, snapshots);
-  return themes.concat(benches);
-}
-
-function paintReturnsChart() {
-  const root = document.getElementById("returns-chart");
-  const tabs = document.getElementById("returns-tabs");
-  root.innerHTML = "";
-  tabs.innerHTML = "";
-  const rows = chartUniverse();
-  if (!rows.length) {
-    root.innerHTML = "<p class=\"muted\">Returns are not available yet.</p>";
-    return;
-  }
-  for (const item of RETURN_WINDOWS) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = item.label;
-    btn.setAttribute("role", "tab");
-    btn.setAttribute("aria-selected", item.key === state.returnsWindow ? "true" : "false");
-    btn.addEventListener("click", () => {
-      if (state.returnsWindow === item.key) return;
-      state.returnsWindow = item.key;
-      paintReturnsChart();
-    });
-    tabs.append(btn);
-  }
-
-  const key = state.returnsWindow;
-  const spy = rows.find((row) => row.symbol === "SPY");
-  const spyVal = spy ? metricValue(spy, key) : null;
-  const sorted = rows
-    .filter((row) => metricValue(row, key) != null)
-    .sort((a, b) => metricValue(b, key) - metricValue(a, key));
-  const max = maxAbs(sorted.map((row) => metricValue(row, key)));
-
-  const list = document.createElement("div");
-  list.className = "ret-list";
-  for (const row of sorted) {
-    const value = metricValue(row, key);
-    const item = document.createElement("div");
-    item.className = "ret-row" + (row.is_benchmark ? " muted" : "");
-    const label = document.createElement("div");
-    label.className = "ret-label";
-    label.title = [row.theme, STAGE_LABELS[row.stage] || row.stage].filter(Boolean).join(" · ");
-    label.append(stageDot(row.stage));
-    const text = document.createElement("div");
-    text.className = "ret-text";
-    const sym = document.createElement("span");
-    sym.className = "ret-sym";
-    sym.textContent = row.symbol;
-    text.append(sym);
-    if (row.theme) {
-      const theme = document.createElement("span");
-      theme.className = "ret-theme";
-      theme.textContent = row.theme;
-      text.append(theme);
-    }
-    label.append(text);
-    const bar = divergingBar(value, max, { muted: Boolean(row.is_benchmark), ref: spyVal });
-    const num = document.createElement("div");
-    num.className = "num " + toneClass(value);
-    num.textContent = signed(value);
-    item.append(label, bar, num);
-    list.append(item);
-  }
-  root.append(list);
+  if (view === "flow") paintFlow(root, scoredThemes());
+  else paintRaw(root, view);
 }
 
 function fmtPx(value) {
@@ -649,7 +771,6 @@ async function load() {
     state.weekly = weeklyRes.ok ? await weeklyRes.json() : null;
     paintAsOf(summary, state.rotation, manifest);
     paintRotation();
-    paintReturnsChart();
     renderSummary(summary);
     renderWeeklyCharts(state.weekly);
   } catch (err) {
@@ -657,7 +778,6 @@ async function load() {
     document.getElementById("summary").innerHTML =
       "<p class=\"muted\">They appear after the first daily run following the US close.</p>";
     document.getElementById("charts").innerHTML = "";
-    document.getElementById("returns-chart").innerHTML = "";
     document.getElementById("rotation-sub").textContent = "";
     console.warn(err);
   }

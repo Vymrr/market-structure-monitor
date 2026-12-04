@@ -243,6 +243,7 @@ def compare_rotation(
             "ret_5d": row.get("ret_5d"),
             "ret_1m": row.get("ret_1m"),
             "rs_spy_1d": row.get("rs_spy_1d"),
+            "rs_spy_5d": row.get("rs_spy_5d"),
             "rs_spy_1m": rs_1m,
             "rs_spy_1m_prev": rs_1m_prev,
             "rs_spy_1m_change": (
@@ -272,6 +273,11 @@ def compare_rotation(
         rs = None
         if ret is not None and spy_1d is not None:
             rs = ret - spy_1d
+        benches_rs5 = None
+        if row.get("ret_5d") is not None and spy_5d is not None:
+            benches_rs5 = row.get("ret_5d") - spy_5d
+        elif row.get("rs_spy_5d") is not None:
+            benches_rs5 = row.get("rs_spy_5d")
         benchmarks.append(
             {
                 "symbol": row["symbol"],
@@ -281,6 +287,7 @@ def compare_rotation(
                 "ret_5d": row.get("ret_5d"),
                 "ret_1m": row.get("ret_1m"),
                 "rs_spy_1d": rs,
+                "rs_spy_5d": benches_rs5,
                 "is_benchmark": True,
             }
         )

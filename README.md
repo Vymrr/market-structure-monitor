@@ -32,9 +32,19 @@ The first scan **seeds a baseline and stays quiet**. After that you only get a p
 
 The live page is **https://vymrr.github.io/market-structure-monitor/**
 
-A second page, **[Theme stages](https://vymrr.github.io/market-structure-monitor/themes.html)**, shows Weinstein-style stages for a fixed list of theme ETFs (plus SPY and QQQ as unranked context), and a daily **Rotation** section versus the previous trading day (rank by 1-month return, 1-day return, and relative strength versus SPY). Stages use the weekly 30-week simple moving average on raw closes. They are research context only, not a buy gate. Each close is saved under `web/themes/history/YYYY-MM-DD.json`. If yesterday's file is missing, it is backfilled from price history so the first view already has a comparison.
+A second page, **[Theme stages](https://vymrr.github.io/market-structure-monitor/themes.html)**, shows Weinstein-style stages for a fixed list of theme ETFs (plus SPY and QQQ as unranked context) and a **Rotation** section that groups themes into *rotating in* and *rotating out* versus SPY (see below). Stages use the weekly 30-week simple moving average on raw closes. They are research context only, not a buy gate. Each official close is saved under `web/themes/history/YYYY-MM-DD.json`. If yesterday's file is missing, it is backfilled from price history so the first view already has a comparison.
 
-GitHub Actions is asked to refresh the scanner every 5 minutes on weekday US hours. The Themes charts are rebuilt once a day after the US close (22:30 UTC, Monday–Friday; 6:30am SGT Tuesday–Saturday) by `.github/workflows/themes.yml`. Generated charts and history files are committed under `web/themes/latest/` and `web/themes/history/` so the existing scan deploy still publishes them. The themes job also deploys Pages, first restoring the live `snapshot.json`, so it does not wipe the scanner snapshot. GitHub’s own scheduler is **best-effort** (often 20–60 minutes, sometimes longer). Use **Refresh** to reload the latest snapshot, or **New scan** → **Run workflow** for an on-demand update. The ntfy topic is not published. Anyone with the link can see the tape; that is the cost of a free host.
+GitHub Actions is asked to refresh the scanner every 5 minutes on weekday US hours. Theme stages are rebuilt after the US close (22:30 UTC, Monday–Friday; 6:30am SGT Tuesday–Saturday) and every 30 minutes during the US cash session (the mid-session job skips NYSE holidays and hours outside 9:30–16:00 ET, and it does not write that day's history file). Generated charts and history files are committed under `web/themes/latest/` and `web/themes/history/` after the post-close run so the existing scan deploy still publishes them. Mid-session deploys update Pages without a new commit. The themes job first restores the live `snapshot.json`, so it does not wipe the scanner snapshot. GitHub’s own scheduler is **best-effort** (often 20–60 minutes, sometimes longer). Use **Refresh** to reload the latest snapshot, or **New scan** → **Run workflow** for an on-demand update. The ntfy topic is not published. Anyone with the link can see the tape; that is the cost of a free host.
+
+### Theme rotation score
+
+Each theme's **strength** is its *5-day relative strength versus SPY*: the theme's 5-day return minus SPY's 5-day return, in percentage points. Mid-session runs recompute this from the latest live prices.
+
+- **Rotating in** — 5-day RS is above +0.5 percentage points (the theme beat SPY over the last five sessions), strongest first.
+- **Rotating out** — 5-day RS is below −0.5 percentage points (it lagged SPY), weakest first.
+- **Neutral** — 5-day RS is inside ±0.5 percentage points; this group is collapsed.
+
+A tag on each row compares that week with the past month: **Leading** beat SPY over both windows; **Improving** lagged over the month but is beating SPY this week; **Weakening** still leads the month but lagged this week; **Lagging** trailed SPY over both. A compact scatter under the lists plots 1-month RS (x) against 5-day RS (y), both versus SPY.
 
 ## Quick start (Windows)
 
