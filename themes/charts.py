@@ -435,6 +435,10 @@ def _draw_stage_page(
         ax.grid(False)
         ax.tick_params(left=False, labelleft=False, bottom=False, labelbottom=False)
 
+        # PT_TITLE is 33pt (0.46in); the old 0.058 fig-frac offset was only
+        # 0.39in, so the theme name sat on top of the ticker.
+        title_h = (PT_TITLE / 72.0) / CHART_H_IN
+        theme_y = title_top - title_h - 0.012
         fig.text(
             0.06,
             title_top - 0.002,
@@ -457,7 +461,7 @@ def _draw_stage_page(
         )
         fig.text(
             0.06,
-            title_top - 0.058,
+            theme_y,
             snap.theme,
             fontproperties=_fp("bold", PT_MIN),
             color=INK,

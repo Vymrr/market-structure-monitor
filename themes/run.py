@@ -5,7 +5,7 @@ Usage:
     python -m themes --out web/themes/latest
 
 Writes large-text PNGs (including rotation.png), summary.md, summary.json,
-snapshots.json, rotation.json, manifest.json, and a history file for the close date.
+snapshots.json, weekly.json, rotation.json, manifest.json, and a history file for the close date.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from .rotation import (
     resolve_prior_record,
     save_history,
 )
-from .stages import ThemeSnapshot, snapshot_for
+from .stages import ThemeSnapshot, snapshot_for, weekly_plot_series
 
 STAGE_ORDER = [
     "Stage 2",
@@ -160,6 +160,44 @@ def write_summary_json(
     return payload
 
 
+
+def write_weekly_series(
+    path: Path,
+    as_of: date,
+    snaps: list[ThemeSnapshot],
+    series_map: dict,
+    lookback_weeks: int = 52,
+) -> None:
+    """Last year of weekly closes and 30-week SMAs, for the native page charts."""
+    series = []
+    for snap in snaps:
+        raw = series_map.get(snap.symbol)
+        if raw is None:
+            continue
+        dates, closes, smas = weekly_plot_series(raw, lookback_weeks)
+        series.append(
+            {
+                "symbol": snap.symbol,
+                "theme": snap.theme,
+                "stage": snap.stage,
+                "close": snap.weekly_close,
+                "sma_30w": snap.sma_30w,
+                "ret_1m": snap.ret_1m,
+                "is_benchmark": bool(snap.is_benchmark),
+                "dates": [d.isoformat()[:10] if hasattr(d, "isoformat") else str(d) for d in dates],
+                "closes": [round(float(c), 4) for c in closes],
+                "sma": [None if s is None else round(float(s), 4) for s in smas],
+            }
+        )
+    payload = {
+        "as_of": as_of.isoformat(),
+        "source": "Yahoo Finance chart API, raw closes",
+        "lookback_weeks": lookback_weeks,
+        "series": series,
+    }
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
 def write_manifest(
     path: Path,
     as_of: date,
@@ -283,6 +321,8 @@ def main() -> int:
     draw_leaders(themes, series_map, as_of, leaders_path)
     write_summary(summary_path, as_of, themes, benches)
     write_summary_json(summary_json_path, as_of, themes, benches)
+    weekly_path = out_dir / "weekly.json"
+    write_weekly_series(weekly_path, as_of, themes + benches, series_map)
 
     payload = {
         "as_of": as_of.isoformat(),
@@ -317,7 +357,7 @@ def main() -> int:
     display.extend(stage_paths)
     if leaders_path.exists():
         display.append(leaders_path)
-    display.extend([summary_path, summary_json_path, rotation_json_path, manifest_path])
+    display.extend([summary_path, summary_json_path, weekly_path, rotation_json_path, manifest_path])
     for i, path in enumerate(display, start=1):
         print(f"  {i}. {path}")
     print(f"Runtime {elapsed:.1f}s")

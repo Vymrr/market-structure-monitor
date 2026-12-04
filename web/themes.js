@@ -3,6 +3,7 @@ const MANIFEST_URL = "themes/latest/manifest.json";
 const ROTATION_URL = "themes/latest/rotation.json";
 const SNAPSHOTS_URL = "themes/latest/snapshots.json";
 const IMAGE_DIR = "themes/latest/";
+const WEEKLY_URL = "themes/latest/weekly.json";
 
 const STAGE_LABELS = {
   "Stage 2": "Stage 2",
@@ -29,6 +30,15 @@ const STAGE_PILL_CLASS = {
   "Stage 1": "s1",
   "Stage 4 (early)": "s4e",
   "Stage 4": "s4",
+};
+
+const STAGE_SORT = {
+  "Stage 2": 0,
+  "Stage 2 attempt (unconfirmed)": 1,
+  "Stage 3": 2,
+  "Stage 1": 3,
+  "Stage 4 (early)": 4,
+  "Stage 4": 5,
 };
 
 const ROTATION_METRICS = [
@@ -192,9 +202,24 @@ function renderSummary(summary) {
     block.className = "stage-block";
     const h = document.createElement("h2");
     h.textContent = STAGE_LABELS[group.stage] || group.stage;
-    const p = document.createElement("p");
-    p.textContent = names(group.symbols || []);
-    block.append(h, p);
+    const list = document.createElement("div");
+    list.className = "stage-items";
+    for (const row of group.symbols || []) {
+      const item = document.createElement("div");
+      item.className = "stage-item";
+      const sym = document.createElement("div");
+      sym.className = "stage-sym";
+      sym.textContent = row.symbol;
+      item.append(sym);
+      if (row.theme) {
+        const theme = document.createElement("div");
+        theme.className = "stage-theme";
+        theme.textContent = row.theme;
+        item.append(theme);
+      }
+      list.append(item);
+    }
+    block.append(h, list);
     root.append(block);
   }
 }
@@ -237,11 +262,19 @@ function themeCell(row) {
   const name = document.createElement("div");
   name.className = "rotation-name";
   name.title = row.theme ? `${row.symbol} · ${row.theme}` : row.symbol;
-  name.append(stageDot(row.stage));
+  const text = document.createElement("div");
+  text.className = "rotation-text";
   const sym = document.createElement("span");
   sym.className = "rotation-sym";
   sym.textContent = row.symbol;
-  name.append(sym);
+  text.append(sym);
+  if (row.theme) {
+    const theme = document.createElement("span");
+    theme.className = "rotation-theme";
+    theme.textContent = row.theme;
+    text.append(theme);
+  }
+  name.append(stageDot(row.stage), text);
   return name;
 }
 
@@ -386,12 +419,21 @@ function paintReturnsChart() {
     item.className = "ret-row" + (row.is_benchmark ? " muted" : "");
     const label = document.createElement("div");
     label.className = "ret-label";
-    label.title = STAGE_LABELS[row.stage] || row.stage || "";
+    label.title = [row.theme, STAGE_LABELS[row.stage] || row.stage].filter(Boolean).join(" · ");
     label.append(stageDot(row.stage));
+    const text = document.createElement("div");
+    text.className = "ret-text";
     const sym = document.createElement("span");
     sym.className = "ret-sym";
     sym.textContent = row.symbol;
-    label.append(sym);
+    text.append(sym);
+    if (row.theme) {
+      const theme = document.createElement("span");
+      theme.className = "ret-theme";
+      theme.textContent = row.theme;
+      text.append(theme);
+    }
+    label.append(text);
     const bar = divergingBar(value, max, { muted: Boolean(row.is_benchmark), ref: spyVal });
     const num = document.createElement("div");
     num.className = "num " + toneClass(value);
@@ -402,41 +444,137 @@ function paintReturnsChart() {
   root.append(list);
 }
 
-function renderCharts(manifest) {
+function fmtPx(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+  return Number(value).toFixed(2);
+}
+
+function shortMonthYear(iso) {
+  if (!iso) return "";
+  const [year, month] = iso.split("-").map(Number);
+  const d = new Date(Date.UTC(year, month - 1, 1));
+  return new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+}
+
+function weeklyLineChart(row) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 300 100");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("class", "wk-svg");
+  svg.setAttribute("role", "img");
+  const label = `${row.symbol} weekly close and 30-week average`;
+  svg.setAttribute("aria-label", label);
+  const title = document.createElementNS(ns, "title");
+  title.textContent = label;
+  svg.append(title);
+
+  const closes = row.closes || [];
+  const smas = row.sma || [];
+  const vals = [];
+  for (const v of closes) if (v != null) vals.push(Number(v));
+  for (const v of smas) if (v != null) vals.push(Number(v));
+  if (vals.length < 2) return svg;
+  let min = Math.min(...vals);
+  let max = Math.max(...vals);
+  if (!(max > min)) max = min + 1;
+  const w = 300, h = 100, padT = 8, padB = 8, padL = 4, padR = 4;
+  const xAt = (i, n) => padL + (i / Math.max(1, n - 1)) * (w - padL - padR);
+  const yAt = (v) => padT + (1 - (Number(v) - min) / (max - min)) * (h - padT - padB);
+
+  const poly = (values, className) => {
+    const pts = [];
+    values.forEach((v, i) => {
+      if (v == null) return;
+      pts.push(`${xAt(i, values.length).toFixed(2)},${yAt(v).toFixed(2)}`);
+    });
+    if (pts.length < 2) return;
+    const el = document.createElementNS(ns, "polyline");
+    el.setAttribute("points", pts.join(" "));
+    el.setAttribute("class", className);
+    el.setAttribute("fill", "none");
+    svg.append(el);
+  };
+  poly(smas, "wk-sma");
+  poly(closes, "wk-price");
+
+  const lastClose = closes.filter((v) => v != null).at(-1);
+  if (lastClose != null) {
+    const i = closes.length - 1;
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("cx", xAt(i, closes.length).toFixed(2));
+    dot.setAttribute("cy", yAt(lastClose).toFixed(2));
+    dot.setAttribute("r", "2.4");
+    dot.setAttribute("class", "wk-dot");
+    svg.append(dot);
+  }
+  return svg;
+}
+
+function renderWeeklyCharts(weekly) {
   const root = document.getElementById("charts");
   root.innerHTML = "";
-  const images = (manifest.images || []).filter(
-    (item) => item.kind === "stages" || item.kind === "leaders"
-  );
-  if (!images.length) {
+  const rows = (weekly && weekly.series ? weekly.series : []).filter((row) => !row.is_benchmark);
+  if (!rows.length) {
     root.innerHTML = "<p class=\"muted\">Weekly stage charts have not been published yet.</p>";
     return;
   }
-  const bust = encodeURIComponent(manifest.generated_at || manifest.as_of || "");
-  for (const item of images) {
-    const figure = document.createElement("figure");
-    const img = document.createElement("img");
-    img.src = `${IMAGE_DIR}${item.file}?v=${bust}`;
-    img.alt = item.title || item.file;
-    img.loading = "lazy";
-    img.width = 1080;
-    img.height = 1350;
-    const cap = document.createElement("figcaption");
-    cap.textContent = item.title || "";
-    figure.append(img);
-    if (item.title) figure.append(cap);
-    root.append(figure);
+  const sorted = rows.slice().sort((a, b) => {
+    const sa = STAGE_SORT[a.stage] ?? 9;
+    const sb = STAGE_SORT[b.stage] ?? 9;
+    if (sa !== sb) return sa - sb;
+    const ra = a.ret_1m == null ? -Infinity : a.ret_1m;
+    const rb = b.ret_1m == null ? -Infinity : b.ret_1m;
+    if (rb !== ra) return rb - ra;
+    return a.symbol.localeCompare(b.symbol);
+  });
+  for (const row of sorted) {
+    const card = document.createElement("article");
+    card.className = "wk-card";
+    const head = document.createElement("div");
+    head.className = "wk-head";
+    const id = document.createElement("div");
+    id.className = "wk-id";
+    const sym = document.createElement("div");
+    sym.className = "wk-sym";
+    sym.textContent = row.symbol;
+    id.append(sym);
+    if (row.theme) {
+      const theme = document.createElement("div");
+      theme.className = "wk-theme";
+      theme.textContent = row.theme;
+      id.append(theme);
+    }
+    const pill = document.createElement("span");
+    const klass = stageClass(row.stage);
+    pill.className = "pill" + (klass ? ` ${klass}` : "");
+    pill.textContent = stageTag(row.stage);
+    head.append(id, pill);
+    const cap = document.createElement("p");
+    cap.className = "wk-cap";
+    cap.textContent = `Close ${fmtPx(row.close)} vs 30-wk avg ${fmtPx(row.sma_30w)}`;
+    const dates = row.dates || [];
+    const axis = document.createElement("div");
+    axis.className = "wk-axis";
+    const start = document.createElement("span");
+    start.textContent = shortMonthYear(dates[0]);
+    const end = document.createElement("span");
+    end.textContent = shortMonthYear(dates.at(-1));
+    axis.append(start, end);
+    card.append(head, cap, weeklyLineChart(row), axis);
+    root.append(card);
   }
 }
 
 async function load() {
   const asOf = document.getElementById("as-of");
   try {
-    const [summaryRes, manifestRes, rotationRes, snapshotsRes] = await Promise.all([
+    const [summaryRes, manifestRes, rotationRes, snapshotsRes, weeklyRes] = await Promise.all([
       fetch(SUMMARY_URL, { cache: "no-store" }),
       fetch(MANIFEST_URL, { cache: "no-store" }),
       fetch(ROTATION_URL, { cache: "no-store" }),
       fetch(SNAPSHOTS_URL, { cache: "no-store" }),
+      fetch(WEEKLY_URL, { cache: "no-store" }),
     ]);
     if (!summaryRes.ok || !manifestRes.ok) {
       throw new Error(`Missing theme files (${summaryRes.status}, ${manifestRes.status})`);
@@ -445,11 +583,12 @@ async function load() {
     const manifest = await manifestRes.json();
     state.rotation = rotationRes.ok ? await rotationRes.json() : null;
     state.snapshots = snapshotsRes.ok ? await snapshotsRes.json() : null;
+    state.weekly = weeklyRes.ok ? await weeklyRes.json() : null;
     asOf.textContent = formatCloseDate(summary.as_of || manifest.as_of);
     paintRotation();
     paintReturnsChart();
     renderSummary(summary);
-    renderCharts(manifest);
+    renderWeeklyCharts(state.weekly);
   } catch (err) {
     asOf.textContent = "Charts have not been published yet.";
     document.getElementById("summary").innerHTML =
