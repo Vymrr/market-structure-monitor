@@ -263,9 +263,11 @@ def compare_rotation(
                 }
             )
     spy_1d = None
+    spy_5d = None
     for row in today.get("benchmarks") or []:
         if row.get("symbol") == "SPY":
             spy_1d = row.get("ret_1d")
+            spy_5d = row.get("ret_5d")
             break
     benchmarks: list[dict[str, Any]] = []
     for row in today.get("benchmarks") or []:
