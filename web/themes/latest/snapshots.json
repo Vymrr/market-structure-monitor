@@ -389,5 +389,9 @@
       "note": "Price has broken meaningfully below a flattening 30-week average after an advance."
     }
   ],
-  "errors": []
+  "errors": [],
+  "intraday": false,
+  "quote_time": "2026-12-03T21:00:01Z",
+  "quote_time_et": "16:00 ET",
+  "quote_time_sgt": "05:00 SGT"
 }

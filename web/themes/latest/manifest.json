@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-03",
   "source": "Yahoo Finance chart API, raw closes",
-  "generated_at": "2026-12-04T11:51:04Z",
+  "generated_at": "2026-12-04T12:10:35Z",
   "images": [
     {
       "file": "rotation.png",
@@ -68,5 +68,9 @@
       "kind": "leaders",
       "title": "Stage 2 leaders"
     }
-  ]
+  ],
+  "intraday": false,
+  "quote_time": "2026-12-03T21:00:01Z",
+  "quote_time_et": "16:00 ET",
+  "quote_time_sgt": "05:00 SGT"
 }
