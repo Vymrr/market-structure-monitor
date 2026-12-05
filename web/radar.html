@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes radar</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.warn{background:#2a2110;border:1px solid var(--amber);color:var(--amber);border-radius:12px;padding:12px 16px;font-weight:600}
+.warn span{display:block;color:var(--text);font-weight:400;font-size:13px;margin-top:4px}
+.grp{margin:14px 0}
+.grp header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.grp h3{margin:0;font-size:15px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.new{border-color:var(--green);color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.up{color:var(--green)}
+.notes{color:var(--muted);font-size:12px}
+.notes p{margin:6px 0}
+.nav a{color:var(--blue);margin-left:12px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="mark"></div><div><h1>Themes radar</h1><p class="sub" id="asof">Loading as-of date...</p></div></div>
+ <nav class="nav top-meta"><a href="index.html">Scanner</a><a href="themes.html">Themes</a></nav>
+</header>
+<main>
+ <div class="warn" id="label">UNPROVEN watch tool (backtest verdict NOT PROVEN)
+  <span>Breakouts inside a bursting group did not beat breakouts overall in backtests (average difference near zero, every 95% confidence interval includes zero). Treat this list as a watch list only. Research only, not advice.</span>
+ </div>
+ <h2>Groups with a burst <span class="muted" id="count"></span></h2>
+ <div id="groups"></div>
+ <h2>How to read this</h2>
+ <div class="notes" id="notes"></div>
+</main>
+<script>
+(function(){
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+ fetch('radar.json?c='+Date.now()).then(function(r){return r.json()}).then(function(d){
+  document.getElementById('asof').textContent='Daily bars · as of US close '+d.as_of;
+  document.getElementById('label').firstChild.textContent=d.label;
+  var gs=d.groups||[];
+  document.getElementById('count').textContent='('+gs.length+' flagged)';
+  var box=document.getElementById('groups');
+  gs.forEach(function(g){
+   var a=el('article','grp');
+   var h=el('header');
+   h.appendChild(el('h3','',g.group));
+   var r=el('span','');
+   r.appendChild(el('span','tag'+(g.new_fire?' new':''),g.new_fire?'New fire today':'Since '+g.since));
+   r.appendChild(document.createTextNode(' '));
+   r.appendChild(el('span','tag',g.members.length+' names'));
+   h.appendChild(r);a.appendChild(h);
+   var t=el('table');var hr=el('tr');
+   ['Symbol','Move','Sessions','Close','50d avg $vol (M)'].forEach(function(x){hr.appendChild(el('th','',x))});
+   t.appendChild(hr);
+   g.members.forEach(function(m){
+    var tr=el('tr');
+    tr.appendChild(el('td','mono',m.symbol));
+    tr.appendChild(el('td','mono up','+'+m.pct.toFixed(1)+'%'));
+    tr.appendChild(el('td','mono',String(m.sessions)));
+    tr.appendChild(el('td','mono',m.close.toFixed(2)));
+    tr.appendChild(el('td','mono',String(m.dvol50_M)));
+    t.appendChild(tr)});
+   a.appendChild(t);box.appendChild(a)});
+  var n=document.getElementById('notes');
+  [ 'Rule: '+d.rule,
+    'Universe and groups: '+d.universe_method,
+    'Data: '+d.data_source,
+    'Move = close-to-close gain over the shortest of 1, 2 or 3 sessions that reaches 4% or more; the name must also close above its 21-day simple moving average. Raw (unadjusted) closes. Close and volume come from Yahoo Finance daily bars; group names come from Wikipedia S&P 500, 400 and 600 lists (GICS Sub-Industry).',
+    'Known limits: S&P 1500 only, current constituents (survivorship bias), no point-in-time membership, delisted names absent.'
+  ].forEach(function(s){n.appendChild(el('p','',s))});
+ }).catch(function(){document.getElementById('asof').textContent='Could not load radar.json'});
+})();
+</script>
+</body>
+</html>
