@@ -21,6 +21,14 @@ th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-t
 .notes{color:var(--muted);font-size:12px}
 .notes p{margin:6px 0}
 .cause{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg-elev-2);font-size:13px}
+.cause{border-left:0;padding:0;background:none;border:0}
+.cause summary{cursor:pointer;color:var(--blue);font-size:13px;text-decoration:underline;list-style:none;margin-top:8px;display:inline-block}
+.cause summary::-webkit-details-marker{display:none}
+.cause summary::before{content:"+";text-decoration:none;display:inline-block;width:14px}
+.cause[open] summary::before{content:"\2212"}
+.cause[open]>:not(summary){margin-left:0}
+.cause[open]{margin-top:10px;padding:0}
+.cause[open] summary{margin-bottom:8px}
 .cause h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .cause p{margin:6px 0}
 .cause .lbl{color:var(--muted)}
@@ -75,8 +83,10 @@ th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-t
    a.appendChild(t);
    var c=g.cause;
    if(c){
-    var cb=el('div','cause');
-    cb.appendChild(el('h4','','Why it moved (sourced news, opinion)'));
+    var cb=el('details','cause');
+    var sm=el('summary','','Why it moved');
+    cb.appendChild(sm);
+    cb.appendChild(el('h4','','Sourced news, opinion'));
     [['Cause',c.summary],['Read',c.verdict],['Caveats',c.caveats]].forEach(function(x){
      if(!x[1])return;var p=el('p');p.appendChild(el('span','lbl',x[0]+': '));p.appendChild(document.createTextNode(x[1]));cb.appendChild(p)});
     var srcs=(c.sources||[]).filter(function(u){return /^https:\/\//.test(u)});
