@@ -38,7 +38,17 @@
      "close": 66.02,
      "dvol50_M": 389
     }
-   ]
+   ],
+   "cause": {
+    "summary": "Post-quantum cryptography migration rotation. On 3 Dec the NSA, CISA and the White House ONCD warned that AI-driven discoveries could weaken current cryptography and told operators to speed up the move to post-quantum encryption; a June 2026 executive order sets federal migration deadlines (2030 key establishment, 2031 signatures, 2035 full). Investors rotated into IT services firms that run large technology migration projects. Accenture rose with \"no clearly confirmed company-specific catalyst\" (Kalkine, 4 Dec). Cognizant had its own driver: the illumifin acquisition and AI-driven insurance expansion (Quiver, 4 Dec). The same session, the OpenAI revenue-miss story pushed money out of AI product mega-caps and into cash-generative services.",
+    "verdict": "BULLISH for IT consulting/services (OPINION). The PQC mandate is a multi-year, deadline-driven services tailwind, and the AI-purge rotation favors profitable services over AI spenders.",
+    "caveats": "ACN had no confirmed company-specific catalyst, so the group move may be a 2-day rotation spike, not a durable trend. If the FT correction (PQC statement is a precaution, not a break) takes hold, the urgency narrative can fade. IBM/CTSH/IT individual drivers are partly UNVERIFIED. What would change the verdict: the group falling back below its 21-day average, or evidence the rally was a one-off index rebalance/short-cover.",
+    "sources": [
+     "https://kalkine.com/news/technology/why-accenture-nyseacn-climbed-on-the-sp-500-as-tech-services-rose-alongside-the-security-rally",
+     "https://www.quiverquant.com/news/Cognizant+rises+as+investors+digest+illumifin+acquisition+and+AI-driven+insurance+expansion",
+     "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ]
+   }
   },
   {
    "group": "Biotechnology",
@@ -390,5 +400,6 @@
     }
    ]
   }
- ]
+ ],
+ "cause_note": "cause fields are added for NEW/emerging groups only, from sourced news; verdict is OPINION."
 }
