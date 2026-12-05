@@ -1,0 +1,394 @@
+{
+ "as_of": "2026-12-04",
+ "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
+ "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
+ "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
+ "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 5 Dec 2026 ~17:16-17:21 SGT. 1,501 of 1,502 symbols fetched (CWEN-A failed).",
+ "groups": [
+  {
+   "group": "IT Consulting & Other Services",
+   "since": "2026-12-04",
+   "new_fire": true,
+   "members": [
+    {
+     "symbol": "ACN",
+     "pct": 9.0,
+     "sessions": 2,
+     "close": 256.63,
+     "dvol50_M": 1448
+    },
+    {
+     "symbol": "IBM",
+     "pct": 7.1,
+     "sessions": 2,
+     "close": 270.61,
+     "dvol50_M": 1267
+    },
+    {
+     "symbol": "IT",
+     "pct": 5.9,
+     "sessions": 3,
+     "close": 189.74,
+     "dvol50_M": 201
+    },
+    {
+     "symbol": "CTSH",
+     "pct": 5.3,
+     "sessions": 3,
+     "close": 66.02,
+     "dvol50_M": 389
+    }
+   ]
+  },
+  {
+   "group": "Biotechnology",
+   "since": "2026-11-24",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "BIIB",
+     "pct": 16.1,
+     "sessions": 2,
+     "close": 301.54,
+     "dvol50_M": 333
+    },
+    {
+     "symbol": "MRNA",
+     "pct": 6.2,
+     "sessions": 3,
+     "close": 253.34,
+     "dvol50_M": 3163
+    },
+    {
+     "symbol": "HALO",
+     "pct": 5.9,
+     "sessions": 3,
+     "close": 99.06,
+     "dvol50_M": 241
+    },
+    {
+     "symbol": "VRTX",
+     "pct": 5.3,
+     "sessions": 3,
+     "close": 547.34,
+     "dvol50_M": 761
+    },
+    {
+     "symbol": "NBIX",
+     "pct": 4.6,
+     "sessions": 3,
+     "close": 174.66,
+     "dvol50_M": 247
+    },
+    {
+     "symbol": "ROIV",
+     "pct": 4.4,
+     "sessions": 3,
+     "close": 47.19,
+     "dvol50_M": 278
+    },
+    {
+     "symbol": "EXEL",
+     "pct": 4.3,
+     "sessions": 3,
+     "close": 70.32,
+     "dvol50_M": 162
+    },
+    {
+     "symbol": "REGN",
+     "pct": 4.2,
+     "sessions": 3,
+     "close": 1018.84,
+     "dvol50_M": 769
+    },
+    {
+     "symbol": "AMGN",
+     "pct": 4.0,
+     "sessions": 3,
+     "close": 485.35,
+     "dvol50_M": 1243
+    }
+   ]
+  },
+  {
+   "group": "Aerospace & Defense",
+   "since": "2026-11-25",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "BWXT",
+     "pct": 6.5,
+     "sessions": 3,
+     "close": 131.03,
+     "dvol50_M": 168
+    },
+    {
+     "symbol": "NOC",
+     "pct": 5.7,
+     "sessions": 3,
+     "close": 586.8,
+     "dvol50_M": 499
+    },
+    {
+     "symbol": "LMT",
+     "pct": 4.6,
+     "sessions": 3,
+     "close": 627.11,
+     "dvol50_M": 792
+    },
+    {
+     "symbol": "AXON",
+     "pct": 4.5,
+     "sessions": 3,
+     "close": 367.14,
+     "dvol50_M": 497
+    },
+    {
+     "symbol": "ATI",
+     "pct": 4.1,
+     "sessions": 3,
+     "close": 202.29,
+     "dvol50_M": 291
+    },
+    {
+     "symbol": "HII",
+     "pct": 4.1,
+     "sessions": 3,
+     "close": 315.12,
+     "dvol50_M": 145
+    }
+   ]
+  },
+  {
+   "group": "Systems Software",
+   "since": "2026-11-27",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "QLYS",
+     "pct": 15.4,
+     "sessions": 2,
+     "close": 243.81,
+     "dvol50_M": 161
+    },
+    {
+     "symbol": "PANW",
+     "pct": 15.3,
+     "sessions": 2,
+     "close": 466.61,
+     "dvol50_M": 2607
+    },
+    {
+     "symbol": "CRWD",
+     "pct": 11.7,
+     "sessions": 2,
+     "close": 267.31,
+     "dvol50_M": 2511
+    },
+    {
+     "symbol": "CVLT",
+     "pct": 11.1,
+     "sessions": 2,
+     "close": 180.26,
+     "dvol50_M": 108
+    },
+    {
+     "symbol": "FTNT",
+     "pct": 8.3,
+     "sessions": 1,
+     "close": 178.25,
+     "dvol50_M": 785
+    },
+    {
+     "symbol": "GEN",
+     "pct": 6.0,
+     "sessions": 3,
+     "close": 32.27,
+     "dvol50_M": 259
+    }
+   ]
+  },
+  {
+   "group": "Application Software",
+   "since": "2026-11-23",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "DOCU",
+     "pct": 15.1,
+     "sessions": 1,
+     "close": 88.28,
+     "dvol50_M": 209
+    },
+    {
+     "symbol": "OKTA",
+     "pct": 8.6,
+     "sessions": 2,
+     "close": 228.41,
+     "dvol50_M": 850
+    },
+    {
+     "symbol": "RNG",
+     "pct": 5.1,
+     "sessions": 3,
+     "close": 74.02,
+     "dvol50_M": 118
+    },
+    {
+     "symbol": "BOX",
+     "pct": 4.4,
+     "sessions": 1,
+     "close": 50.13,
+     "dvol50_M": 115
+    },
+    {
+     "symbol": "DT",
+     "pct": 4.3,
+     "sessions": 3,
+     "close": 49.68,
+     "dvol50_M": 390
+    }
+   ]
+  },
+  {
+   "group": "Pharmaceuticals",
+   "since": "2026-11-24",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "JAZZ",
+     "pct": 5.8,
+     "sessions": 3,
+     "close": 258.46,
+     "dvol50_M": 181
+    },
+    {
+     "symbol": "VTRS",
+     "pct": 5.3,
+     "sessions": 3,
+     "close": 20.46,
+     "dvol50_M": 182
+    },
+    {
+     "symbol": "BMY",
+     "pct": 5.2,
+     "sessions": 3,
+     "close": 64.88,
+     "dvol50_M": 721
+    },
+    {
+     "symbol": "LQDA",
+     "pct": 4.6,
+     "sessions": 3,
+     "close": 61.45,
+     "dvol50_M": 160
+    },
+    {
+     "symbol": "ELAN",
+     "pct": 4.2,
+     "sessions": 3,
+     "close": 27.61,
+     "dvol50_M": 135
+    }
+   ]
+  },
+  {
+   "group": "Health Care REITs",
+   "since": "2026-11-24",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "WELL",
+     "pct": 5.0,
+     "sessions": 3,
+     "close": 254.11,
+     "dvol50_M": 690
+    },
+    {
+     "symbol": "AHR",
+     "pct": 4.5,
+     "sessions": 2,
+     "close": 61.99,
+     "dvol50_M": 170
+    },
+    {
+     "symbol": "VTR",
+     "pct": 4.2,
+     "sessions": 3,
+     "close": 90.74,
+     "dvol50_M": 306
+    },
+    {
+     "symbol": "CTRE",
+     "pct": 4.1,
+     "sessions": 2,
+     "close": 38.92,
+     "dvol50_M": 115
+    }
+   ]
+  },
+  {
+   "group": "Life Sciences Tools & Services",
+   "since": "2026-12-02",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "CRL",
+     "pct": 5.4,
+     "sessions": 3,
+     "close": 363.49,
+     "dvol50_M": 337
+    },
+    {
+     "symbol": "MEDP",
+     "pct": 5.2,
+     "sessions": 3,
+     "close": 638.37,
+     "dvol50_M": 176
+    },
+    {
+     "symbol": "IQV",
+     "pct": 5.1,
+     "sessions": 3,
+     "close": 265.18,
+     "dvol50_M": 374
+    },
+    {
+     "symbol": "TMO",
+     "pct": 4.3,
+     "sessions": 3,
+     "close": 705.92,
+     "dvol50_M": 1454
+    }
+   ]
+  },
+  {
+   "group": "Restaurants",
+   "since": "2026-11-18",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "EAT",
+     "pct": 7.0,
+     "sessions": 3,
+     "close": 222.21,
+     "dvol50_M": 243
+    },
+    {
+     "symbol": "MCD",
+     "pct": 4.7,
+     "sessions": 3,
+     "close": 284.64,
+     "dvol50_M": 1405
+    },
+    {
+     "symbol": "TXRH",
+     "pct": 4.1,
+     "sessions": 3,
+     "close": 194.55,
+     "dvol50_M": 212
+    }
+   ]
+  }
+ ]
+}
