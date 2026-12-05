@@ -20,6 +20,12 @@ th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-t
 .up{color:var(--green)}
 .notes{color:var(--muted);font-size:12px}
 .notes p{margin:6px 0}
+.cause{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--bg-elev-2);font-size:13px}
+.cause h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.cause p{margin:6px 0}
+.cause .lbl{color:var(--muted)}
+.cause ul{margin:6px 0 0;padding-left:18px}
+.cause a{color:var(--blue);word-break:break-all}
 .nav a{color:var(--blue);margin-left:12px;font-size:13px}
 </style>
 </head>
@@ -66,14 +72,29 @@ th{color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em;text-t
     tr.appendChild(el('td','mono',m.close.toFixed(2)));
     tr.appendChild(el('td','mono',String(m.dvol50_M)));
     t.appendChild(tr)});
-   a.appendChild(t);box.appendChild(a)});
+   a.appendChild(t);
+   var c=g.cause;
+   if(c){
+    var cb=el('div','cause');
+    cb.appendChild(el('h4','','Why it moved (sourced news, opinion)'));
+    [['Cause',c.summary],['Read',c.verdict],['Caveats',c.caveats]].forEach(function(x){
+     if(!x[1])return;var p=el('p');p.appendChild(el('span','lbl',x[0]+': '));p.appendChild(document.createTextNode(x[1]));cb.appendChild(p)});
+    var srcs=(c.sources||[]).filter(function(u){return /^https:\/\//.test(u)});
+    if(srcs.length){
+     var ul=el('ul');
+     srcs.forEach(function(u){var li=el('li');var l=el('a','',u);l.href=u;l.target='_blank';l.rel='noopener noreferrer';li.appendChild(l);ul.appendChild(li)});
+     var sp=el('p');sp.appendChild(el('span','lbl','Sources:'));cb.appendChild(sp);cb.appendChild(ul);
+    }
+    a.appendChild(cb);
+   }
+   box.appendChild(a)});
   var n=document.getElementById('notes');
   [ 'Rule: '+d.rule,
     'Universe and groups: '+d.universe_method,
     'Data: '+d.data_source,
     'Move = close-to-close gain over the shortest of 1, 2 or 3 sessions that reaches 4% or more; the name must also close above its 21-day simple moving average. Raw (unadjusted) closes. Close and volume come from Yahoo Finance daily bars; group names come from Wikipedia S&P 500, 400 and 600 lists (GICS Sub-Industry).',
     'Known limits: S&P 1500 only, current constituents (survivorship bias), no point-in-time membership, delisted names absent.'
-  ].forEach(function(s){n.appendChild(el('p','',s))});
+  ].concat(d.cause_note?['Causes: '+d.cause_note]:[]).forEach(function(s){n.appendChild(el('p','',s))});
  }).catch(function(){document.getElementById('asof').textContent='Could not load radar.json'});
 })();
 </script>
