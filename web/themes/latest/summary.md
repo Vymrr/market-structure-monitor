@@ -32,7 +32,7 @@ Close 160.62 vs 30-week average 177.48, falling. 1-day -2.5%, 5-day +4.5%, 1-mon
 Price is below a falling 30-week average.
 
 **QTUM (Quantum computing):** Stage 4 · mid, 3 weeks.
-Close 128.35 vs 30-week average 145.42, falling. 1-day -3.7%, 5-day +6.7%, 1-month -1.7%.
+Close 128.36 vs 30-week average 145.42, falling. 1-day -3.7%, 5-day +6.7%, 1-month -1.7%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
 **GDX (Gold miners):** Stage 4 · early, 7 weeks.
