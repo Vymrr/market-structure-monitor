@@ -1,11 +1,91 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
  "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
  "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
- "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 8 Dec 2026 ~05:41-05:47 SGT. 1,501 of 1,502 symbols fetched (CWEN-A failed).",
+ "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 9 Dec 2026 ~05:40-05:47 SGT. 1,501 of 1,502 symbols fetched (CWEN-A failed).",
  "cause_note": "cause fields are added for NEW/emerging groups only, from sourced news; verdict is OPINION.",
  "groups": [
+  {
+   "group": "Financial Exchanges & Data",
+   "since": "2026-12-08",
+   "new_fire": true,
+   "members": [
+    {
+     "symbol": "CBOE",
+     "pct": 4.7,
+     "sessions": 2,
+     "close": 388.74,
+     "dvol50_M": 407
+    },
+    {
+     "symbol": "FDS",
+     "pct": 4.3,
+     "sessions": 3,
+     "close": 338.01,
+     "dvol50_M": 203
+    },
+    {
+     "symbol": "NDAQ",
+     "pct": 4.3,
+     "sessions": 2,
+     "close": 116.02,
+     "dvol50_M": 351
+    }
+   ],
+   "cause": {
+    "summary": "Mixed drivers. NDAQ had a confirmed catalyst: RBC Capital rated it Outperform and raised its price target on 8 Dec, and NDAQ rose 2.6% that day (GuruFocus). The group bid also fits two volume stories: the Fed decision lands 10 Dec 3am SGT with elevated hedging demand, and US 23-hour trading began 6-7 Dec, which mechanically expands exchange volumes. The CBOE and FDS moves have no confirmed company-specific catalyst found - their attribution to the volume story is inference, UNVERIFIED.",
+    "verdict": "BULLISH for exchanges (OPINION). Volatility into the Fed plus the 23/5 trading launch raise exchange volumes and earnings leverage.",
+    "caveats": "Only NDAQ had a confirmed catalyst (RBC raise). The group shows the minimum 3 bursting members, so the flag is thin. If the Fed passes quietly and volatility collapses, the volume story fades. What would change it: the group falling back under the 21-day average, or evidence the moves were index flows.",
+    "sources": [
+     "https://www.gurufocus.com/news/9245525/nasdaq-ndaq-stock-is-up-26-today-rbc-capital-price-target-raise",
+     "https://apnews.com/article/stock-markets-ai-earnings-oil-nvidia-b144145fdb7bc332a6b5bb1b7820dd50",
+     "https://seekingalpha.com/news/4680492-us-indexes-rise-dow-breaks-three-day-losing-streak-ahead-of-feds-decision"
+    ]
+   }
+  },
+  {
+   "group": "Application Software",
+   "since": "2026-11-23",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "DOCU",
+     "pct": 15.7,
+     "sessions": 3,
+     "close": 88.76,
+     "dvol50_M": 214
+    },
+    {
+     "symbol": "DDOG",
+     "pct": 8.2,
+     "sessions": 1,
+     "close": 188.88,
+     "dvol50_M": 889
+    },
+    {
+     "symbol": "OKTA",
+     "pct": 7.1,
+     "sessions": 1,
+     "close": 223.47,
+     "dvol50_M": 860
+    },
+    {
+     "symbol": "DBX",
+     "pct": 6.6,
+     "sessions": 3,
+     "close": 39.25,
+     "dvol50_M": 163
+    },
+    {
+     "symbol": "RNG",
+     "pct": 4.2,
+     "sessions": 1,
+     "close": 77.93,
+     "dvol50_M": 117
+    }
+   ]
+  },
   {
    "group": "Systems Software",
    "since": "2026-11-27",
@@ -13,31 +93,31 @@
    "members": [
     {
      "symbol": "FTNT",
-     "pct": 13.9,
-     "sessions": 3,
-     "close": 168.39,
-     "dvol50_M": 802
-    },
-    {
-     "symbol": "PANW",
-     "pct": 12.5,
-     "sessions": 3,
-     "close": 455.14,
-     "dvol50_M": 2654
+     "pct": 9.6,
+     "sessions": 1,
+     "close": 184.55,
+     "dvol50_M": 829
     },
     {
      "symbol": "QLYS",
-     "pct": 10.0,
-     "sessions": 3,
-     "close": 232.26,
-     "dvol50_M": 163
+     "pct": 8.2,
+     "sessions": 1,
+     "close": 251.35,
+     "dvol50_M": 166
     },
     {
-     "symbol": "CVLT",
-     "pct": 7.2,
+     "symbol": "CRWD",
+     "pct": 4.8,
+     "sessions": 1,
+     "close": 257.23,
+     "dvol50_M": 2562
+    },
+    {
+     "symbol": "GEN",
+     "pct": 4.8,
      "sessions": 3,
-     "close": 174.05,
-     "dvol50_M": 109
+     "close": 32.81,
+     "dvol50_M": 247
     }
    ]
   },
@@ -47,25 +127,53 @@
    "new_fire": false,
    "members": [
     {
-     "symbol": "BIIB",
-     "pct": 13.6,
-     "sessions": 3,
-     "close": 294.99,
-     "dvol50_M": 336
+     "symbol": "RGEN",
+     "pct": 6.4,
+     "sessions": 1,
+     "close": 182.52,
+     "dvol50_M": 202
     },
     {
      "symbol": "MRNA",
-     "pct": 5.1,
-     "sessions": 2,
-     "close": 258.39,
-     "dvol50_M": 3136
+     "pct": 4.4,
+     "sessions": 3,
+     "close": 256.68,
+     "dvol50_M": 3109
     },
     {
-     "symbol": "HALO",
+     "symbol": "REGN",
      "pct": 4.1,
      "sessions": 2,
-     "close": 101.15,
-     "dvol50_M": 241
+     "close": 1060.48,
+     "dvol50_M": 791
+    }
+   ]
+  },
+  {
+   "group": "Communications Equipment",
+   "since": "2026-11-09",
+   "new_fire": false,
+   "members": [
+    {
+     "symbol": "CSCO",
+     "pct": 5.8,
+     "sessions": 1,
+     "close": 117.01,
+     "dvol50_M": 2099
+    },
+    {
+     "symbol": "VIAV",
+     "pct": 5.5,
+     "sessions": 1,
+     "close": 31.68,
+     "dvol50_M": 198
+    },
+    {
+     "symbol": "FFIV",
+     "pct": 4.2,
+     "sessions": 1,
+     "close": 412.53,
+     "dvol50_M": 366
     }
    ]
   }
