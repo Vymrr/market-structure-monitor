@@ -1,180 +1,137 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-09",
  "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
  "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
  "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
- "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 9 Dec 2026 ~05:40-05:47 SGT. 1,501 of 1,502 symbols fetched (CWEN-A failed).",
- "cause_note": "cause fields are added for NEW/emerging groups only, from sourced news; verdict is OPINION.",
+ "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 10 Dec 2026 ~05:41-05:49 SGT. 1,501 of 1,502 symbols fetched (CWEN-A failed).",
+ "cause_note": "cause fields are added for NEW/newly flagged groups only, from sourced news; verdict is OPINION.",
  "groups": [
   {
-   "group": "Financial Exchanges & Data",
-   "since": "2026-12-08",
+   "group": "Communications Equipment",
+   "since": "2026-12-09",
    "new_fire": true,
    "members": [
-    {
-     "symbol": "CBOE",
-     "pct": 4.7,
-     "sessions": 2,
-     "close": 388.74,
-     "dvol50_M": 407
-    },
-    {
-     "symbol": "FDS",
-     "pct": 4.3,
-     "sessions": 3,
-     "close": 338.01,
-     "dvol50_M": 203
-    },
-    {
-     "symbol": "NDAQ",
-     "pct": 4.3,
-     "sessions": 2,
-     "close": 116.02,
-     "dvol50_M": 351
-    }
+    {"symbol": "CSCO", "pct": 10.1, "sessions": 3, "close": 120.57, "dvol50_M": 2145},
+    {"symbol": "LITE", "pct": 5.5, "sessions": 2, "close": 582.62, "dvol50_M": 3948},
+    {"symbol": "VIAV", "pct": 8.1, "sessions": 2, "close": 32.46, "dvol50_M": 195}
    ],
    "cause": {
-    "summary": "Mixed drivers. NDAQ had a confirmed catalyst: RBC Capital rated it Outperform and raised its price target on 8 Dec, and NDAQ rose 2.6% that day (GuruFocus). The group bid also fits two volume stories: the Fed decision lands 10 Dec 3am SGT with elevated hedging demand, and US 23-hour trading began 6-7 Dec, which mechanically expands exchange volumes. The CBOE and FDS moves have no confirmed company-specific catalyst found - their attribution to the volume story is inference, UNVERIFIED.",
-    "verdict": "BULLISH for exchanges (OPINION). Volatility into the Fed plus the 23/5 trading launch raise exchange volumes and earnings leverage.",
-    "caveats": "Only NDAQ had a confirmed catalyst (RBC raise). The group shows the minimum 3 bursting members, so the flag is thin. If the Fed passes quietly and volatility collapses, the volume story fades. What would change it: the group falling back under the 21-day average, or evidence the moves were index flows.",
+    "summary": "Two confirmed drivers. (1) Post-quantum cryptography: NSA and CISA have called on companies and agencies to migrate networks to quantum-resistant encryption, and Cisco has PQC technology built into parts of its product line; CSCO was the Dow's biggest winner on 9 Dec (+3.04% to 120.57, its fifth straight gain, +13% in a week per TIKR). (2) AI datacenter networking: channel commentary points to strong uptake of high-throughput switching (Silicon One) across hyperscalers and tier-two clouds. A rotation out of software into hardware/networking on Fed day amplified the move. LITE and VIAV ride the same optical/networking capex theme; no company-specific catalyst found for them (inference, UNVERIFIED).",
+    "verdict": "BULLISH communications/networking equipment (OPINION). A government-mandated PQC migration plus AI networking capex are real, multi-quarter demand drivers.",
+    "caveats": "CSCO is +13% in a week and 8% below its 52-week high, so part of the move is already priced; the revenue impact of PQC is unproven until quarterly numbers show it. LITE/VIAV attribution is thematic inference only. What would change it: the group falling back under the 21-day average, or guidance showing no PQC/networking revenue lift.",
     "sources": [
-     "https://www.gurufocus.com/news/9245525/nasdaq-ndaq-stock-is-up-26-today-rbc-capital-price-target-raise",
-     "https://apnews.com/article/stock-markets-ai-earnings-oil-nvidia-b144145fdb7bc332a6b5bb1b7820dd50",
-     "https://seekingalpha.com/news/4680492-us-indexes-rise-dow-breaks-three-day-losing-streak-ahead-of-feds-decision"
+     "https://aktiencheck.de/artikel/cisco-aktie-dow-jones-gewinner-des-tages-schlusskurs-9-dezember-2026",
+     "https://www.tradingkey.com/news/market-movers/262342526-market-movers-csco-20261209",
+     "https://www.marketwatch.com/data-news/cisco-systems-inc-stock-outperforms-competitors-on-strong-trading-day-c1fdade6-6b8f9a69f1a9"
     ]
    }
+  },
+  {
+   "group": "Aerospace & Defense",
+   "since": "2026-11-25",
+   "new_fire": false,
+   "members": [
+    {"symbol": "ATI", "pct": 6.3, "sessions": 2, "close": 210.19, "dvol50_M": 301},
+    {"symbol": "AVAV", "pct": 40.6, "sessions": 2, "close": 140.05, "dvol50_M": 183},
+    {"symbol": "AXON", "pct": 11.6, "sessions": 3, "close": 409.90, "dvol50_M": 516},
+    {"symbol": "BWXT", "pct": 4.3, "sessions": 2, "close": 135.13, "dvol50_M": 168},
+    {"symbol": "GE", "pct": 4.1, "sessions": 2, "close": 346.12, "dvol50_M": 1454},
+    {"symbol": "HONA", "pct": 4.9, "sessions": 2, "close": 171.39, "dvol50_M": 487},
+    {"symbol": "KRMN", "pct": 14.4, "sessions": 2, "close": 34.08, "dvol50_M": 113},
+    {"symbol": "KTOS", "pct": 10.5, "sessions": 2, "close": 32.76, "dvol50_M": 168},
+    {"symbol": "TDG", "pct": 7.0, "sessions": 2, "close": 1277.99, "dvol50_M": 427}
+   ],
+   "cause": {
+    "summary": "AeroVironment (AVAV, +27-31% on 9 Dec) reported record fiscal Q2 revenue of $549.5M (+16% yoy), adjusted EPS $0.89 vs ~$0.42 consensus, raised FY2027 revenue guidance to ~$2.18-2.28B and EPS to $3.50-3.82, and posted a record $2.0B funded backlog (+80% yoy) plus a $405M LOCUST X3 Middle East order. Kratos (KTOS) shows the same demand pattern (2.2 book-to-bill). The drone/counter-drone and defense-tech demand story is the group driver; the other seven members have no confirmed company-specific catalysts found (inference, UNVERIFIED).",
+    "verdict": "BULLISH defense-tech (OPINION). Record backlogs and raised guidance are hard data, not sentiment.",
+    "caveats": "The flag rides heavily on AVAV's earnings repricing from deeply depressed levels (still ~65% below its January 52-week high). Broad group participation beyond AVAV/KTOS is unconfirmed. What would change it: backlog conversion disappointing, or budget delays (management expects 70% of H2 adjusted EPS in fiscal Q4).",
+    "sources": [
+     "https://www.marketwatch.com/story/aerovironment-shares-gain-on-raised-fy-guidance-amid-strong-demand-for-defense-tech-49c96bf2",
+     "https://finance.yahoo.com/markets/stocks/articles/aerovironment-soars-20-raised-outlook-143149020.html",
+     "https://stockstory.org/us/stocks/nasdaq/avav/news/why-up-down/why-aerovironment-stock-is-trading-up-today",
+     "https://www.investing.com/news/stock-market-news/why-is-aerovironment-stock-surging-today-93CH-5075887"
+    ]
+   }
+  },
+  {
+   "group": "Semiconductors",
+   "since": "2026-11-30",
+   "new_fire": false,
+   "members": [
+    {"symbol": "MPWR", "pct": 4.5, "sessions": 1, "close": 1357.80, "dvol50_M": 1191},
+    {"symbol": "MRVL", "pct": 4.9, "sessions": 2, "close": 153.88, "dvol50_M": 5224},
+    {"symbol": "MTSI", "pct": 4.2, "sessions": 2, "close": 229.32, "dvol50_M": 422},
+    {"symbol": "MU", "pct": 11.1, "sessions": 1, "close": 739.08, "dvol50_M": 26350},
+    {"symbol": "RMBS", "pct": 5.6, "sessions": 3, "close": 81.94, "dvol50_M": 148}
+   ],
+   "cause": {
+    "summary": "Micron (+11.1% to 739.08, led S&P 500 gainers, volume ~58% above average) drove the group: its two-year CHIPS Act restriction on large buybacks expired 9 Dec, activating a $35.16B repurchase authorization (CFO Murphy had flagged the date in September; Melius estimates up to $130B of repurchases within a year). Same day, RBC's Srini Pajjuri reiterated Outperform arguing the DRAM upcycle (15th quarter vs typical 8-9) has 4-5 more quarters and the stock at ~3.6x FY2028 EPS 'barely gives credit' to long-term supply agreements - a direct rebuttal of Bernstein's 7 Dec downgrade. Some of the move was short covering after a three-day slide (Direxion's Behan). MRVL/MPWR/MTSI/RMBS rode the sector bid; no company-specific catalysts found for them (inference, UNVERIFIED).",
+    "verdict": "BULLISH memory/semis near-term (OPINION). A $35B+ active buyback plus an analyst counter-offensive is real demand for the stock.",
+    "caveats": "The rally is buyback mechanics and analyst notes, not new fundamental data; RBC still cut its target ($1500 to $1000), and 128Gb MLC NAND contract price fell 8.0% in November, the first monthly decline in 23 months (DRAMeXchange). Bernstein's peak-cycle case is unanswered until pricing data confirms. Next hard data: Micron earnings 17 Dec. What would change it: another monthly NAND/DRAM price decline, or guidance showing committed 2027 volumes slipping.",
+    "sources": [
+     "https://www.investing.com/news/stock-market-news/micron-jumps-10-as-35-billion-buyback-authorization-becomes-available-5077113",
+     "https://www.morningstar.com/news/marketwatch/20261209207/microns-stock-leads-sp-500-gainers-as-it-rebounds-from-a-bruising-selloff",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-micron-jumps-as-chips-act-buyback-restriction-expires/",
+     "https://finance.yahoo.com/markets/stocks/articles/micron-soars-9-rbc-sees-153144310.html",
+     "https://www.proactiveinvestors.com/companies/news/1103258/micron-shares-jump-10-as-chips-act-ban-on-share-buybacks-expires-1103258"
+    ]
+   }
+  },
+  {
+   "group": "Technology Hardware, Storage & Peripherals",
+   "since": "2026-11-30",
+   "new_fire": false,
+   "members": [
+    {"symbol": "DELL", "pct": 5.9, "sessions": 2, "close": 354.01, "dvol50_M": 3246},
+    {"symbol": "HPE", "pct": 7.2, "sessions": 2, "close": 47.15, "dvol50_M": 1039},
+    {"symbol": "NTAP", "pct": 4.9, "sessions": 3, "close": 180.82, "dvol50_M": 444},
+    {"symbol": "P", "pct": 4.7, "sessions": 2, "close": 113.28, "dvol50_M": 435},
+    {"symbol": "STX", "pct": 5.6, "sessions": 2, "close": 537.92, "dvol50_M": 3301},
+    {"symbol": "WDC", "pct": 5.6, "sessions": 1, "close": 315.12, "dvol50_M": 2907}
+   ]
   },
   {
    "group": "Application Software",
    "since": "2026-11-23",
    "new_fire": false,
    "members": [
-    {
-     "symbol": "DOCU",
-     "pct": 15.7,
-     "sessions": 3,
-     "close": 88.76,
-     "dvol50_M": 214
-    },
-    {
-     "symbol": "DDOG",
-     "pct": 8.2,
-     "sessions": 1,
-     "close": 188.88,
-     "dvol50_M": 889
-    },
-    {
-     "symbol": "OKTA",
-     "pct": 7.1,
-     "sessions": 1,
-     "close": 223.47,
-     "dvol50_M": 860
-    },
-    {
-     "symbol": "DBX",
-     "pct": 6.6,
-     "sessions": 3,
-     "close": 39.25,
-     "dvol50_M": 163
-    },
-    {
-     "symbol": "RNG",
-     "pct": 4.2,
-     "sessions": 1,
-     "close": 77.93,
-     "dvol50_M": 117
-    }
+    {"symbol": "CDNS", "pct": 7.5, "sessions": 2, "close": 311.87, "dvol50_M": 737},
+    {"symbol": "DDOG", "pct": 5.8, "sessions": 2, "close": 184.83, "dvol50_M": 888},
+    {"symbol": "PLTR", "pct": 6.1, "sessions": 2, "close": 188.41, "dvol50_M": 4165},
+    {"symbol": "SNPS", "pct": 14.4, "sessions": 2, "close": 457.33, "dvol50_M": 1015}
    ]
   },
   {
-   "group": "Systems Software",
-   "since": "2026-11-27",
+   "group": "Hotels, Resorts & Cruise Lines",
+   "since": "2026-12-01",
    "new_fire": false,
    "members": [
-    {
-     "symbol": "FTNT",
-     "pct": 9.6,
-     "sessions": 1,
-     "close": 184.55,
-     "dvol50_M": 829
-    },
-    {
-     "symbol": "QLYS",
-     "pct": 8.2,
-     "sessions": 1,
-     "close": 251.35,
-     "dvol50_M": 166
-    },
-    {
-     "symbol": "CRWD",
-     "pct": 4.8,
-     "sessions": 1,
-     "close": 257.23,
-     "dvol50_M": 2562
-    },
-    {
-     "symbol": "GEN",
-     "pct": 4.8,
-     "sessions": 3,
-     "close": 32.81,
-     "dvol50_M": 247
-    }
+    {"symbol": "ABNB", "pct": 5.1, "sessions": 3, "close": 189.58, "dvol50_M": 776},
+    {"symbol": "BKNG", "pct": 4.5, "sessions": 2, "close": 155.42, "dvol50_M": 1096},
+    {"symbol": "CCL", "pct": 4.9, "sessions": 2, "close": 29.80, "dvol50_M": 507},
+    {"symbol": "NCLH", "pct": 5.1, "sessions": 1, "close": 19.07, "dvol50_M": 327}
    ]
   },
   {
-   "group": "Biotechnology",
-   "since": "2026-11-24",
+   "group": "Construction & Engineering",
+   "since": "2026-12-02",
    "new_fire": false,
    "members": [
-    {
-     "symbol": "RGEN",
-     "pct": 6.4,
-     "sessions": 1,
-     "close": 182.52,
-     "dvol50_M": 202
-    },
-    {
-     "symbol": "MRNA",
-     "pct": 4.4,
-     "sessions": 3,
-     "close": 256.68,
-     "dvol50_M": 3109
-    },
-    {
-     "symbol": "REGN",
-     "pct": 4.1,
-     "sessions": 2,
-     "close": 1060.48,
-     "dvol50_M": 791
-    }
+    {"symbol": "AGX", "pct": 4.3, "sessions": 1, "close": 315.47, "dvol50_M": 101},
+    {"symbol": "MTZ", "pct": 5.1, "sessions": 2, "close": 178.84, "dvol50_M": 312},
+    {"symbol": "PRIM", "pct": 5.8, "sessions": 2, "close": 67.85, "dvol50_M": 101},
+    {"symbol": "STRL", "pct": 6.0, "sessions": 1, "close": 298.91, "dvol50_M": 308}
    ]
   },
   {
-   "group": "Communications Equipment",
-   "since": "2026-11-09",
+   "group": "Electrical Components & Equipment",
+   "since": "2026-11-30",
    "new_fire": false,
    "members": [
-    {
-     "symbol": "CSCO",
-     "pct": 5.8,
-     "sessions": 1,
-     "close": 117.01,
-     "dvol50_M": 2099
-    },
-    {
-     "symbol": "VIAV",
-     "pct": 5.5,
-     "sessions": 1,
-     "close": 31.68,
-     "dvol50_M": 198
-    },
-    {
-     "symbol": "FFIV",
-     "pct": 4.2,
-     "sessions": 1,
-     "close": 412.53,
-     "dvol50_M": 366
-    }
+    {"symbol": "NVT", "pct": 4.2, "sessions": 2, "close": 113.90, "dvol50_M": 360},
+    {"symbol": "POWL", "pct": 5.2, "sessions": 1, "close": 167.41, "dvol50_M": 123},
+    {"symbol": "RRX", "pct": 9.4, "sessions": 2, "close": 176.01, "dvol50_M": 195},
+    {"symbol": "WWD", "pct": 4.1, "sessions": 2, "close": 368.72, "dvol50_M": 256}
    ]
   }
  ]
