@@ -32,7 +32,7 @@ Close 39.40 vs 30-week average 45.24, falling. 1-day -1.3%, 5-day -3.4%, 1-month
 Price is below a falling 30-week average.
 
 **QTUM (Quantum computing):** Stage 4 · mid, 4 weeks.
-Close 122.18 vs 30-week average 144.73, falling. 1-day -4.4%, 5-day -8.3%, 1-month -6.1%.
+Close 122.19 vs 30-week average 144.73, falling. 1-day -4.4%, 5-day -8.3%, 1-month -6.1%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
 **AIQ (AI & technology):** Stage 4 · mid, 4 weeks.
