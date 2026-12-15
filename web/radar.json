@@ -1,24 +1,45 @@
 {
- "as_of": "2026-12-14",
+ "as_of": "2026-12-15",
  "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
  "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
  "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
- "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 15 Dec 2026 ~05:41-05:47 SGT (pipeline rebuilt from method notes after a workspace wipe; universe now 1,502 symbols). All 1,502 fetched.",
+ "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 16 Dec 2026 ~05:41-05:47 SGT (pipeline rebuilt from method notes after a workspace wipe). All 1,502 symbols fetched.",
  "cause_note": "cause fields are added for NEW/newly flagged groups only, from sourced news; verdict is OPINION.",
  "groups": [
   {
-   "group": "Health Care Equipment",
-   "since": "2026-11-13",
+   "group": "Application Software",
+   "since": "2026-11-24",
    "new_fire": false,
    "members": [
-    {"symbol": "BSX", "pct": 5.7, "sessions": 2, "close": 45.16, "dvol50_M": 730},
-    {"symbol": "GKOS", "pct": 4.2, "sessions": 3, "close": 261.46, "dvol50_M": 343},
-    {"symbol": "GMED", "pct": 6.0, "sessions": 2, "close": 77.98, "dvol50_M": 126}
+    {"symbol": "DDOG", "pct": 13.1, "sessions": 2, "close": 187.03, "dvol50_M": 958},
+    {"symbol": "DT", "pct": 5.5, "sessions": 2, "close": 48.47, "dvol50_M": 377},
+    {"symbol": "OKTA", "pct": 5.6, "sessions": 2, "close": 206.54, "dvol50_M": 864},
+    {"symbol": "ORCL", "pct": 11.9, "sessions": 3, "close": 108.32, "dvol50_M": 4443}
    ],
    "cause": {
-    "summary": "Two confirmed company-specific drivers. Boston Scientific (+4.0% Monday): renewed optimism that its ~$14.5B Penumbra acquisition is moving closer to European regulatory clearance - the company agreed to sell its peripheral embolization coil portfolio to Merit Medical for $750M, a divestiture an SEC filing ties to the antitrust review, and Morgan Stanley initiated coverage Monday (Equal Weight, $48). Glaukos: five of seven Medicare Administrative Contractors issued final Local Coverage Determinations for iDose TR (effective 24 Jan 2027), and Glaukos reiterated FY2026 sales of $775-785M and ~$1B for FY2027; H.C. Wainwright raised its target to $280, Wells Fargo to $300, Truist to $322. GMED has no confirmed company-specific catalyst found (group bid, inference UNVERIFIED).",
-    "verdict": "BULLISH medtech near-term (OPINION). Real catalysts - a deal moving toward clearance and a Medicare coverage win - not just a sector rotation.",
-    "caveats": "The Penumbra deal is not cleared yet; a remedy rejection reverses BSX's move, and BSX still trades below its 200-day average ($50.91) after a rough year (12-month high $100.90). The iDose LCDs keep prior-medication requirements, constraining early-line adoption. What would change it: an EC objection, or FY27 guidance cuts.",
+    "summary": "Oracle's 14 Dec (after close) Q2 FY27 beat is the anchor: revenue +38% to $22.1B (~$1B above guidance), cloud +80% to $14.3B, OCI +146%, adjusted EPS $2.04 vs $1.89 expected, Q3 guide above estimates, new RPO deals with Google and Meta; shares rose ~4% after hours. Caveat inside the print: RPO slipped $664B to $638B, the first sequential backlog decline, attributed to export regulatory issues. For DDOG, OKTA and DT no company-specific catalyst was found. Separately, the Reuters-disclosed NemesIIS campaign (AI-agent-driven attacks on ~80 US government bodies exploiting a Microsoft IIS flaw) broke on 14 Dec and is a plausible demand backdrop for security and monitoring vendors - but there is no evidence it moved these specific stocks, so it is context, not a cause.",
+    "verdict": "BULLISH application software near-term (OPINION). A big earnings beat plus a security-demand shock is a real two-driver setup.",
+    "caveats": "ORCL's RPO decline is exactly the metric bears watch after the OpenAI miss; the cyber tailwind for DDOG/OKTA/DT is thematic, not booked revenue. What would change it: ORCL clarifying the RPO slip as cancellations rather than timing, or the group falling back under the 21-day average.",
+    "sources": [
+     "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
+     "https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991",
+     "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528"
+    ]
+   }
+  },
+  {
+   "group": "Health Care Equipment",
+   "since": "2026-11-27",
+   "new_fire": false,
+   "members": [
+    {"symbol": "BSX", "pct": 6.9, "sessions": 3, "close": 45.65, "dvol50_M": 733},
+    {"symbol": "GMED", "pct": 5.9, "sessions": 3, "close": 77.89, "dvol50_M": 125},
+    {"symbol": "PODD", "pct": 5.4, "sessions": 3, "close": 141.15, "dvol50_M": 210}
+   ],
+   "cause": {
+    "summary": "Carried and updated from the 14 Dec flag (the group was flagged on both 14 and 15 Dec; since is 27 Nov per the verified 10 Dec deduped-fire record - the current rebuild's fire-date history is unreliable after the workspace wipe). Boston Scientific: optimism that its ~$14.5B Penumbra acquisition is nearing European clearance, with the $750M Merit Medical coil divestiture tied to the antitrust review, plus a Morgan Stanley initiation (Equal Weight, $48) on 14 Dec. Glaukos's iDose TR won five of seven Medicare coverage determinations (effective 24 Jan 2027) with FY27 ~$1B guidance reiterated. GMED and PODD have no confirmed company-specific catalysts found (group bid, inference UNVERIFIED).",
+    "verdict": "BULLISH medtech near-term (OPINION). Company-specific catalysts (deal clearance path, Medicare coverage) rather than pure rotation.",
+    "caveats": "The Penumbra deal is not cleared yet. BSX still trades below its 200-day average. The group's membership is churning (GKOS in Monday, PODD today), so the flag is thin at 3 members. What would change it: an EC objection to Penumbra, or the group losing a third member.",
     "sources": [
      "https://www.quiverquant.com/news/Boston+Scientific+Rises+as+Penumbra+Deal+Clearance+Hopes+Build",
      "https://www.investing.com/news/analyst-ratings/glaukos-stock-price-target-raised-to-280-by-hc-wainwright-on-idose-lcd-update-93CH-5085114",
@@ -31,39 +52,21 @@
    "since": "2026-11-30",
    "new_fire": false,
    "members": [
-    {"symbol": "AVGO", "pct": 10.0, "sessions": 3, "close": 348.12, "dvol50_M": 9400},
-    {"symbol": "LSCC", "pct": 12.4, "sessions": 2, "close": 153.72, "dvol50_M": 386},
-    {"symbol": "MTSI", "pct": 6.4, "sessions": 2, "close": 231.40, "dvol50_M": 419},
-    {"symbol": "MU", "pct": 4.2, "sessions": 2, "close": 739.65, "dvol50_M": 26050},
-    {"symbol": "SMTC", "pct": 7.7, "sessions": 2, "close": 107.04, "dvol50_M": 398}
+    {"symbol": "AVGO", "pct": 8.5, "sessions": 3, "close": 349.95, "dvol50_M": 9476},
+    {"symbol": "LSCC", "pct": 14.9, "sessions": 3, "close": 157.19, "dvol50_M": 395},
+    {"symbol": "MTSI", "pct": 6.4, "sessions": 3, "close": 231.37, "dvol50_M": 416},
+    {"symbol": "MU", "pct": 4.7, "sessions": 3, "close": 743.26, "dvol50_M": 26296},
+    {"symbol": "RMBS", "pct": 5.0, "sessions": 3, "close": 81.81, "dvol50_M": 143},
+    {"symbol": "SMTC", "pct": 7.8, "sessions": 3, "close": 107.16, "dvol50_M": 395}
    ],
    "cause": {
-    "summary": "Carried from 11-12 Dec: Broadcom's 9 Dec Q4 beat (revenue $35.44B +97%, AI semiconductor revenue $22.3B +245%, Q1 FY27 guide $38.7B +100%, $20B buyback) and Micron's CHIPS Act buyback restriction expiring 9 Dec ($35.16B authorization active; RBC: DRAM upcycle has 4-5 more quarters, target cut to $1,000) remain the group's drivers. Micron reports fiscal Q1 on 17 Dec. LSCC/MTSI/SMTC have no confirmed company-specific catalysts found (sector bid, inference UNVERIFIED).",
-    "verdict": "BULLISH semis near-term (OPINION). AVGO's AI beat and MU's active buyback are hard cash-flow facts.",
-    "caveats": "Thursday 10 Dec showed how fast the group reverses on AI-financing fear. MU earnings 17 Dec is the next hard data point; NAND contract prices fell in November. What would change it: Nscale-type stress spreading, or MU guiding committed volumes down.",
+    "summary": "Carried: Broadcom's 9 Dec Q4 beat (revenue +97%, AI semiconductor revenue +245%, Q1 FY27 guide +100%, $20B buyback) and Micron's unlocked $35.16B buyback (CHIPS restriction expired 9 Dec) remain the group drivers. Korea's 1-10 Dec exports (+83.4% YoY, semiconductors +243.8%, both records per Korea Customs) added hard demand evidence. Micron reports fiscal Q1 on 17 Dec after the close. LSCC/MTSI/RMBS/SMTC have no confirmed company-specific catalysts found (sector bid, inference UNVERIFIED).",
+    "verdict": "BULLISH semis near-term (OPINION). AVGO's beat, MU's buyback and Korea's export records are hard data.",
+    "caveats": "The group reverses fast on AI-financing fear. MU's print Thursday after close is the next hard data point; NAND contract prices fell in November. What would change it: MU guiding committed volumes down, or Nscale-type stress spreading.",
     "sources": [
      "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
      "https://www.investing.com/news/stock-market-news/micron-jumps-10-as-35-billion-buyback-authorization-becomes-available-5077113",
      "https://www.morningstar.com/news/marketwatch/20261209207/microns-stock-leads-sp-500-gainers-as-it-rebounds-from-a-bruising-selloff"
-    ]
-   }
-  },
-  {
-   "group": "Passenger Airlines",
-   "since": "2026-12-11",
-   "new_fire": false,
-   "members": [
-    {"symbol": "AAL", "pct": 7.6, "sessions": 2, "close": 12.72, "dvol50_M": 786},
-    {"symbol": "ALK", "pct": 7.7, "sessions": 2, "close": 37.75, "dvol50_M": 130},
-    {"symbol": "UAL", "pct": 6.5, "sessions": 2, "close": 108.84, "dvol50_M": 539}
-   ],
-   "cause": {
-    "summary": "Carried from the 11 Dec fire: oil collapsed (WTI ~$77, lowest since August, -7-8% on the week) on Iran de-escalation - the House passed a war-powers resolution 10 Dec and Gadi Eisenkot ousted Netanyahu as Israel's PM - plus expected 2026 crude oversupply. Jet fuel had been up ~60% y/y (IATA), so a sustained oil break goes straight to margins.",
-    "verdict": "BULLISH airlines (OPINION). A durable de-escalation plus oversupply reverses the year's biggest cost headwind.",
-    "caveats": "The geopolitical outcome is not settled: the House resolution is not law and Strait of Hormuz tanker attacks were still intensifying this month. One oil spike reverses the trade. What would change it: oil back above ~$90, or the de-escalation story collapsing.",
-    "sources": [
-     "https://finance.yahoo.com/markets/stocks/article/airline-stocks-surge-as-oil-prices-fall-to-lowest-point-since-august-183231062.html",
-     "https://www.marketwatch.com/story/airline-shares-gain-on-lower-oil-prices-635f4d3e"
     ]
    }
   }
