@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-14",
   "source": "Yahoo Finance chart API, raw closes",
-  "generated_at": "2026-12-15T23:41:23Z",
+  "generated_at": "2026-12-16T09:55:51Z",
   "images": [
     {
       "file": "rotation.png",
@@ -57,11 +57,6 @@
       "file": "stages_7.png",
       "kind": "stages",
       "title": "Weekly stages 7"
-    },
-    {
-      "file": "stages_8.png",
-      "kind": "stages",
-      "title": "Weekly stages 8"
     },
     {
       "file": "leaders.png",
