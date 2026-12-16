@@ -1,49 +1,73 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
  "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
  "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
- "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 16 Dec 2026 ~05:41-05:47 SGT (pipeline rebuilt from method notes after a workspace wipe). All 1,502 symbols fetched.",
- "cause_note": "cause fields are added for NEW/newly flagged groups only, from sourced news; verdict is OPINION.",
+ "data_source": "Yahoo Finance v8 chart API, daily bars, fetched 17 Dec 2026 ~05:41-05:47 SGT (pipeline rebuilt from method notes after a workspace wipe). All 1,502 symbols fetched.",
+ "cause_note": "cause fields are added for NEW/newly flagged groups only, from sourced news; verdict is OPINION. Session facts for 16 Dec: confirmed releases - (1) Micron and Apple announced ~$8.5B of memory purchases from Micron's Virginia plant for Apple's in-house 5G modems (production 2028-2030; Micron investing $1B+ to expand Manassas); (2) Jabil's fiscal Q1 beat and guidance raise. Attributed reporting (NOT confirmed): Chinese state media said Trump and Xi agreed at the G20 dinner to 'cooperate in the chip sector'; the White House had not released its own account. Tape: S&P +1.2% but decliners outnumbered advancers ~2.1-to-1 - a narrow, tech-led session, not a broad risk-on day.",
  "groups": [
   {
-   "group": "Application Software",
-   "since": "2026-11-24",
+   "group": "Electronic Manufacturing Services",
+   "since": "2026-11-30",
    "new_fire": false,
    "members": [
-    {"symbol": "DDOG", "pct": 13.1, "sessions": 2, "close": 187.03, "dvol50_M": 958},
-    {"symbol": "DT", "pct": 5.5, "sessions": 2, "close": 48.47, "dvol50_M": 377},
-    {"symbol": "OKTA", "pct": 5.6, "sessions": 2, "close": 206.54, "dvol50_M": 864},
-    {"symbol": "ORCL", "pct": 11.9, "sessions": 3, "close": 108.32, "dvol50_M": 4443}
+    {"symbol": "FLEX", "pct": 14.9, "sessions": 3, "close": 81.51, "dvol50_M": 470},
+    {"symbol": "FN", "pct": 14.4, "sessions": 2, "close": 361.38, "dvol50_M": 374},
+    {"symbol": "JBL", "pct": 23.4, "sessions": 3, "close": 287.42, "dvol50_M": 339},
+    {"symbol": "SANM", "pct": 11.8, "sessions": 2, "close": 172.57, "dvol50_M": 150},
+    {"symbol": "TTMI", "pct": 12.0, "sessions": 1, "close": 66.17, "dvol50_M": 334}
    ],
    "cause": {
-    "summary": "Oracle's 14 Dec (after close) Q2 FY27 beat is the anchor: revenue +38% to $22.1B (~$1B above guidance), cloud +80% to $14.3B, OCI +146%, adjusted EPS $2.04 vs $1.89 expected, Q3 guide above estimates, new RPO deals with Google and Meta; shares rose ~4% after hours. Caveat inside the print: RPO slipped $664B to $638B, the first sequential backlog decline, attributed to export regulatory issues. For DDOG, OKTA and DT no company-specific catalyst was found. Separately, the Reuters-disclosed NemesIIS campaign (AI-agent-driven attacks on ~80 US government bodies exploiting a Microsoft IIS flaw) broke on 14 Dec and is a plausible demand backdrop for security and monitoring vendors - but there is no evidence it moved these specific stocks, so it is context, not a cause.",
-    "verdict": "BULLISH application software near-term (OPINION). A big earnings beat plus a security-demand shock is a real two-driver setup.",
-    "caveats": "ORCL's RPO decline is exactly the metric bears watch after the OpenAI miss; the cyber tailwind for DDOG/OKTA/DT is thematic, not booked revenue. What would change it: ORCL clarifying the RPO slip as cancellations rather than timing, or the group falling back under the 21-day average.",
+    "summary": "Jabil's fiscal Q1 (reported 16 Dec, primary release): revenue +51% to $12.55B, beating consensus by $1.54B; adjusted EPS $4.96, beating by $0.91; FY27 revenue guidance raised to $50.4B and core EPS guidance to $22.25, versus $17.55 guided three months ago (a ~27% raise on the EPS guide); AI-related revenue now projected to grow 92% this year to $27.6B (AI server racks, networking, capital equipment); $699M of buybacks in the quarter. JBL jumped as much as 23.5%. The other members' moves (FLEX/FN/SANM/TTMI) are a possible read-across from Jabil's print - no company-specific catalysts found for them, so their gains are unexplained beyond that inference (UNVERIFIED).",
+    "verdict": "BULLISH EMS/AI-hardware assembly (OPINION). A $1.5B revenue beat with a 27% EPS-guidance raise is the hardest demand evidence of the week.",
+    "caveats": "Jabil traded as low as $231 on 10 Dec, so part of this is short-covering from depressed levels; one printer does not make a sector. What would change it: a peer (FLEX, SANM) guiding down, or Jabil's AI-revenue converts slipping.",
     "sources": [
-     "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html",
-     "https://www.channelnewsasia.com/business/exclusive-us-space-energy-and-patent-agencies-hit-new-ai-hacking-wave-data-shows-6714991",
-     "https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528"
+     "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx",
+     "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/"
     ]
    }
   },
   {
-   "group": "Health Care Equipment",
-   "since": "2026-11-27",
+   "group": "Communications Equipment",
+   "since": "2026-12-09",
    "new_fire": false,
    "members": [
-    {"symbol": "BSX", "pct": 6.9, "sessions": 3, "close": 45.65, "dvol50_M": 733},
-    {"symbol": "GMED", "pct": 5.9, "sessions": 3, "close": 77.89, "dvol50_M": 125},
-    {"symbol": "PODD", "pct": 5.4, "sessions": 3, "close": 141.15, "dvol50_M": 210}
+    {"symbol": "ANET", "pct": 7.9, "sessions": 2, "close": 204.11, "dvol50_M": 1450},
+    {"symbol": "CIEN", "pct": 15.0, "sessions": 3, "close": 279.42, "dvol50_M": 987},
+    {"symbol": "FFIV", "pct": 10.8, "sessions": 2, "close": 436.95, "dvol50_M": 409},
+    {"symbol": "LITE", "pct": 9.7, "sessions": 3, "close": 630.44, "dvol50_M": 3679},
+    {"symbol": "VIAV", "pct": 7.1, "sessions": 2, "close": 33.27, "dvol50_M": 178}
    ],
    "cause": {
-    "summary": "Carried and updated from the 14 Dec flag (the group was flagged on both 14 and 15 Dec; since is 27 Nov per the verified 10 Dec deduped-fire record - the current rebuild's fire-date history is unreliable after the workspace wipe). Boston Scientific: optimism that its ~$14.5B Penumbra acquisition is nearing European clearance, with the $750M Merit Medical coil divestiture tied to the antitrust review, plus a Morgan Stanley initiation (Equal Weight, $48) on 14 Dec. Glaukos's iDose TR won five of seven Medicare coverage determinations (effective 24 Jan 2027) with FY27 ~$1B guidance reiterated. GMED and PODD have no confirmed company-specific catalysts found (group bid, inference UNVERIFIED).",
-    "verdict": "BULLISH medtech near-term (OPINION). Company-specific catalysts (deal clearance path, Medicare coverage) rather than pure rotation.",
-    "caveats": "The Penumbra deal is not cleared yet. BSX still trades below its 200-day average. The group's membership is churning (GKOS in Monday, PODD today), so the flag is thin at 3 members. What would change it: an EC objection to Penumbra, or the group losing a third member.",
+    "summary": "Confirmed driver carried from the 9 Dec fire: the NSA/CISA post-quantum-cryptography migration push and AI datacenter networking demand. On 16 Dec the group rose with the rest of the AI-hardware complex. Two possible read-throughs, neither confirmed as the cause: (a) the attributed Chinese-state-media report of a Trump-Xi chip-cooperation agreement (White House account absent); (b) Jabil's print, which explicitly cited networking and communications equipment demand. No company-specific catalysts found for ANET/CIEN/FFIV/LITE/VIAV; their moves are unexplained beyond this context.",
+    "verdict": "BULLISH networking/optical (OPINION). Demand evidence (Jabil) plus a possible policy thaw is a real combination.",
+    "caveats": "The China-cooperation story is single-sourced to Chinese state media; a White House denial reverses it. The group already fired once this month and round-tripped. What would change it: the White House contradicting the readout, or the group falling back under its 21-day average.",
     "sources": [
-     "https://www.quiverquant.com/news/Boston+Scientific+Rises+as+Penumbra+Deal+Clearance+Hopes+Build",
-     "https://www.investing.com/news/analyst-ratings/glaukos-stock-price-target-raised-to-280-by-hc-wainwright-on-idose-lcd-update-93CH-5085114",
-     "https://www.marketbeat.com/instant-alerts/analyst-morgan-stanley-begins-coverage-on-boston-scientific-nyse-bsx-2026-12-14/"
+     "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html",
+     "https://aktiencheck.de/artikel/cisco-aktie-dow-jones-gewinner-des-tages-schlusskurs-9-dezember-2026",
+     "https://www.fool.com/investing/2026/12/16/why-jabil-rocketed-over-20-today/"
+    ]
+   }
+  },
+  {
+   "group": "Life Sciences Tools & Services",
+   "since": "2026-12-02",
+   "new_fire": false,
+   "members": [
+    {"symbol": "A", "pct": 5.0, "sessions": 2, "close": 183.41, "dvol50_M": 351},
+    {"symbol": "CRL", "pct": 5.5, "sessions": 1, "close": 338.76, "dvol50_M": 352},
+    {"symbol": "DHR", "pct": 4.2, "sessions": 1, "close": 231.24, "dvol50_M": 855},
+    {"symbol": "ILMN", "pct": 13.2, "sessions": 3, "close": 224.83, "dvol50_M": 458},
+    {"symbol": "IQV", "pct": 4.6, "sessions": 3, "close": 267.56, "dvol50_M": 367},
+    {"symbol": "TMO", "pct": 5.4, "sessions": 1, "close": 698.45, "dvol50_M": 1433},
+    {"symbol": "WAT", "pct": 4.4, "sessions": 2, "close": 480.32, "dvol50_M": 435}
+   ],
+   "cause": {
+    "summary": "No confirmed catalyst found for the group or for Illumina, its leader (+13.2%/3s). The attribution problem: the session was narrowly led by tech and AI hardware while decliners outnumbered advancers ~2.1-to-1, so a generic risk-on move does not explain a defensive life-science-tools group rising. The cause is undetermined; the moves are left unexplained rather than attributed (UNVERIFIED). A specific ILMN or sector item may surface later.",
+    "verdict": "NEUTRAL (OPINION). A seven-member burst without a verified driver is worth watching, not yet believing.",
+    "caveats": "Attribution is unverified; if a real ILMN/sector catalyst surfaces (analyst action, guidance, M&A), the read upgrades. What would change it: identification of a hard catalyst, or the group dropping back under the 21-day average.",
+    "sources": [
+     "https://www.marketbeat.com/stocks/NASDAQ/ILMN/chart/"
     ]
    }
   },
@@ -52,23 +76,74 @@
    "since": "2026-11-30",
    "new_fire": false,
    "members": [
-    {"symbol": "AVGO", "pct": 8.5, "sessions": 3, "close": 349.95, "dvol50_M": 9476},
-    {"symbol": "LSCC", "pct": 14.9, "sessions": 3, "close": 157.19, "dvol50_M": 395},
-    {"symbol": "MTSI", "pct": 6.4, "sessions": 3, "close": 231.37, "dvol50_M": 416},
-    {"symbol": "MU", "pct": 4.7, "sessions": 3, "close": 743.26, "dvol50_M": 26296},
-    {"symbol": "RMBS", "pct": 5.0, "sessions": 3, "close": 81.81, "dvol50_M": 143},
-    {"symbol": "SMTC", "pct": 7.8, "sessions": 3, "close": 107.16, "dvol50_M": 395}
+    {"symbol": "AMD", "pct": 11.2, "sessions": 2, "close": 454.45, "dvol50_M": 15818},
+    {"symbol": "LSCC", "pct": 14.4, "sessions": 3, "close": 170.50, "dvol50_M": 413},
+    {"symbol": "MPWR", "pct": 8.0, "sessions": 1, "close": 1382.66, "dvol50_M": 1216},
+    {"symbol": "MRVL", "pct": 7.9, "sessions": 2, "close": 159.15, "dvol50_M": 4927},
+    {"symbol": "MTSI", "pct": 8.5, "sessions": 3, "close": 247.80, "dvol50_M": 412},
+    {"symbol": "MU", "pct": 8.4, "sessions": 2, "close": 801.79, "dvol50_M": 26529},
+    {"symbol": "MXL", "pct": 13.3, "sessions": 2, "close": 48.25, "dvol50_M": 177},
+    {"symbol": "RMBS", "pct": 9.7, "sessions": 2, "close": 87.92, "dvol50_M": 141},
+    {"symbol": "SITM", "pct": 11.5, "sessions": 1, "close": 155.24, "dvol50_M": 303},
+    {"symbol": "SMTC", "pct": 10.9, "sessions": 3, "close": 115.51, "dvol50_M": 390}
    ],
    "cause": {
-    "summary": "Carried: Broadcom's 9 Dec Q4 beat (revenue +97%, AI semiconductor revenue +245%, Q1 FY27 guide +100%, $20B buyback) and Micron's unlocked $35.16B buyback (CHIPS restriction expired 9 Dec) remain the group drivers. Korea's 1-10 Dec exports (+83.4% YoY, semiconductors +243.8%, both records per Korea Customs) added hard demand evidence. Micron reports fiscal Q1 on 17 Dec after the close. LSCC/MTSI/RMBS/SMTC have no confirmed company-specific catalysts found (sector bid, inference UNVERIFIED).",
-    "verdict": "BULLISH semis near-term (OPINION). AVGO's beat, MU's buyback and Korea's export records are hard data.",
-    "caveats": "The group reverses fast on AI-financing fear. MU's print Thursday after close is the next hard data point; NAND contract prices fell in November. What would change it: MU guiding committed volumes down, or Nscale-type stress spreading.",
+    "summary": "Confirmed release: Micron and Apple announced an expanded partnership with ~$8.5B of memory purchases from Micron's Virginia plant for Apple's in-house 5G modems (production 2028-2030), Micron investing $1B+ to expand Manassas (primary releases from Micron and Apple, 16 Dec) - one day before Micron's fiscal Q1 print (17 Dec after close; consensus revenue ~$62B, +350% yoy; adjusted EPS ~$38.44). MU +6.3% on the day. Attributed reporting (unconfirmed): Chinese state media said Trump and Xi agreed to cooperate in the chip sector at the G20 dinner; semis rallied on the report, but the White House had not confirmed it. The rest of the group's moves (AMD/LSCC/MPWR/MRVL/MTSI/MXL/RMBS/SITM/SMTC) have no company-specific catalysts found - unexplained beyond this context (UNVERIFIED).",
+    "verdict": "BULLISH semis near-term (OPINION). A signed Apple supply deal plus possible China thaw into a mega-print is a strong setup.",
+    "caveats": "The Apple deal's production starts 2028 - it validates demand durability, not this quarter; the China story is single-sourced. MU's print tonight decides whether the setup holds. What would change it: a White House denial, or MU guiding below the $62B bar.",
     "sources": [
-     "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026",
-     "https://www.investing.com/news/stock-market-news/micron-jumps-10-as-35-billion-buyback-authorization-becomes-available-5077113",
-     "https://www.morningstar.com/news/marketwatch/20261209207/microns-stock-leads-sp-500-gainers-as-it-rebounds-from-a-bruising-selloff"
+     "https://micron.gcs-web.com/news-releases/news-release-details/micron-and-apple-expand-partnership-american-made-memory",
+     "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+     "https://finance.yahoo.com/markets/article/semiconductor-stocks-rise-after-china-says-trump-vows-to-cooperate-in-chip-sector-134537489.html"
     ]
    }
+  },
+  {
+   "group": "Application Software",
+   "since": "2026-11-23",
+   "new_fire": false,
+   "members": [
+    {"symbol": "DDOG", "pct": 12.7, "sessions": 3, "close": 186.30, "dvol50_M": 965},
+    {"symbol": "DT", "pct": 9.1, "sessions": 3, "close": 50.11, "dvol50_M": 377},
+    {"symbol": "OKTA", "pct": 7.2, "sessions": 3, "close": 209.54, "dvol50_M": 861},
+    {"symbol": "ORCL", "pct": 15.7, "sessions": 3, "close": 112.42, "dvol50_M": 4516},
+    {"symbol": "PLTR", "pct": 4.0, "sessions": 2, "close": 182.96, "dvol50_M": 4127},
+    {"symbol": "TRMB", "pct": 7.5, "sessions": 1, "close": 55.48, "dvol50_M": 142}
+   ]
+  },
+  {
+   "group": "Technology Hardware, Storage & Peripherals",
+   "since": "2026-11-30",
+   "new_fire": false,
+   "members": [
+    {"symbol": "NTAP", "pct": 8.2, "sessions": 3, "close": 177.62, "dvol50_M": 397},
+    {"symbol": "P", "pct": 15.1, "sessions": 3, "close": 121.16, "dvol50_M": 407},
+    {"symbol": "SNDK", "pct": 11.9, "sessions": 1, "close": 92.01, "dvol50_M": 11746},
+    {"symbol": "STX", "pct": 11.4, "sessions": 3, "close": 567.56, "dvol50_M": 2954},
+    {"symbol": "WDC", "pct": 14.4, "sessions": 3, "close": 347.80, "dvol50_M": 2575}
+   ]
+  },
+  {
+   "group": "Electrical Components & Equipment",
+   "since": "2026-11-30",
+   "new_fire": false,
+   "members": [
+    {"symbol": "BE", "pct": 9.1, "sessions": 3, "close": 192.02, "dvol50_M": 3343},
+    {"symbol": "NVT", "pct": 5.6, "sessions": 1, "close": 115.46, "dvol50_M": 359},
+    {"symbol": "NXT", "pct": 4.4, "sessions": 3, "close": 73.12, "dvol50_M": 231},
+    {"symbol": "VICR", "pct": 10.3, "sessions": 2, "close": 137.01, "dvol50_M": 159}
+   ]
+  },
+  {
+   "group": "Semiconductor Materials & Equipment",
+   "since": "2026-11-11",
+   "new_fire": false,
+   "members": [
+    {"symbol": "AEIS", "pct": 5.8, "sessions": 2, "close": 219.28, "dvol50_M": 144},
+    {"symbol": "ENTG", "pct": 14.0, "sessions": 2, "close": 151.25, "dvol50_M": 478},
+    {"symbol": "MKSI", "pct": 6.8, "sessions": 1, "close": 205.33, "dvol50_M": 309},
+    {"symbol": "TER", "pct": 9.1, "sessions": 1, "close": 237.69, "dvol50_M": 1002}
+   ]
   }
  ]
 }
