@@ -2,9 +2,9 @@
   "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
   "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
   "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
-  "as_of": "2026-12-17",
-  "data_source": "Yahoo Finance v8 chart API, daily bars; 1,492 of 1,502 universe symbols with a 17 Dec 2026 close. Ten universe entries did not have a bar for that session and were excluded for the latest flag. Group assignments follow the source universe.",
-  "cause_note": "Returning flags include sourced context or are marked unexplained. No new fires. After-hours results are context only, not regular-close catalysts.",
+  "as_of": "2026-12-18",
+  "data_source": "Yahoo Finance v8 chart API, daily bars; 1,491 of 1,502 universe symbols with a 18 Dec 2026 close. Eleven universe entries had no Dec 18 bar; they were excluded from that session’s flags. Group assignments follow the source universe.",
+  "cause_note": "New and returning flags include sourced news or are marked unexplained. Issuer news and attributed reporting are distinct from possible read-through. Verdicts are opinions.",
   "groups": [
     {
       "group": "Aerospace & Defense",
@@ -12,50 +12,69 @@
       "new_fire": false,
       "members": [
         {
+          "symbol": "ATI",
+          "pct": 4.6,
+          "sessions": 3,
+          "close": 212.02,
+          "dvol50_M": 330
+        },
+        {
           "symbol": "AVAV",
-          "pct": 8.5,
-          "sessions": 1,
-          "close": 133.92,
-          "dvol50_M": 187
+          "pct": 11.2,
+          "sessions": 2,
+          "close": 137.33,
+          "dvol50_M": 190
         },
         {
           "symbol": "AXON",
-          "pct": 6.0,
-          "sessions": 1,
-          "close": 414.61,
-          "dvol50_M": 530
+          "pct": 12.7,
+          "sessions": 2,
+          "close": 440.81,
+          "dvol50_M": 545
         },
         {
           "symbol": "BWXT",
-          "pct": 5.4,
+          "pct": 7.7,
+          "sessions": 3,
+          "close": 136.01,
+          "dvol50_M": 161
+        },
+        {
+          "symbol": "GE",
+          "pct": 6.0,
           "sessions": 2,
-          "close": 133.09,
-          "dvol50_M": 159
+          "close": 339.44,
+          "dvol50_M": 1547
+        },
+        {
+          "symbol": "HII",
+          "pct": 5.3,
+          "sessions": 2,
+          "close": 308.5,
+          "dvol50_M": 140
         },
         {
           "symbol": "HONA",
-          "pct": 4.2,
+          "pct": 5.1,
           "sessions": 3,
-          "close": 168.99,
-          "dvol50_M": 547
+          "close": 171.37,
+          "dvol50_M": 557
         },
         {
           "symbol": "KRMN",
-          "pct": 4.5,
-          "sessions": 1,
-          "close": 35.87,
-          "dvol50_M": 115
+          "pct": 12.0,
+          "sessions": 2,
+          "close": 38.44,
+          "dvol50_M": 117
+        },
+        {
+          "symbol": "KTOS",
+          "pct": 6.2,
+          "sessions": 2,
+          "close": 33.49,
+          "dvol50_M": 156
         }
-      ],
-      "cause": {
-        "summary": "The group reappeared on a strong market day. Axon closed higher, but no common company or industry catalyst was verified. Separately, financial coverage reported faster Pentagon procurement plans for drones, potentially relevant to drone-exposed names, not proof it caused the group move.",
-        "verdict": "NEUTRAL Aerospace & Defense (OPINION). A returning flag is worth tracking, but the procurement discussion does not establish new revenue.",
-        "caveats": "No new orders verified for these members. Confirmed awards or guidance would change the view.",
-        "sources": [
-          "https://www.marketwatch.com/data-news/axon-enterprise-inc-stock-outperforms-competitors-on-strong-trading-day-97530512-d81164dacedf",
-          "https://www.tikr.com/blog/ondas-jumps-9-as-hegseth-says-pentagon-drone-buying-is-moving-in-weeks"
-        ]
-      }
+      ]
     },
     {
       "group": "Application Software",
@@ -64,59 +83,66 @@
       "members": [
         {
           "symbol": "CDNS",
-          "pct": 6.6,
-          "sessions": 2,
-          "close": 322.16,
-          "dvol50_M": 725
+          "pct": 7.3,
+          "sessions": 3,
+          "close": 324.33,
+          "dvol50_M": 742
         },
         {
           "symbol": "DDOG",
-          "pct": 14.3,
-          "sessions": 3,
-          "close": 201.23,
-          "dvol50_M": 978
+          "pct": 9.0,
+          "sessions": 2,
+          "close": 203.12,
+          "dvol50_M": 993
         },
         {
           "symbol": "DT",
-          "pct": 8.7,
+          "pct": 6.7,
           "sessions": 3,
-          "close": 50.47,
-          "dvol50_M": 377
+          "close": 51.7,
+          "dvol50_M": 373
         },
         {
           "symbol": "OKTA",
           "pct": 8.4,
           "sessions": 3,
-          "close": 212.77,
-          "dvol50_M": 864
+          "close": 223.88,
+          "dvol50_M": 876
         },
         {
           "symbol": "ORCL",
-          "pct": 21.7,
+          "pct": 11.2,
           "sessions": 3,
-          "close": 120.01,
-          "dvol50_M": 4574
+          "close": 120.46,
+          "dvol50_M": 4572
         },
         {
           "symbol": "PLTR",
-          "pct": 10.8,
+          "pct": 14.8,
           "sessions": 3,
-          "close": 194.8,
-          "dvol50_M": 4145
+          "close": 204.26,
+          "dvol50_M": 4149
         },
         {
           "symbol": "SNPS",
-          "pct": 6.1,
+          "pct": 7.5,
+          "sessions": 3,
+          "close": 480.88,
+          "dvol50_M": 939
+        },
+        {
+          "symbol": "TENB",
+          "pct": 9.7,
           "sessions": 2,
-          "close": 474.32,
-          "dvol50_M": 936
+          "close": 57.18,
+          "dvol50_M": 171
         },
         {
           "symbol": "TRMB",
           "pct": 9.3,
-          "sessions": 2,
-          "close": 56.38,
-          "dvol50_M": 146
+          "sessions": 3,
+          "close": 56.39,
+          "dvol50_M": 150
         }
       ]
     },
@@ -127,44 +153,44 @@
       "members": [
         {
           "symbol": "ANET",
-          "pct": 16.1,
+          "pct": 18.8,
           "sessions": 3,
-          "close": 219.67,
-          "dvol50_M": 1466
+          "close": 226.2,
+          "dvol50_M": 1516
         },
         {
           "symbol": "CIEN",
-          "pct": 21.2,
-          "sessions": 2,
-          "close": 297.93,
-          "dvol50_M": 982
+          "pct": 19.3,
+          "sessions": 3,
+          "close": 293.31,
+          "dvol50_M": 969
         },
         {
           "symbol": "CSCO",
-          "pct": 5.7,
-          "sessions": 2,
-          "close": 125.22,
-          "dvol50_M": 2351
+          "pct": 10.6,
+          "sessions": 3,
+          "close": 130.97,
+          "dvol50_M": 2548
         },
         {
           "symbol": "FFIV",
-          "pct": 12.1,
+          "pct": 10.5,
           "sessions": 3,
-          "close": 441.85,
-          "dvol50_M": 418
+          "close": 453.9,
+          "dvol50_M": 442
         },
         {
           "symbol": "LITE",
-          "pct": 21.6,
+          "pct": 18.1,
           "sessions": 3,
-          "close": 699.42,
-          "dvol50_M": 3661
+          "close": 691.19,
+          "dvol50_M": 3627
         },
         {
           "symbol": "VIAV",
-          "pct": 18.9,
+          "pct": 15.4,
           "sessions": 3,
-          "close": 36.94,
+          "close": 36.18,
           "dvol50_M": 180
         }
       ]
@@ -175,50 +201,48 @@
       "new_fire": false,
       "members": [
         {
+          "symbol": "APG",
+          "pct": 4.7,
+          "sessions": 3,
+          "close": 45.46,
+          "dvol50_M": 139
+        },
+        {
           "symbol": "EME",
-          "pct": 6.8,
-          "sessions": 2,
-          "close": 681.35,
-          "dvol50_M": 290
+          "pct": 7.7,
+          "sessions": 3,
+          "close": 687.22,
+          "dvol50_M": 294
         },
         {
           "symbol": "FIX",
-          "pct": 10.8,
+          "pct": 10.3,
           "sessions": 3,
-          "close": 1209.93,
-          "dvol50_M": 739
+          "close": 1217.38,
+          "dvol50_M": 740
         },
         {
           "symbol": "MTZ",
-          "pct": 12.9,
-          "sessions": 2,
-          "close": 186.99,
-          "dvol50_M": 310
+          "pct": 12.0,
+          "sessions": 3,
+          "close": 185.43,
+          "dvol50_M": 312
         },
         {
           "symbol": "PWR",
-          "pct": 12.2,
-          "sessions": 2,
-          "close": 652.51,
-          "dvol50_M": 923
+          "pct": 13.2,
+          "sessions": 3,
+          "close": 658.01,
+          "dvol50_M": 932
         },
         {
           "symbol": "STRL",
-          "pct": 11.9,
-          "sessions": 2,
-          "close": 318.27,
-          "dvol50_M": 298
+          "pct": 11.4,
+          "sessions": 3,
+          "close": 316.86,
+          "dvol50_M": 300
         }
-      ],
-      "cause": {
-        "summary": "Quanta and Comfort Systems gained alongside other contractors. Separately, Entergy confirmed regulatory approval of infrastructure for Meta in Louisiana on 16 Dec. That supports the data-center construction backdrop, but no new award tying these five names to this approval was verified.",
-        "verdict": "NEUTRAL Construction & Engineering (OPINION). The demand backdrop is constructive, but the cause of this flag is unverified.",
-        "caveats": "A dated contract award or backlog update on one of the members would make the read stronger.",
-        "sources": [
-          "https://www.gurufocus.com/news/9262463/quanta-services-pwr-stock-is-up-83-today-infrastructure-peers-rally",
-          "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills"
-        ]
-      }
+      ]
     },
     {
       "group": "Electrical Components & Equipment",
@@ -227,73 +251,80 @@
       "members": [
         {
           "symbol": "AME",
-          "pct": 5.3,
-          "sessions": 2,
-          "close": 236.65,
-          "dvol50_M": 357
+          "pct": 6.8,
+          "sessions": 3,
+          "close": 240.0,
+          "dvol50_M": 364
         },
         {
           "symbol": "BE",
-          "pct": 20.1,
+          "pct": 19.5,
           "sessions": 3,
-          "close": 212.21,
-          "dvol50_M": 3341
+          "close": 212.87,
+          "dvol50_M": 3306
+        },
+        {
+          "symbol": "EMR",
+          "pct": 8.1,
+          "sessions": 3,
+          "close": 162.52,
+          "dvol50_M": 499
         },
         {
           "symbol": "ETN",
-          "pct": 8.3,
-          "sessions": 2,
-          "close": 331.68,
-          "dvol50_M": 1072
+          "pct": 9.5,
+          "sessions": 3,
+          "close": 335.34,
+          "dvol50_M": 1082
         },
         {
           "symbol": "NVT",
-          "pct": 9.8,
-          "sessions": 2,
-          "close": 120.05,
+          "pct": 10.4,
+          "sessions": 3,
+          "close": 120.67,
           "dvol50_M": 361
         },
         {
           "symbol": "NXT",
-          "pct": 7.5,
-          "sessions": 2,
-          "close": 75.53,
-          "dvol50_M": 232
+          "pct": 8.5,
+          "sessions": 3,
+          "close": 76.19,
+          "dvol50_M": 236
         },
         {
           "symbol": "POWL",
-          "pct": 13.5,
-          "sessions": 2,
-          "close": 165.72,
+          "pct": 14.3,
+          "sessions": 3,
+          "close": 166.88,
           "dvol50_M": 125
         },
         {
           "symbol": "ROK",
-          "pct": 5.2,
-          "sessions": 2,
-          "close": 389.72,
-          "dvol50_M": 419
+          "pct": 7.4,
+          "sessions": 3,
+          "close": 398.15,
+          "dvol50_M": 424
         },
         {
           "symbol": "RRX",
           "pct": 5.1,
-          "sessions": 2,
+          "sessions": 3,
           "close": 168.87,
           "dvol50_M": 193
         },
         {
           "symbol": "VICR",
-          "pct": 18.0,
+          "pct": 14.4,
           "sessions": 3,
-          "close": 146.65,
-          "dvol50_M": 157
+          "close": 145.01,
+          "dvol50_M": 152
         },
         {
           "symbol": "VRT",
-          "pct": 13.1,
-          "sessions": 2,
-          "close": 190.33,
-          "dvol50_M": 1431
+          "pct": 14.0,
+          "sessions": 3,
+          "close": 191.81,
+          "dvol50_M": 1430
         }
       ]
     },
@@ -304,41 +335,33 @@
       "members": [
         {
           "symbol": "CGNX",
-          "pct": 7.4,
+          "pct": 7.7,
           "sessions": 3,
-          "close": 49.19,
-          "dvol50_M": 109
+          "close": 49.33,
+          "dvol50_M": 112
         },
         {
           "symbol": "KEYS",
-          "pct": 9.2,
-          "sessions": 2,
-          "close": 330.58,
-          "dvol50_M": 478
+          "pct": 10.0,
+          "sessions": 3,
+          "close": 332.78,
+          "dvol50_M": 476
         },
         {
           "symbol": "RAL",
-          "pct": 6.7,
-          "sessions": 2,
-          "close": 74.54,
-          "dvol50_M": 101
+          "pct": 13.4,
+          "sessions": 3,
+          "close": 79.21,
+          "dvol50_M": 100
         },
         {
           "symbol": "ZBRA",
-          "pct": 7.1,
-          "sessions": 2,
-          "close": 323.18,
-          "dvol50_M": 193
+          "pct": 9.0,
+          "sessions": 3,
+          "close": 328.8,
+          "dvol50_M": 194
         }
-      ],
-      "cause": {
-        "summary": "No common catalyst verified for Cognex, Keysight, Ralliant and Zebra. Technology led a broad market rebound, but that does not establish why these individual stocks gained.",
-        "verdict": "NEUTRAL Electronic Equipment & Instruments (OPINION). Price strength alone is not evidence of a change in demand.",
-        "caveats": "Group attribution is UNVERIFIED; watch for orders and company guidance.",
-        "sources": [
-          "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-        ]
-      }
+      ]
     },
     {
       "group": "Electronic Manufacturing Services",
@@ -347,74 +370,131 @@
       "members": [
         {
           "symbol": "FLEX",
-          "pct": 21.9,
+          "pct": 18.9,
           "sessions": 3,
-          "close": 87.2,
-          "dvol50_M": 475
+          "close": 88.81,
+          "dvol50_M": 491
         },
         {
           "symbol": "FN",
-          "pct": 24.4,
+          "pct": 18.6,
           "sessions": 3,
-          "close": 393.01,
-          "dvol50_M": 374
+          "close": 387.4,
+          "dvol50_M": 373
         },
         {
           "symbol": "JBL",
-          "pct": 31.9,
+          "pct": 31.7,
           "sessions": 3,
-          "close": 308.0,
-          "dvol50_M": 350
+          "close": 312.96,
+          "dvol50_M": 361
         },
         {
           "symbol": "SANM",
-          "pct": 19.7,
+          "pct": 14.5,
           "sessions": 3,
-          "close": 184.76,
-          "dvol50_M": 151
+          "close": 183.92,
+          "dvol50_M": 153
+        },
+        {
+          "symbol": "TEL",
+          "pct": 6.6,
+          "sessions": 3,
+          "close": 214.4,
+          "dvol50_M": 442
         },
         {
           "symbol": "TTMI",
-          "pct": 25.4,
-          "sessions": 2,
-          "close": 74.09,
-          "dvol50_M": 335
+          "pct": 27.7,
+          "sessions": 3,
+          "close": 75.48,
+          "dvol50_M": 338
         }
       ]
     },
     {
-      "group": "Health Care Equipment",
-      "since": "2026-11-27",
+      "group": "Hotels, Resorts & Cruise Lines",
+      "since": "2026-12-01",
       "new_fire": false,
       "members": [
         {
-          "symbol": "BRKR",
-          "pct": 10.5,
-          "sessions": 3,
-          "close": 58.84,
-          "dvol50_M": 127
+          "symbol": "BKNG",
+          "pct": 4.9,
+          "sessions": 2,
+          "close": 153.22,
+          "dvol50_M": 1113
         },
         {
-          "symbol": "PODD",
-          "pct": 4.4,
+          "symbol": "CCL",
+          "pct": 10.4,
           "sessions": 3,
-          "close": 143.25,
-          "dvol50_M": 209
+          "close": 31.25,
+          "dvol50_M": 534
         },
         {
-          "symbol": "RVTY",
-          "pct": 7.5,
+          "symbol": "NCLH",
+          "pct": 9.9,
           "sessions": 3,
-          "close": 157.59,
-          "dvol50_M": 224
+          "close": 19.51,
+          "dvol50_M": 319
+        },
+        {
+          "symbol": "RCL",
+          "pct": 6.2,
+          "sessions": 2,
+          "close": 325.23,
+          "dvol50_M": 629
         }
       ],
       "cause": {
-        "summary": "Bruker announced the launch of its Human WTX V2 assay on 17 Dec. That is fresh Bruker-specific news. No shared driver across Bruker, Insulet and Revvity was verified.",
-        "verdict": "NEUTRAL Health Care Equipment (OPINION). The product launch is constructive for Bruker but does not establish a medtech-wide shift.",
-        "caveats": "No sales contribution was established and other members are unexplained. Verified uptake or guidance would matter.",
+        "summary": "Carnival filed fourth-quarter results that beat its prior guidance and said nearly two-thirds of 2027 was already booked at its release. This is a Carnival catalyst and potentially constructive for cruise peers, but no common trigger across leisure and Booking Holdings was verified.",
+        "verdict": "BULLISH Carnival (OPINION); NEUTRAL for the wider leisure group until peers confirm demand and yields.",
+        "caveats": "Carnival flagged fuel and currency headwinds. No ticker-level attribution to NCLH, RCL or BKNG was established.",
         "sources": [
-          "https://ir.bruker.com/press-releases/press-release-details/2026/Bruker-Spatial-Biology-Advances-Whole-Transcriptome-Biology-on-CosMx-SMI-Platform-with-Launch-of-the-Human-WTX-V2-Assay/default.aspx"
+          "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
+        ]
+      }
+    },
+    {
+      "group": "Industrial Machinery & Supplies & Components",
+      "since": "2026-12-02",
+      "new_fire": false,
+      "members": [
+        {
+          "symbol": "FLS",
+          "pct": 8.3,
+          "sessions": 3,
+          "close": 83.01,
+          "dvol50_M": 126
+        },
+        {
+          "symbol": "HUBB",
+          "pct": 5.7,
+          "sessions": 3,
+          "close": 435.4,
+          "dvol50_M": 267
+        },
+        {
+          "symbol": "ITT",
+          "pct": 4.8,
+          "sessions": 3,
+          "close": 228.48,
+          "dvol50_M": 210
+        },
+        {
+          "symbol": "SPXC",
+          "pct": 5.7,
+          "sessions": 3,
+          "close": 151.73,
+          "dvol50_M": 102
+        }
+      ],
+      "cause": {
+        "summary": "The group returned during a broad market advance. No common catalyst or new operating disclosure was verified across Flowserve, Hubbell, ITT and SPX Technologies.",
+        "verdict": "NEUTRAL Industrial Machinery (OPINION). The price flag is not enough to infer a change in orders.",
+        "caveats": "Group attribution is UNVERIFIED. Confirming orders or guidance from a member would change the read.",
+        "sources": [
+          "https://www.streetinsider.com/Reuters/Stocks+rise+for+third+day+but+Micron+stalls+chip+rally/27495926.html"
         ]
       }
     },
@@ -424,34 +504,84 @@
       "new_fire": false,
       "members": [
         {
+          "symbol": "GOOG",
+          "pct": 7.6,
+          "sessions": 3,
+          "close": 278.61,
+          "dvol50_M": 7142
+        },
+        {
           "symbol": "GOOGL",
-          "pct": 6.6,
-          "sessions": 2,
-          "close": 279.92,
-          "dvol50_M": 10736
+          "pct": 7.6,
+          "sessions": 3,
+          "close": 282.49,
+          "dvol50_M": 10899
         },
         {
           "symbol": "META",
-          "pct": 7.0,
-          "sessions": 2,
-          "close": 703.8,
-          "dvol50_M": 12371
+          "pct": 8.3,
+          "sessions": 3,
+          "close": 712.46,
+          "dvol50_M": 12417
         },
         {
           "symbol": "RDDT",
-          "pct": 6.8,
+          "pct": 12.3,
           "sessions": 3,
-          "close": 100.53,
-          "dvol50_M": 614
+          "close": 107.84,
+          "dvol50_M": 626
+        }
+      ]
+    },
+    {
+      "group": "Investment Banking & Brokerage",
+      "since": "2026-12-18",
+      "new_fire": true,
+      "members": [
+        {
+          "symbol": "GS",
+          "pct": 6.4,
+          "sessions": 3,
+          "close": 822.92,
+          "dvol50_M": 2076
+        },
+        {
+          "symbol": "HOOD",
+          "pct": 14.4,
+          "sessions": 3,
+          "close": 73.14,
+          "dvol50_M": 1578
+        },
+        {
+          "symbol": "IBKR",
+          "pct": 8.3,
+          "sessions": 3,
+          "close": 81.37,
+          "dvol50_M": 393
+        },
+        {
+          "symbol": "MS",
+          "pct": 6.3,
+          "sessions": 3,
+          "close": 168.21,
+          "dvol50_M": 1194
+        },
+        {
+          "symbol": "SCHW",
+          "pct": 4.1,
+          "sessions": 3,
+          "close": 92.78,
+          "dvol50_M": 926
         }
       ],
       "cause": {
-        "summary": "Entergy disclosed on 16 Dec that Louisiana regulators approved infrastructure supporting Meta’s Richland Parish data center. This is Meta-specific progress, not evidence it moved Alphabet or Reddit. A report about Reddit’s Google licensing agreement appeared after the regular close and is not used to explain the flag.",
-        "verdict": "NEUTRAL Interactive Media & Services (OPINION). A permitting milestone helps one project, but does not change group earnings.",
-        "caveats": "No group-wide catalyst verified. Future deployment or publisher licensing disclosures could change the read.",
+        "summary": "Oppenheimer reportedly upgraded Goldman Sachs and Morgan Stanley to Perform from Underperform on Friday. Interactive Brokers separately announced the launch of weekend trading on Thursday. Reuters reported that financials extended their recovery into a third session. These updates do not establish a shared cause, and no tie was verified for Robinhood or Schwab.",
+        "verdict": "BULLISH for brokerage and investment-bank sentiment (OPINION). Market participation broadened into financials, but there is not yet evidence of higher earnings.",
+        "caveats": "The analyst moves are to neutral-equivalent ratings; the weekend launch is company-specific, and its effect on volumes or revenue is unknown.",
         "sources": [
-          "https://www.entergy.com/news/metas-data-center-in-richland-parish-brings-4b-in-customer-benefits-set-to-save-entergy-louisiana-customers-an-average-of-100-annually-on-their-bills",
-          "https://www.streetinsider.com/Corporate+News/Reddit%3A+data+licensing+agreement+with+Google+entering+final+120-day+period/27491481.html"
+          "https://seekingalpha.com/news/4684436-oppenheimer-upgrades-goldman-sachs-morgan-stanley-wells-fargo-citi-on-valuation",
+          "https://www.interactivebrokers.com/en/general/about/mediaRelations/12-17-26.php",
+          "https://www.livemint.com/market/wall-st-rises-as-megacaps-financials-offset-micron-warning-impact-11797622250549.html"
         ]
       }
     },
@@ -462,61 +592,215 @@
       "members": [
         {
           "symbol": "A",
-          "pct": 6.0,
+          "pct": 5.1,
           "sessions": 3,
-          "close": 185.19,
-          "dvol50_M": 348
+          "close": 184.58,
+          "dvol50_M": 352
         },
         {
           "symbol": "CRL",
-          "pct": 6.2,
-          "sessions": 2,
-          "close": 341.09,
-          "dvol50_M": 350
+          "pct": 7.6,
+          "sessions": 3,
+          "close": 345.66,
+          "dvol50_M": 351
         },
         {
           "symbol": "DHR",
-          "pct": 5.5,
-          "sessions": 2,
-          "close": 234.16,
-          "dvol50_M": 856
+          "pct": 5.1,
+          "sessions": 3,
+          "close": 233.17,
+          "dvol50_M": 858
         },
         {
           "symbol": "ILMN",
-          "pct": 15.2,
+          "pct": 10.8,
           "sessions": 3,
-          "close": 231.32,
-          "dvol50_M": 449
+          "close": 233.47,
+          "dvol50_M": 443
         },
         {
           "symbol": "IQV",
           "pct": 5.0,
-          "sessions": 2,
-          "close": 268.89,
-          "dvol50_M": 368
-        },
-        {
-          "symbol": "MEDP",
-          "pct": 4.6,
-          "sessions": 2,
-          "close": 631.04,
-          "dvol50_M": 173
+          "sessions": 3,
+          "close": 268.91,
+          "dvol50_M": 370
         },
         {
           "symbol": "TMO",
           "pct": 7.5,
-          "sessions": 2,
-          "close": 712.05,
-          "dvol50_M": 1439
+          "sessions": 3,
+          "close": 712.39,
+          "dvol50_M": 1447
         },
         {
           "symbol": "WAT",
-          "pct": 5.3,
+          "pct": 4.9,
           "sessions": 3,
-          "close": 484.42,
-          "dvol50_M": 435
+          "close": 483.29,
+          "dvol50_M": 438
         }
       ]
+    },
+    {
+      "group": "Oil & Gas Equipment & Services",
+      "since": "2026-12-01",
+      "new_fire": false,
+      "members": [
+        {
+          "symbol": "BKR",
+          "pct": 8.2,
+          "sessions": 3,
+          "close": 47.2,
+          "dvol50_M": 435
+        },
+        {
+          "symbol": "FTI",
+          "pct": 6.5,
+          "sessions": 3,
+          "close": 60.99,
+          "dvol50_M": 214
+        },
+        {
+          "symbol": "SEI",
+          "pct": 17.9,
+          "sessions": 3,
+          "close": 70.74,
+          "dvol50_M": 178
+        }
+      ],
+      "cause": {
+        "summary": "Reuters reported that crude was on track for a weekly gain following supply-disruption concerns. That is context, not evidence that Baker Hughes, TechnipFMC or Solaris won work or revised guidance. No group-specific catalyst was verified.",
+        "verdict": "NEUTRAL Oil & Gas Equipment & Services (OPINION). A firmer oil week does not establish new spending by producers.",
+        "caveats": "A sustained price move or evidence from orders and producer budgets would change the read.",
+        "sources": [
+          "https://live.euronext.com/en/financial-news/oil-set-weekly-gain-middle-east-tanker-attacks",
+          "https://www.livemint.com/market/wall-st-rises-as-megacaps-financials-offset-micron-warning-impact-11797622250549.html"
+        ]
+      }
+    },
+    {
+      "group": "Oil & Gas Refining & Marketing",
+      "since": "2026-12-18",
+      "new_fire": true,
+      "members": [
+        {
+          "symbol": "PBF",
+          "pct": 12.2,
+          "sessions": 3,
+          "close": 60.17,
+          "dvol50_M": 176
+        },
+        {
+          "symbol": "PSX",
+          "pct": 7.2,
+          "sessions": 3,
+          "close": 246.47,
+          "dvol50_M": 862
+        },
+        {
+          "symbol": "VLO",
+          "pct": 9.2,
+          "sessions": 3,
+          "close": 357.36,
+          "dvol50_M": 1070
+        }
+      ],
+      "cause": {
+        "summary": "Mizuho upgraded PBF to Outperform from Neutral on Friday but lowered its target to $74 from $89. It cited PBF exposure to refining margins and a stronger balance sheet. Sector reporting describes elevated refining spreads as a possible backdrop, not proof of what moved Phillips 66 or Valero.",
+        "verdict": "BULLISH refining sentiment (OPINION) if product margins stay firm; the PBF upgrade is a concrete catalyst for that name only.",
+        "caveats": "Higher crude is not automatically good for refiners. Monitor the product-to-feedstock margin and upcoming maintenance.",
+        "sources": [
+          "https://www.investing.com/news/analyst-ratings/pbf-energy-stock-rating-upgraded-by-mizuho-on-crack-leverage-balance-sheet-93CH-5095064",
+          "https://finance.yahoo.com/energy/articles/3-oil-refiner-stocks-watch-061514912.html"
+        ]
+      }
+    },
+    {
+      "group": "Oil & Gas Storage & Transportation",
+      "since": "2026-12-01",
+      "new_fire": false,
+      "members": [
+        {
+          "symbol": "DTM",
+          "pct": 5.1,
+          "sessions": 3,
+          "close": 121.59,
+          "dvol50_M": 119
+        },
+        {
+          "symbol": "KMI",
+          "pct": 5.5,
+          "sessions": 3,
+          "close": 32.53,
+          "dvol50_M": 454
+        },
+        {
+          "symbol": "OKE",
+          "pct": 4.9,
+          "sessions": 2,
+          "close": 89.74,
+          "dvol50_M": 288
+        },
+        {
+          "symbol": "TRGP",
+          "pct": 5.2,
+          "sessions": 2,
+          "close": 305.66,
+          "dvol50_M": 394
+        },
+        {
+          "symbol": "WMB",
+          "pct": 5.8,
+          "sessions": 3,
+          "close": 72.11,
+          "dvol50_M": 615
+        }
+      ],
+      "cause": {
+        "summary": "Midstream businesses returned to the radar during a week of firmer crude and a Friday energy-sector advance. No common new contract, tariff change or volumes disclosure was established for the names in the flag.",
+        "verdict": "NEUTRAL Oil & Gas Storage & Transportation (OPINION). The oil move is backdrop, not proof of higher midstream earnings.",
+        "caveats": "Contracted fees and throughput can matter more than the commodity price. Member-level attribution is UNVERIFIED.",
+        "sources": [
+          "https://live.euronext.com/en/financial-news/oil-set-weekly-gain-middle-east-tanker-attacks",
+          "https://www.livemint.com/market/wall-st-rises-as-megacaps-financials-offset-micron-warning-impact-11797622250549.html"
+        ]
+      }
+    },
+    {
+      "group": "Restaurants",
+      "since": "2026-11-18",
+      "new_fire": false,
+      "members": [
+        {
+          "symbol": "DRI",
+          "pct": 8.0,
+          "sessions": 3,
+          "close": 245.37,
+          "dvol50_M": 240
+        },
+        {
+          "symbol": "EAT",
+          "pct": 5.3,
+          "sessions": 2,
+          "close": 212.43,
+          "dvol50_M": 238
+        },
+        {
+          "symbol": "WING",
+          "pct": 5.5,
+          "sessions": 2,
+          "close": 157.33,
+          "dvol50_M": 173
+        }
+      ],
+      "cause": {
+        "summary": "Darden updated its FY2027 outlook to about $13.75B in sales and about 3.5% same-restaurant sales growth. This is concrete Darden-specific news; no evidence linked it to the moves in Brinker or Wingstop.",
+        "verdict": "BULLISH Darden (OPINION); NEUTRAL for the full group pending peer traffic and margin data.",
+        "caveats": "The company still expects 3.0%-3.5% cost inflation. Comparable sales include pricing and mix, not just traffic.",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/exhibit991-q2fy27.htm"
+        ]
+      }
     },
     {
       "group": "Semiconductor Materials & Equipment",
@@ -525,80 +809,80 @@
       "members": [
         {
           "symbol": "AEIS",
-          "pct": 12.2,
+          "pct": 11.4,
           "sessions": 3,
-          "close": 232.56,
-          "dvol50_M": 144
+          "close": 232.27,
+          "dvol50_M": 146
         },
         {
           "symbol": "AMAT",
-          "pct": 12.6,
-          "sessions": 2,
-          "close": 326.57,
-          "dvol50_M": 2940
+          "pct": 13.1,
+          "sessions": 3,
+          "close": 328.26,
+          "dvol50_M": 2973
         },
         {
           "symbol": "ENPH",
-          "pct": 9.4,
-          "sessions": 2,
-          "close": 21.55,
+          "pct": 11.5,
+          "sessions": 3,
+          "close": 21.95,
           "dvol50_M": 164
         },
         {
           "symbol": "ENTG",
-          "pct": 21.7,
+          "pct": 18.7,
           "sessions": 3,
-          "close": 161.46,
-          "dvol50_M": 482
+          "close": 159.95,
+          "dvol50_M": 488
         },
         {
           "symbol": "FORM",
-          "pct": 15.5,
+          "pct": 15.1,
           "sessions": 3,
-          "close": 84.26,
-          "dvol50_M": 130
+          "close": 84.2,
+          "dvol50_M": 129
         },
         {
           "symbol": "KLAC",
-          "pct": 14.0,
-          "sessions": 2,
-          "close": 151.3,
-          "dvol50_M": 1966
+          "pct": 15.2,
+          "sessions": 3,
+          "close": 152.82,
+          "dvol50_M": 1996
         },
         {
           "symbol": "LRCX",
-          "pct": 16.6,
-          "sessions": 2,
-          "close": 199.65,
-          "dvol50_M": 2799
+          "pct": 15.1,
+          "sessions": 3,
+          "close": 197.18,
+          "dvol50_M": 2843
         },
         {
           "symbol": "MKSI",
-          "pct": 13.2,
-          "sessions": 2,
-          "close": 217.62,
-          "dvol50_M": 310
+          "pct": 11.0,
+          "sessions": 3,
+          "close": 213.27,
+          "dvol50_M": 309
         },
         {
           "symbol": "ONTO",
-          "pct": 17.6,
-          "sessions": 2,
-          "close": 194.26,
+          "pct": 14.1,
+          "sessions": 3,
+          "close": 188.37,
           "dvol50_M": 218
         },
         {
           "symbol": "Q",
-          "pct": 13.1,
-          "sessions": 2,
-          "close": 116.21,
-          "dvol50_M": 236
+          "pct": 12.6,
+          "sessions": 3,
+          "close": 115.69,
+          "dvol50_M": 239
         },
         {
           "symbol": "TER",
-          "pct": 17.1,
-          "sessions": 2,
-          "close": 255.2,
-          "dvol50_M": 1002
+          "pct": 12.6,
+          "sessions": 3,
+          "close": 245.48,
+          "dvol50_M": 1005
         }
       ]
     },
@@ -609,199 +893,166 @@
       "members": [
         {
           "symbol": "ADI",
-          "pct": 12.3,
-          "sessions": 2,
-          "close": 362.86,
-          "dvol50_M": 1876
+          "pct": 13.6,
+          "sessions": 3,
+          "close": 367.15,
+          "dvol50_M": 1930
         },
         {
           "symbol": "AMD",
-          "pct": 24.2,
+          "pct": 23.3,
           "sessions": 3,
-          "close": 507.18,
-          "dvol50_M": 15894
+          "close": 512.84,
+          "dvol50_M": 15963
         },
         {
           "symbol": "AMKR",
-          "pct": 15.9,
-          "sessions": 2,
-          "close": 33.56,
+          "pct": 14.5,
+          "sessions": 3,
+          "close": 33.15,
           "dvol50_M": 164
         },
         {
           "symbol": "AVGO",
-          "pct": 11.8,
+          "pct": 11.7,
           "sessions": 3,
-          "close": 389.05,
-          "dvol50_M": 9711
+          "close": 391.05,
+          "dvol50_M": 10297
         },
         {
           "symbol": "FSLR",
-          "pct": 7.3,
-          "sessions": 2,
-          "close": 148.21,
-          "dvol50_M": 468
+          "pct": 8.2,
+          "sessions": 3,
+          "close": 149.51,
+          "dvol50_M": 471
         },
         {
           "symbol": "INTC",
-          "pct": 14.2,
-          "sessions": 2,
-          "close": 58.59,
-          "dvol50_M": 8261
+          "pct": 14.6,
+          "sessions": 3,
+          "close": 58.8,
+          "dvol50_M": 8194
         },
         {
           "symbol": "LSCC",
-          "pct": 18.0,
+          "pct": 17.7,
           "sessions": 3,
-          "close": 181.36,
-          "dvol50_M": 430
+          "close": 185.09,
+          "dvol50_M": 454
         },
         {
           "symbol": "MCHP",
-          "pct": 12.2,
+          "pct": 13.7,
           "sessions": 3,
-          "close": 63.6,
-          "dvol50_M": 978
+          "close": 64.51,
+          "dvol50_M": 1045
         },
         {
           "symbol": "MPWR",
-          "pct": 20.3,
-          "sessions": 2,
-          "close": 1539.97,
-          "dvol50_M": 1242
+          "pct": 20.1,
+          "sessions": 3,
+          "close": 1537.67,
+          "dvol50_M": 1265
         },
         {
           "symbol": "MRVL",
-          "pct": 19.8,
+          "pct": 17.5,
           "sessions": 3,
-          "close": 176.68,
-          "dvol50_M": 4900
+          "close": 175.2,
+          "dvol50_M": 4867
         },
         {
           "symbol": "MTSI",
-          "pct": 17.2,
-          "sessions": 2,
-          "close": 271.1,
-          "dvol50_M": 410
+          "pct": 17.5,
+          "sessions": 3,
+          "close": 271.81,
+          "dvol50_M": 411
         },
         {
           "symbol": "MU",
-          "pct": 16.2,
+          "pct": 8.5,
           "sessions": 3,
-          "close": 859.81,
-          "dvol50_M": 26664
+          "close": 806.37,
+          "dvol50_M": 27261
         },
         {
           "symbol": "MXL",
-          "pct": 28.7,
+          "pct": 23.8,
           "sessions": 3,
-          "close": 54.82,
-          "dvol50_M": 174
+          "close": 53.34,
+          "dvol50_M": 169
+        },
+        {
+          "symbol": "NVDA",
+          "pct": 18.5,
+          "sessions": 3,
+          "close": 141.22,
+          "dvol50_M": 41063
         },
         {
           "symbol": "NXPI",
-          "pct": 13.4,
+          "pct": 13.2,
           "sessions": 3,
-          "close": 272.76,
-          "dvol50_M": 1291
+          "close": 273.59,
+          "dvol50_M": 1312
         },
         {
           "symbol": "ON",
-          "pct": 16.8,
-          "sessions": 2,
-          "close": 70.8,
+          "pct": 18.5,
+          "sessions": 3,
+          "close": 71.8,
           "dvol50_M": 715
         },
         {
           "symbol": "PENG",
-          "pct": 22.6,
-          "sessions": 2,
-          "close": 43.29,
-          "dvol50_M": 152
+          "pct": 22.9,
+          "sessions": 3,
+          "close": 43.42,
+          "dvol50_M": 146
         },
         {
           "symbol": "QCOM",
-          "pct": 15.1,
-          "sessions": 2,
-          "close": 168.01,
-          "dvol50_M": 2081
+          "pct": 15.7,
+          "sessions": 3,
+          "close": 168.85,
+          "dvol50_M": 2126
         },
         {
           "symbol": "RMBS",
-          "pct": 19.2,
+          "pct": 19.1,
           "sessions": 3,
-          "close": 95.55,
-          "dvol50_M": 143
+          "close": 97.47,
+          "dvol50_M": 144
         },
         {
           "symbol": "SITM",
-          "pct": 27.0,
-          "sessions": 2,
-          "close": 176.8,
-          "dvol50_M": 306
+          "pct": 25.8,
+          "sessions": 3,
+          "close": 175.14,
+          "dvol50_M": 308
         },
         {
           "symbol": "SMTC",
-          "pct": 15.5,
+          "pct": 16.9,
           "sessions": 3,
-          "close": 123.62,
-          "dvol50_M": 390
+          "close": 125.22,
+          "dvol50_M": 383
+        },
+        {
+          "symbol": "SWKS",
+          "pct": 6.0,
+          "sessions": 3,
+          "close": 81.02,
+          "dvol50_M": 339
         },
         {
           "symbol": "TXN",
-          "pct": 12.3,
-          "sessions": 2,
-          "close": 290.88,
-          "dvol50_M": 2343
-        }
-      ],
-      "cause": {
-        "summary": "Micron and Wolfspeed confirmed a $600M strategic collaboration before the close, including a $200M Micron equity investment. This is company-specific news, not proof it moved peers. Micron’s quarterly beat was reported after the regular close and does not explain the close-based flag.",
-        "verdict": "BULLISH MU’s packaging expansion (OPINION); NEUTRAL on treating the group burst as evidence of a lasting turn.",
-        "caveats": "Commercial delivery and returns are not yet proven. The session also included export-policy testimony; reports differ as to its market impact.",
-        "sources": [
-          "https://investor.wolfspeed.com/news/news-details/2026/Micron-and-Wolfspeed-Announce-600-Million-Strategic-Collaboration/default.aspx",
-          "https://www.investors.com/news/technology/micron-stock-fiscal-q1-2027-earnings-mu/",
-          "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-        ]
-      }
-    },
-    {
-      "group": "Specialty Chemicals",
-      "since": "2026-11-25",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "ALB",
-          "pct": 7.0,
-          "sessions": 2,
-          "close": 82.16,
-          "dvol50_M": 215
-        },
-        {
-          "symbol": "ESI",
-          "pct": 10.6,
-          "sessions": 2,
-          "close": 32.67,
-          "dvol50_M": 125
-        },
-        {
-          "symbol": "SOLS",
-          "pct": 8.4,
+          "pct": 15.8,
           "sessions": 3,
-          "close": 73.68,
-          "dvol50_M": 134
+          "close": 299.9,
+          "dvol50_M": 2462
         }
-      ],
-      "cause": {
-        "summary": "No common catalyst verified. Bloomberg had already reported on 11 Dec that Albemarle was exploring a potential sale of its China refineries. That is earlier company-specific context, not news explaining today’s burst or a link to Element Solutions and Solstice.",
-        "verdict": "NEUTRAL Specialty Chemicals (OPINION). No new demand or margin evidence for the group.",
-        "caveats": "The potential sale is attributed reporting, not a completed deal; a confirmed transaction or peer guidance could change the read.",
-        "sources": [
-          "https://www.mining.com/web/albemarle-said-to-explore-sale-of-china-lithium-refineries/",
-          "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-        ]
-      }
+      ]
     },
     {
       "group": "Systems Software",
@@ -810,42 +1061,54 @@
       "members": [
         {
           "symbol": "CRWD",
-          "pct": 6.1,
+          "pct": 10.1,
           "sessions": 3,
-          "close": 241.1,
-          "dvol50_M": 2590
+          "close": 255.14,
+          "dvol50_M": 2667
         },
         {
           "symbol": "CVLT",
-          "pct": 5.4,
+          "pct": 7.3,
           "sessions": 3,
-          "close": 172.7,
-          "dvol50_M": 113
+          "close": 179.37,
+          "dvol50_M": 116
         },
         {
           "symbol": "FTNT",
-          "pct": 6.6,
+          "pct": 10.6,
           "sessions": 3,
-          "close": 179.48,
-          "dvol50_M": 883
+          "close": 189.82,
+          "dvol50_M": 939
+        },
+        {
+          "symbol": "GEN",
+          "pct": 5.4,
+          "sessions": 2,
+          "close": 32.0,
+          "dvol50_M": 240
+        },
+        {
+          "symbol": "NTNX",
+          "pct": 8.3,
+          "sessions": 3,
+          "close": 49.82,
+          "dvol50_M": 175
         },
         {
           "symbol": "PANW",
-          "pct": 8.3,
+          "pct": 10.9,
           "sessions": 3,
-          "close": 465.99,
-          "dvol50_M": 2854
+          "close": 487.45,
+          "dvol50_M": 2961
+        },
+        {
+          "symbol": "QLYS",
+          "pct": 7.2,
+          "sessions": 2,
+          "close": 240.47,
+          "dvol50_M": 178
         }
-      ],
-      "cause": {
-        "summary": "Palo Alto Networks announced its intent to acquire Clutch Security, a tool for finding and securing AI agent identities. Fortinet also announced FortiAgent, according to its newsroom search listing; the release body could not be fetched. These are separate company updates, not evidence they caused CrowdStrike or Commvault to move.",
-        "verdict": "BULLISH PANW’s AI-security product direction (OPINION); NEUTRAL for the group until adoption or earnings evidence arrives.",
-        "caveats": "The Clutch deal is still proposed; monetization and peer read-through are unverified.",
-        "sources": [
-          "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
-          "https://www.fortinet.com/corporate/about-us/newsroom/press-releases/2026/fortinet-introduces-fortiagent-to-unify-network-and-security-operations-across-security-fabric"
-        ]
-      }
+      ]
     },
     {
       "group": "Technology Hardware, Storage & Peripherals",
@@ -854,61 +1117,105 @@
       "members": [
         {
           "symbol": "DELL",
-          "pct": 17.3,
-          "sessions": 2,
-          "close": 349.76,
-          "dvol50_M": 3212
+          "pct": 18.8,
+          "sessions": 3,
+          "close": 354.25,
+          "dvol50_M": 3230
         },
         {
           "symbol": "HPE",
-          "pct": 13.8,
+          "pct": 13.3,
           "sessions": 3,
-          "close": 47.15,
-          "dvol50_M": 951
+          "close": 48.32,
+          "dvol50_M": 953
+        },
+        {
+          "symbol": "HPQ",
+          "pct": 9.2,
+          "sessions": 3,
+          "close": 29.85,
+          "dvol50_M": 418
         },
         {
           "symbol": "NTAP",
-          "pct": 15.7,
+          "pct": 16.7,
           "sessions": 3,
-          "close": 190.74,
-          "dvol50_M": 393
+          "close": 198.07,
+          "dvol50_M": 394
         },
         {
           "symbol": "P",
-          "pct": 18.5,
+          "pct": 23.4,
           "sessions": 3,
-          "close": 127.02,
-          "dvol50_M": 399
+          "close": 133.66,
+          "dvol50_M": 396
         },
         {
           "symbol": "SMCI",
-          "pct": 20.6,
-          "sessions": 2,
-          "close": 25.44,
-          "dvol50_M": 1154
+          "pct": 23.6,
+          "sessions": 3,
+          "close": 26.06,
+          "dvol50_M": 1143
         },
         {
           "symbol": "SNDK",
-          "pct": 17.4,
-          "sessions": 2,
-          "close": 96.55,
-          "dvol50_M": 11638
+          "pct": 12.2,
+          "sessions": 3,
+          "close": 92.32,
+          "dvol50_M": 11601
         },
         {
           "symbol": "STX",
-          "pct": 23.5,
-          "sessions": 2,
-          "close": 630.78,
-          "dvol50_M": 2953
+          "pct": 20.1,
+          "sessions": 3,
+          "close": 613.57,
+          "dvol50_M": 2963
         },
         {
           "symbol": "WDC",
-          "pct": 21.4,
-          "sessions": 2,
-          "close": 380.03,
-          "dvol50_M": 2584
+          "pct": 16.6,
+          "sessions": 3,
+          "close": 365.1,
+          "dvol50_M": 2610
         }
       ]
+    },
+    {
+      "group": "Trading Companies & Distributors",
+      "since": "2026-12-01",
+      "new_fire": false,
+      "members": [
+        {
+          "symbol": "MSM",
+          "pct": 6.0,
+          "sessions": 3,
+          "close": 118.07,
+          "dvol50_M": 107
+        },
+        {
+          "symbol": "URI",
+          "pct": 7.6,
+          "sessions": 3,
+          "close": 1103.7,
+          "dvol50_M": 626
+        },
+        {
+          "symbol": "WCC",
+          "pct": 10.5,
+          "sessions": 3,
+          "close": 320.06,
+          "dvol50_M": 221
+        }
+      ],
+      "cause": {
+        "summary": "The group reappeared as the broad market rose. United Rentals price data confirms a strong close, but no verified common catalyst was found for MSC Industrial, United Rentals and Wesco.",
+        "verdict": "NEUTRAL Trading Companies & Distributors (OPINION). A returning flag is not evidence of new orders or better margins.",
+        "caveats": "Member-level explanations are UNVERIFIED. Look for fleet utilization, industrial order or distribution sales updates.",
+        "sources": [
+          "https://www.trefis.com/data/companies/URI",
+          "https://www.streetinsider.com/Reuters/Stocks+rise+for+third+day+but+Micron+stalls+chip+rally/27495926.html"
+        ]
+      }
     }
   ]
 }
