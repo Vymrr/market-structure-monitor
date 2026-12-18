@@ -5,11 +5,12 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from .session import NY
+from .config import BENCHMARKS, THEMES
+from .session import CLOSE, NY, is_trading_day
 
 BASE = "https://vymrr.github.io/market-structure-monitor/"
 BUNDLE = ("themes/latest/manifest.json", "themes/latest/summary.json")
@@ -49,6 +50,27 @@ def check_output(read, day):
         raise ValueError("Themes manifest and summary have different quote times")
 
 
+def check_render(read, day):
+    check_output(read, day)
+    snapshots = json.loads(read("themes/latest/snapshots.json"))
+    themes, benchmarks = snapshots["themes"], snapshots["benchmarks"]
+    if (snapshots.get("errors")
+            or sorted(x["symbol"] for x in themes) != sorted(x["symbol"] for x in THEMES)
+            or sorted(x["symbol"] for x in benchmarks) != sorted(x["symbol"] for x in BENCHMARKS)
+            or any(x.get("as_of") != day for x in themes + benchmarks)):
+        raise ValueError(f"Theme or benchmark bars are missing or stale for {day}")
+
+
+def expected_latest_close(now):
+    ny = now.astimezone(NY)
+    d = ny.date()
+    if ny.time() < CLOSE:
+        d -= timedelta(days=1)
+    while not is_trading_day(d):
+        d -= timedelta(days=1)
+    return d.isoformat()
+
+
 def live_read(path):
     req = Request(f"{BASE}{path}?close_check={time.time_ns()}", headers={"Cache-Control": "no-cache"})
     with urlopen(req, timeout=6) as response:
@@ -68,7 +90,7 @@ def main():
     read = lambda name: (Path("web") / name).read_text(encoding="utf-8")
     try:
         if sys.argv[1:] == ["--check-render"]:
-            check_output(read, day)
+            check_render(read, expected_latest_close(datetime.now(timezone.utc)))
             return 0
         expected = inputs(read, day)
     except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
