@@ -65,8 +65,8 @@ jobs:
             python -m themes --out web/themes/latest --history-dir web/themes/history
           fi
 
-      - name: Verify scheduled close output before commit or deploy
-        if: github.event_name == 'schedule' && steps.mode.outputs.mode == 'close' && steps.preflight.outputs.already_live != 'true'
+      - name: Verify close output before commit or deploy
+        if: steps.mode.outputs.mode == 'close' && steps.preflight.outputs.already_live != 'true'
         run: python -m themes.close_publish_guard --check-render
 
       - name: Commit generated charts
