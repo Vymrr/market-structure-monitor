@@ -16,6 +16,7 @@ OPEN = time(9, 30)
 CLOSE = time(16, 0)
 
 CLOSE_CRON = "30 22 * * 1-5"
+CLOSE_RETRY_CRON = "47 22 * * 1-5"
 
 
 def _nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
@@ -114,10 +115,12 @@ def decide_run_mode(
     schedule = (cron or "").strip()
     now_ny = now.astimezone(NY)
 
-    if event == "schedule" and schedule == CLOSE_CRON:
+    if event == "schedule" and schedule in {CLOSE_CRON, CLOSE_RETRY_CRON}:
         if not is_trading_day(now_ny.date()):
             return "skip", f"close run on NYSE holiday or weekend ({now_ny.date().isoformat()})"
-        return "close", "scheduled post-close run"
+        if now_ny.time() < CLOSE:
+            return "skip", "scheduled close run started before the NYSE close"
+        return "close", "scheduled post-close retry" if schedule == CLOSE_RETRY_CRON else "scheduled post-close run"
 
     if is_regular_hours(now):
         return "intraday", f"regular hours {now_ny.strftime('%H:%M ET')}"
