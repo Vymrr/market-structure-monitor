@@ -1,76 +1,76 @@
 # Theme ETF stages
 
-As of 18 December 2026 close (US session). Source: Yahoo Finance, raw (unadjusted) closes. 30-week simple moving average; slope compared with four weeks earlier (flat = within ±0.5%). Research context only — not a buy gate.
+As of 21 December 2026 close (US session). Source: Yahoo Finance, raw (unadjusted) closes. 30-week simple moving average; slope compared with four weeks earlier (flat = within ±0.5%). Research context only — not a buy gate.
 
-Themes: CIBR Stage 2, XBI Stage 2, IGV Stage 2 attempt (unconfirmed), ITA Stage 1, QTUM Stage 4, AIQ Stage 4, UFO Stage 4, BOTZ Stage 4, GDX Stage 4, URA Stage 4, GRID Stage 4, SMH Stage 4, TAN Stage 4, LIT Stage 4.
+Themes: CIBR Stage 2, XBI Stage 2, IGV Stage 2, ITA Stage 1, UFO Stage 4, QTUM Stage 4, AIQ Stage 4, BOTZ Stage 4, GDX Stage 4, TAN Stage 4, URA Stage 4, GRID Stage 4, SMH Stage 4, LIT Stage 4.
 Benchmarks (not ranked): SPY Stage 3; QQQ Stage 4.
 
 ## Themes
 
-**CIBR (Cybersecurity):** Stage 2 · late, 32 weeks.
-Close 116.36 vs 30-week average 96.55, rising. 1-day +4.3%, 5-day +9.7%, 1-month +21.1%.
+**CIBR (Cybersecurity):** Stage 2 · late, 33 weeks.
+Close 118.00 vs 30-week average 97.52, rising. 1-day +1.4%, 5-day +12.4%, 1-month +22.5%.
 Price is above a rising 30-week average.
 
-**XBI (Biotech):** Stage 2 · late, 68 weeks.
-Close 158.43 vs 30-week average 152.66, rising. 1-day -1.3%, 5-day +1.3%, 1-month +9.2%.
+**XBI (Biotech):** Stage 2 · late, 69 weeks.
+Close 158.12 vs 30-week average 153.38, rising. 1-day -0.2%, 5-day +1.4%, 1-month +9.7%.
 Price is above a rising 30-week average.
 
-**IGV (Software):** Stage 2 attempt.
-Close 104.43 vs 30-week average 99.83, rising. 1-day +3.2%, 5-day +7.6%, 1-month +7.7%.
-Price closed back above the 30-week average this week after sitting below it last week. Not yet a confirmed Stage 2.
+**IGV (Software):** Stage 2 · late, 20 weeks.
+Close 104.61 vs 30-week average 99.93, rising. 1-day +0.2%, 5-day +9.0%, 1-month +8.9%.
+Price is above a rising 30-week average.
 
-**ITA (Aerospace & defense):** Stage 1 · early, 2 weeks.
-Close 73.25 vs 30-week average 74.94, flat. 1-day +2.4%, 5-day -0.1%, 1-month +5.6%.
+**ITA (Aerospace & defense):** Stage 1 · early, 3 weeks.
+Close 74.67 vs 30-week average 74.81, flat. 1-day +1.9%, 5-day +2.6%, 1-month +9.5%.
 The 30-week average has flattened after a decline, and price is near it (a base).
 
-**QTUM (Quantum computing):** Stage 4 · early, 5 weeks.
-Close 134.00 vs 30-week average 144.10, falling. 1-day +1.9%, 5-day +9.1%, 1-month +9.0%.
+**UFO (Space):** Stage 4 · mid, 19 weeks.
+Close 42.17 vs 30-week average 43.77, falling. 1-day +2.6%, 5-day +7.7%, 1-month +11.1%.
+Price is below a falling 30-week average.
+
+**QTUM (Quantum computing):** Stage 4 · early, 6 weeks.
+Close 132.90 vs 30-week average 143.21, falling. 1-day -0.8%, 5-day +9.8%, 1-month +11.0%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
-**AIQ (AI & technology):** Stage 4 · early, 5 weeks.
-Close 59.18 vs 30-week average 61.62, falling. 1-day +1.8%, 5-day +6.8%, 1-month +6.0%.
+**AIQ (AI & technology):** Stage 4 · early, 6 weeks.
+Close 59.56 vs 30-week average 61.36, falling. 1-day +0.6%, 5-day +8.5%, 1-month +9.4%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
-**UFO (Space):** Stage 4 · mid, 18 weeks.
-Close 41.10 vs 30-week average 44.54, falling. 1-day +3.1%, 5-day +4.7%, 1-month +5.1%.
+**BOTZ (Robotics & automation):** Stage 4 · early, 9 weeks.
+Close 31.62 vs 30-week average 34.28, falling. 1-day +1.8%, 5-day +7.6%, 1-month +9.0%.
 Price is below a falling 30-week average.
 
-**BOTZ (Robotics & automation):** Stage 4 · mid, 8 weeks.
-Close 31.06 vs 30-week average 34.57, falling. 1-day +0.3%, 5-day +4.9%, 1-month +4.5%.
+**GDX (Gold miners):** Stage 4 · mid, 10 weeks.
+Close 76.47 vs 30-week average 83.81, falling. 1-day -0.8%, 5-day +0.7%, 1-month +6.2%.
 Price is below a falling 30-week average.
 
-**GDX (Gold miners):** Stage 4 · early, 9 weeks.
-Close 77.07 vs 30-week average 84.24, falling. 1-day -0.2%, 5-day -2.3%, 1-month +3.0%.
+**TAN (Solar):** Stage 4 · mid, 19 weeks.
+Close 38.69 vs 30-week average 47.31, falling. 1-day -0.0%, 5-day +4.8%, 1-month +5.6%.
 Price is below a falling 30-week average.
 
-**URA (Uranium):** Stage 4 · mid, 26 weeks.
-Close 30.29 vs 30-week average 39.39, falling. 1-day +0.7%, 5-day +5.7%, 1-month +3.0%.
+**URA (Uranium):** Stage 4 · mid, 27 weeks.
+Close 30.26 vs 30-week average 38.71, falling. 1-day -0.1%, 5-day +5.4%, 1-month +5.5%.
 Price is below a falling 30-week average.
 
-**GRID (Grid infrastructure):** Stage 4 · early, 8 weeks.
-Close 159.01 vs 30-week average 175.05, falling. 1-day +0.7%, 5-day +4.4%, 1-month +2.5%.
+**GRID (Grid infrastructure):** Stage 4 · early, 9 weeks.
+Close 160.06 vs 30-week average 173.95, falling. 1-day +0.7%, 5-day +5.8%, 1-month +5.0%.
 Price is below a falling 30-week average.
 
-**SMH (Semiconductors):** Stage 4 · mid, 5 weeks.
-Close 470.61 vs 30-week average 549.12, falling. 1-day +0.5%, 5-day +10.2%, 1-month +2.4%.
+**SMH (Semiconductors):** Stage 4 · mid, 6 weeks.
+Close 465.93 vs 30-week average 544.68, falling. 1-day -1.0%, 5-day +12.3%, 1-month +4.1%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
-**TAN (Solar):** Stage 4 · mid, 18 weeks.
-Close 38.70 vs 30-week average 48.49, falling. 1-day +0.4%, 5-day +5.8%, 1-month +2.3%.
-Price is below a falling 30-week average.
-
-**LIT (Lithium & batteries):** Stage 4 · mid, 11 weeks.
-Close 55.65 vs 30-week average 68.78, falling. 1-day -0.6%, 5-day +2.4%, 1-month +0.1%.
+**LIT (Lithium & batteries):** Stage 4 · mid, 12 weeks.
+Close 56.27 vs 30-week average 67.75, falling. 1-day +1.1%, 5-day +4.1%, 1-month +3.6%.
 Price is below a falling 30-week average.
 
 ## Benchmarks
 
-**SPY (S&P 500):** Stage 3 · early, 4 weeks.
-Close 727.39 vs 30-week average 749.61, flat. 1-day +1.1%, 5-day +3.1%, 1-month -0.4%.
+**SPY (S&P 500):** Stage 3 · early, 5 weeks.
+Close 731.48 vs 30-week average 748.78, flat. 1-day +0.6%, 5-day +4.9%, 1-month +2.2%.
 The 30-week average has flattened after an advance, and price is chopping around it.
 
-**QQQ (Nasdaq 100):** Stage 4 · early, 5 weeks.
-Close 677.90 vs 30-week average 702.50, falling. 1-day +1.6%, 5-day +5.8%, 1-month +2.8%.
+**QQQ (Nasdaq 100):** Stage 4 · early, 6 weeks.
+Close 677.99 vs 30-week average 700.49, falling. 1-day +0.0%, 5-day +7.3%, 1-month +5.1%.
 Price is below a 30-week average that has only just started falling after a prior advance.
 
 Research only. Not advice.
