@@ -2,9 +2,9 @@
   "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
   "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
   "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
-  "as_of": "2026-12-21",
-  "data_source": "Yahoo Finance v8 chart API, daily bars; 1,491 of 1,502 universe symbols with a 21 Dec 2026 close. Eleven universe entries lacked a Dec 21 bar and were not eligible for that day’s flag.",
-  "cause_note": "Returning flags include sourced company context, without attributing peer moves. No new fires. Verdicts are opinions.",
+  "as_of": "2026-12-22",
+  "data_source": "Yahoo Finance v8 chart API, daily bars; 1,491 of 1,502 universe symbols with a 22 Dec 2026 close. Eleven universe entries lacked a Dec 22 bar and were not eligible for that session’s flags.",
+  "cause_note": "Returning flags have sourced context and caveats; issuer news and reporting are distinguished from possible read-through. No new fires. Verdicts are opinions.",
   "groups": [
     {
       "group": "Aerospace & Defense",
@@ -12,116 +12,88 @@
       "new_fire": false,
       "members": [
         {
-          "symbol": "ATI",
-          "pct": 5.8,
-          "sessions": 3,
-          "close": 216.01,
-          "dvol50_M": 332
-        },
-        {
           "symbol": "AVAV",
-          "pct": 16.0,
+          "pct": 4.1,
           "sessions": 3,
-          "close": 143.27,
-          "dvol50_M": 191
+          "close": 139.39,
+          "dvol50_M": 189
         },
         {
           "symbol": "AXON",
-          "pct": 13.9,
+          "pct": 4.2,
           "sessions": 3,
-          "close": 445.76,
-          "dvol50_M": 552
-        },
-        {
-          "symbol": "BWXT",
-          "pct": 7.4,
-          "sessions": 3,
-          "close": 138.12,
-          "dvol50_M": 162
-        },
-        {
-          "symbol": "CW",
-          "pct": 6.8,
-          "sessions": 3,
-          "close": 509.75,
-          "dvol50_M": 175
+          "close": 431.99,
+          "dvol50_M": 557
         },
         {
           "symbol": "GD",
-          "pct": 4.4,
+          "pct": 5.3,
           "sessions": 3,
-          "close": 374.88,
-          "dvol50_M": 430
+          "close": 378.31,
+          "dvol50_M": 425
         },
         {
           "symbol": "GE",
-          "pct": 9.1,
+          "pct": 4.8,
           "sessions": 3,
-          "close": 349.22,
-          "dvol50_M": 1568
+          "close": 347.91,
+          "dvol50_M": 1578
         },
         {
           "symbol": "HII",
-          "pct": 8.5,
+          "pct": 6.8,
           "sessions": 3,
-          "close": 317.98,
+          "close": 317.49,
           "dvol50_M": 141
         },
         {
-          "symbol": "HWM",
-          "pct": 4.9,
-          "sessions": 3,
-          "close": 246.51,
-          "dvol50_M": 769
-        },
-        {
           "symbol": "KRMN",
-          "pct": 21.0,
+          "pct": 7.5,
           "sessions": 3,
-          "close": 41.5,
+          "close": 38.57,
           "dvol50_M": 118
         },
         {
           "symbol": "KTOS",
-          "pct": 10.3,
+          "pct": 5.7,
           "sessions": 3,
-          "close": 34.78,
-          "dvol50_M": 155
+          "close": 34.45,
+          "dvol50_M": 154
         },
         {
           "symbol": "LHX",
-          "pct": 6.2,
+          "pct": 6.5,
           "sessions": 3,
-          "close": 272.31,
-          "dvol50_M": 413
+          "close": 274.8,
+          "dvol50_M": 417
         },
         {
           "symbol": "LMT",
-          "pct": 5.4,
+          "pct": 5.5,
           "sessions": 3,
-          "close": 609.81,
-          "dvol50_M": 818
-        },
-        {
-          "symbol": "MOG-A",
-          "pct": 5.0,
-          "sessions": 3,
-          "close": 339.58,
-          "dvol50_M": 132
+          "close": 614.74,
+          "dvol50_M": 817
         },
         {
           "symbol": "NOC",
-          "pct": 4.1,
+          "pct": 5.6,
           "sessions": 3,
-          "close": 566.83,
-          "dvol50_M": 493
+          "close": 577.4,
+          "dvol50_M": 495
         },
         {
           "symbol": "RTX",
-          "pct": 4.5,
-          "sessions": 2,
-          "close": 205.41,
-          "dvol50_M": 979
+          "pct": 5.2,
+          "sessions": 3,
+          "close": 206.84,
+          "dvol50_M": 978
+        },
+        {
+          "symbol": "TXT",
+          "pct": 4.1,
+          "sessions": 3,
+          "close": 81.12,
+          "dvol50_M": 173
         }
       ]
     },
@@ -131,470 +103,152 @@
       "new_fire": false,
       "members": [
         {
-          "symbol": "CDNS",
-          "pct": 4.9,
-          "sessions": 3,
-          "close": 322.41,
-          "dvol50_M": 742
-        },
-        {
-          "symbol": "DDOG",
-          "pct": 9.6,
-          "sessions": 3,
-          "close": 204.14,
-          "dvol50_M": 984
-        },
-        {
           "symbol": "OKTA",
-          "pct": 7.0,
+          "pct": 6.2,
           "sessions": 3,
-          "close": 224.23,
-          "dvol50_M": 877
-        },
-        {
-          "symbol": "ORCL",
-          "pct": 7.6,
-          "sessions": 3,
-          "close": 120.98,
-          "dvol50_M": 4571
+          "close": 225.95,
+          "dvol50_M": 874
         },
         {
           "symbol": "PLTR",
-          "pct": 13.2,
+          "pct": 5.6,
           "sessions": 3,
-          "close": 207.04,
-          "dvol50_M": 4083
+          "close": 205.75,
+          "dvol50_M": 4054
         },
         {
-          "symbol": "SNPS",
-          "pct": 4.8,
+          "symbol": "RNG",
+          "pct": 4.1,
           "sessions": 3,
-          "close": 472.57,
-          "dvol50_M": 933
-        },
-        {
-          "symbol": "TENB",
-          "pct": 6.7,
-          "sessions": 3,
-          "close": 55.64,
-          "dvol50_M": 170
+          "close": 71.67,
+          "dvol50_M": 114
         }
       ]
     },
     {
-      "group": "Communications Equipment",
-      "since": "2026-12-09",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "ANET",
-          "pct": 13.0,
-          "sessions": 3,
-          "close": 230.67,
-          "dvol50_M": 1535
-        },
-        {
-          "symbol": "CIEN",
-          "pct": 5.1,
-          "sessions": 3,
-          "close": 293.56,
-          "dvol50_M": 946
-        },
-        {
-          "symbol": "CSCO",
-          "pct": 9.4,
-          "sessions": 3,
-          "close": 131.5,
-          "dvol50_M": 2617
-        },
-        {
-          "symbol": "LITE",
-          "pct": 9.3,
-          "sessions": 3,
-          "close": 688.78,
-          "dvol50_M": 3549
-        },
-        {
-          "symbol": "VIAV",
-          "pct": 9.9,
-          "sessions": 3,
-          "close": 36.58,
-          "dvol50_M": 180
-        }
-      ]
-    },
-    {
-      "group": "Construction & Engineering",
+      "group": "Internet Services & Infrastructure",
       "since": "2026-12-02",
       "new_fire": false,
       "members": [
         {
-          "symbol": "EME",
-          "pct": 5.7,
+          "symbol": "AKAM",
+          "pct": 5.5,
           "sessions": 3,
-          "close": 690.3,
-          "dvol50_M": 294
+          "close": 118.58,
+          "dvol50_M": 608
         },
         {
-          "symbol": "FIX",
-          "pct": 5.6,
+          "symbol": "GDDY",
+          "pct": 6.2,
           "sessions": 3,
-          "close": 1217.41,
-          "dvol50_M": 740
+          "close": 104.96,
+          "dvol50_M": 230
         },
         {
-          "symbol": "FLR",
-          "pct": 7.7,
+          "symbol": "VRSN",
+          "pct": 4.3,
           "sessions": 3,
-          "close": 52.03,
-          "dvol50_M": 101
-        },
-        {
-          "symbol": "MTZ",
-          "pct": 11.5,
-          "sessions": 3,
-          "close": 191.11,
-          "dvol50_M": 311
-        },
-        {
-          "symbol": "PWR",
-          "pct": 9.3,
-          "sessions": 3,
-          "close": 662.64,
-          "dvol50_M": 937
-        }
-      ]
-    },
-    {
-      "group": "Electrical Components & Equipment",
-      "since": "2026-11-30",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "AME",
-          "pct": 4.6,
-          "sessions": 3,
-          "close": 241.49,
-          "dvol50_M": 366
-        },
-        {
-          "symbol": "BE",
-          "pct": 9.7,
-          "sessions": 3,
-          "close": 210.72,
-          "dvol50_M": 3293
-        },
-        {
-          "symbol": "ETN",
-          "pct": 6.9,
-          "sessions": 3,
-          "close": 337.04,
-          "dvol50_M": 1082
-        },
-        {
-          "symbol": "NVT",
-          "pct": 5.2,
-          "sessions": 3,
-          "close": 121.46,
-          "dvol50_M": 359
-        },
-        {
-          "symbol": "NXT",
-          "pct": 4.8,
-          "sessions": 3,
-          "close": 76.63,
-          "dvol50_M": 238
-        },
-        {
-          "symbol": "POWL",
-          "pct": 6.3,
-          "sessions": 3,
-          "close": 168.35,
-          "dvol50_M": 125
-        },
-        {
-          "symbol": "ROK",
-          "pct": 4.7,
-          "sessions": 3,
-          "close": 398.02,
-          "dvol50_M": 424
-        },
-        {
-          "symbol": "VRT",
-          "pct": 7.7,
-          "sessions": 3,
-          "close": 195.08,
-          "dvol50_M": 1429
-        },
-        {
-          "symbol": "WWD",
-          "pct": 4.0,
-          "sessions": 3,
-          "close": 369.58,
-          "dvol50_M": 258
-        }
-      ]
-    },
-    {
-      "group": "Electronic Equipment & Instruments",
-      "since": "2026-11-30",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "CGNX",
-          "pct": 6.1,
-          "sessions": 3,
-          "close": 50.24,
-          "dvol50_M": 111
-        },
-        {
-          "symbol": "KEYS",
-          "pct": 4.5,
-          "sessions": 3,
-          "close": 329.13,
-          "dvol50_M": 478
-        },
-        {
-          "symbol": "RAL",
-          "pct": 9.8,
-          "sessions": 3,
-          "close": 79.77,
-          "dvol50_M": 105
-        },
-        {
-          "symbol": "TDY",
-          "pct": 4.9,
-          "sessions": 3,
-          "close": 675.84,
-          "dvol50_M": 219
-        },
-        {
-          "symbol": "ZBRA",
-          "pct": 5.4,
-          "sessions": 3,
-          "close": 327.53,
-          "dvol50_M": 194
-        }
-      ]
-    },
-    {
-      "group": "Electronic Manufacturing Services",
-      "since": "2026-11-30",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "FLEX",
-          "pct": 7.4,
-          "sessions": 3,
-          "close": 87.51,
-          "dvol50_M": 494
-        },
-        {
-          "symbol": "JBL",
-          "pct": 8.4,
-          "sessions": 3,
-          "close": 311.46,
-          "dvol50_M": 363
-        },
-        {
-          "symbol": "SANM",
-          "pct": 6.1,
-          "sessions": 3,
-          "close": 183.08,
-          "dvol50_M": 152
-        },
-        {
-          "symbol": "TEL",
-          "pct": 6.7,
-          "sessions": 3,
-          "close": 217.94,
-          "dvol50_M": 446
-        },
-        {
-          "symbol": "TTMI",
-          "pct": 13.0,
-          "sessions": 3,
-          "close": 74.77,
-          "dvol50_M": 337
-        }
-      ]
-    },
-    {
-      "group": "Health Care Equipment",
-      "since": "2026-11-27",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "BRKR",
-          "pct": 4.2,
-          "sessions": 3,
-          "close": 60.28,
-          "dvol50_M": 129
-        },
-        {
-          "symbol": "GKOS",
-          "pct": 4.9,
-          "sessions": 2,
-          "close": 275.0,
-          "dvol50_M": 347
-        },
-        {
-          "symbol": "ISRG",
-          "pct": 5.6,
-          "sessions": 3,
-          "close": 429.9,
-          "dvol50_M": 1061
+          "close": 337.92,
+          "dvol50_M": 324
         }
       ],
       "cause": {
-        "summary": "The group returned with Bruker, Glaukos and Intuitive Surgical. Glaukos has recent company-specific Medicare coverage news for iDose TR, reported Dec 14. Dec 21 coverage of Intuitive Surgical discussed investments in digital surgery; it did not identify a new issuer release explaining the flag. No common catalyst verified.",
-        "verdict": "NEUTRAL Health Care Equipment (OPINION). The returning flag does not show sector-wide improvement in sales or margins.",
-        "caveats": "Coverage is earlier company-specific context. Do not infer that it moved either of the other members; group attribution is UNVERIFIED.",
+        "summary": "Unverified group catalyst. GoDaddy announced an award for its developer portal; Akamai described its role delivering a major video game launch. Both are company-specific updates, not evidence of a new contract or of what moved VeriSign.",
+        "verdict": "NEUTRAL Internet Services & Infrastructure (OPINION). The releases show product and delivery activity, not new earnings or a common driver.",
+        "caveats": "No revenue contribution or stock-move attribution verified; customer adoption or contract economics would change the read.",
         "sources": [
-          "https://www.investing.com/news/analyst-ratings/glaukos-stock-price-target-raised-to-280-by-hc-wainwright-on-idose-lcd-update-93CH-5085114",
-          "https://finance.yahoo.com/healthcare/articles/isrg-invests-ai-digital-surgery-130600835.html"
+          "https://www.prnewswire.com/news-releases/godaddy-developer-portal-wins-award-at-2026-devportal-awards-302973601.html",
+          "https://www.akamai.com/blog/edge/2026/dec/akamai-delivered-gtavi-launch"
         ]
       }
     },
     {
-      "group": "Industrial Machinery & Supplies & Components",
-      "since": "2026-12-02",
+      "group": "Movies & Entertainment",
+      "since": "2026-11-04",
       "new_fire": false,
       "members": [
         {
-          "symbol": "FLS",
-          "pct": 5.8,
+          "symbol": "DIS",
+          "pct": 4.6,
           "sessions": 3,
-          "close": 82.75,
-          "dvol50_M": 125
+          "close": 132.15,
+          "dvol50_M": 1339
         },
         {
-          "symbol": "HUBB",
-          "pct": 4.7,
+          "symbol": "NFLX",
+          "pct": 4.5,
           "sessions": 3,
-          "close": 440.11,
-          "dvol50_M": 267
+          "close": 63.2,
+          "dvol50_M": 2696
         },
         {
-          "symbol": "ITT",
-          "pct": 4.4,
+          "symbol": "TKO",
+          "pct": 6.5,
           "sessions": 3,
-          "close": 229.67,
-          "dvol50_M": 210
-        },
-        {
-          "symbol": "SPXC",
-          "pct": 9.1,
-          "sessions": 3,
-          "close": 159.58,
-          "dvol50_M": 104
+          "close": 224.13,
+          "dvol50_M": 231
         }
-      ]
+      ],
+      "cause": {
+        "summary": "Media coverage reported recent Morgan Stanley commentary around franchise economics, streaming and live-event assets, naming Disney, Netflix and TKO. Separately, Benzinga reported that Disney’s latest Avengers release passed $1 billion at the global box office. That is Disney-specific; no common catalyst was established.",
+        "verdict": "BULLISH Disney franchise demand (OPINION); NEUTRAL Movies & Entertainment until peer results confirm a wider shift.",
+        "caveats": "Box office gross is not studio profit. Analyst views are forecasts, and group attribution remains UNVERIFIED.",
+        "sources": [
+          "https://finance.yahoo.com/media-advertising/articles/dis-nflx-tko-cmcsa-skyd-063846569.html",
+          "https://www.benzinga.com/trading-ideas/movers/26/12/64386969/disney-stock-moves-higher-as-avengers-doomsday-joins-1-billion-club"
+        ]
+      }
     },
     {
-      "group": "Interactive Media & Services",
-      "since": "2026-11-30",
+      "group": "Oil & Gas Exploration & Production",
+      "since": "2026-11-27",
       "new_fire": false,
       "members": [
         {
-          "symbol": "GOOG",
-          "pct": 9.1,
+          "symbol": "COP",
+          "pct": 6.4,
           "sessions": 3,
-          "close": 285.87,
-          "dvol50_M": 7217
+          "close": 135.24,
+          "dvol50_M": 982
         },
         {
-          "symbol": "GOOGL",
-          "pct": 9.1,
+          "symbol": "DVN",
+          "pct": 7.2,
           "sessions": 3,
-          "close": 290.16,
-          "dvol50_M": 11011
+          "close": 42.74,
+          "dvol50_M": 542
         },
         {
-          "symbol": "META",
-          "pct": 6.6,
+          "symbol": "EOG",
+          "pct": 5.6,
           "sessions": 3,
-          "close": 722.49,
-          "dvol50_M": 12442
+          "close": 146.38,
+          "dvol50_M": 536
         },
         {
-          "symbol": "MTCH",
-          "pct": 5.5,
-          "sessions": 2,
-          "close": 43.97,
-          "dvol50_M": 158
+          "symbol": "EXE",
+          "pct": 5.6,
+          "sessions": 3,
+          "close": 85.89,
+          "dvol50_M": 298
         },
         {
-          "symbol": "RDDT",
-          "pct": 15.9,
+          "symbol": "SM",
+          "pct": 6.5,
           "sessions": 3,
-          "close": 113.44,
-          "dvol50_M": 623
+          "close": 29.82,
+          "dvol50_M": 112
         }
-      ]
-    },
-    {
-      "group": "Investment Banking & Brokerage",
-      "since": "2026-12-18",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "HOOD",
-          "pct": 16.2,
-          "sessions": 3,
-          "close": 75.05,
-          "dvol50_M": 1571
-        },
-        {
-          "symbol": "IBKR",
-          "pct": 9.0,
-          "sessions": 3,
-          "close": 83.03,
-          "dvol50_M": 395
-        },
-        {
-          "symbol": "MS",
-          "pct": 4.4,
-          "sessions": 3,
-          "close": 168.4,
-          "dvol50_M": 1200
-        },
-        {
-          "symbol": "SCHW",
-          "pct": 5.0,
-          "sessions": 3,
-          "close": 94.04,
-          "dvol50_M": 933
-        }
-      ]
-    },
-    {
-      "group": "Oil & Gas Equipment & Services",
-      "since": "2026-12-01",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "BKR",
-          "pct": 8.3,
-          "sessions": 3,
-          "close": 48.08,
-          "dvol50_M": 439
-        },
-        {
-          "symbol": "FTI",
-          "pct": 4.8,
-          "sessions": 3,
-          "close": 61.24,
-          "dvol50_M": 216
-        },
-        {
-          "symbol": "SEI",
-          "pct": 11.6,
-          "sessions": 3,
-          "close": 71.93,
-          "dvol50_M": 179
-        }
-      ]
+      ],
+      "cause": {
+        "summary": "Reuters reported higher crude in Tuesday trading as shipping disruptions challenged supply expectations, alongside gains in producers including ConocoPhillips, Devon and EOG. Firmer crude is a plausible common tailwind, but it does not verify the cause of every stock move.",
+        "verdict": "BULLISH near-term producer sentiment (OPINION) while crude holds up; no change to long-run demand assumed.",
+        "caveats": "The oil move can reverse if shipping conditions ease or higher exports rebuild supply. No common issuer catalyst was verified.",
+        "sources": [
+          "https://live.euronext.com/en/financial-news/oil-prices-rise-middle-east-shipping-risks-dent-supply-optimism",
+          "https://www.boursorama.com/bourse/actualites/les-valeurs-energetiques-americaines-progressent-alors-que-le-brut-atteint-son-plus-haut-niveau-en-trois-semaines-apres-des-attaques-dans-le-detroit-d-ormuz-f907b1d87269496d3250df2169c2604c"
+        ]
+      }
     },
     {
       "group": "Oil & Gas Refining & Marketing",
@@ -602,39 +256,32 @@
       "new_fire": false,
       "members": [
         {
-          "symbol": "DINO",
-          "pct": 6.8,
-          "sessions": 3,
-          "close": 87.28,
-          "dvol50_M": 245
-        },
-        {
           "symbol": "MPC",
-          "pct": 6.5,
+          "pct": 4.0,
           "sessions": 3,
-          "close": 362.5,
-          "dvol50_M": 1005
+          "close": 367.24,
+          "dvol50_M": 1009
         },
         {
           "symbol": "PBF",
-          "pct": 10.2,
+          "pct": 6.2,
           "sessions": 3,
-          "close": 60.35,
+          "close": 62.12,
           "dvol50_M": 172
         },
         {
           "symbol": "PSX",
-          "pct": 5.8,
+          "pct": 4.1,
           "sessions": 3,
-          "close": 248.6,
-          "dvol50_M": 859
+          "close": 251.31,
+          "dvol50_M": 860
         },
         {
           "symbol": "VLO",
-          "pct": 8.2,
+          "pct": 5.2,
           "sessions": 3,
-          "close": 360.98,
-          "dvol50_M": 1062
+          "close": 365.69,
+          "dvol50_M": 1065
         }
       ]
     },
@@ -645,266 +292,40 @@
       "members": [
         {
           "symbol": "DTM",
-          "pct": 7.1,
+          "pct": 5.9,
           "sessions": 3,
-          "close": 124.1,
+          "close": 124.13,
           "dvol50_M": 120
         },
         {
           "symbol": "KMI",
-          "pct": 7.1,
+          "pct": 4.6,
           "sessions": 3,
-          "close": 33.1,
-          "dvol50_M": 455
+          "close": 33.26,
+          "dvol50_M": 457
         },
         {
           "symbol": "OKE",
-          "pct": 6.6,
+          "pct": 4.3,
           "sessions": 3,
-          "close": 91.18,
-          "dvol50_M": 295
+          "close": 92.38,
+          "dvol50_M": 296
         },
         {
           "symbol": "TRGP",
-          "pct": 6.2,
+          "pct": 4.5,
           "sessions": 3,
-          "close": 308.51,
-          "dvol50_M": 397
+          "close": 312.31,
+          "dvol50_M": 401
         },
         {
           "symbol": "WMB",
-          "pct": 7.1,
+          "pct": 4.5,
           "sessions": 3,
-          "close": 73.68,
-          "dvol50_M": 617
+          "close": 73.57,
+          "dvol50_M": 614
         }
       ]
-    },
-    {
-      "group": "Semiconductor Materials & Equipment",
-      "since": "2026-11-11",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "AEIS",
-          "pct": 5.5,
-          "sessions": 3,
-          "close": 231.38,
-          "dvol50_M": 147
-        },
-        {
-          "symbol": "ENPH",
-          "pct": 6.3,
-          "sessions": 3,
-          "close": 21.87,
-          "dvol50_M": 165
-        },
-        {
-          "symbol": "FORM",
-          "pct": 5.2,
-          "sessions": 3,
-          "close": 81.51,
-          "dvol50_M": 128
-        },
-        {
-          "symbol": "KLAC",
-          "pct": 4.4,
-          "sessions": 3,
-          "close": 147.04,
-          "dvol50_M": 2003
-        },
-        {
-          "symbol": "ONTO",
-          "pct": 4.7,
-          "sessions": 3,
-          "close": 183.84,
-          "dvol50_M": 218
-        }
-      ]
-    },
-    {
-      "group": "Semiconductors",
-      "since": "2026-11-30",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "ADI",
-          "pct": 8.5,
-          "sessions": 3,
-          "close": 368.22,
-          "dvol50_M": 1937
-        },
-        {
-          "symbol": "AMD",
-          "pct": 11.1,
-          "sessions": 3,
-          "close": 504.94,
-          "dvol50_M": 16001
-        },
-        {
-          "symbol": "AVGO",
-          "pct": 10.8,
-          "sessions": 3,
-          "close": 399.79,
-          "dvol50_M": 10413
-        },
-        {
-          "symbol": "FSLR",
-          "pct": 9.0,
-          "sessions": 3,
-          "close": 153.15,
-          "dvol50_M": 474
-        },
-        {
-          "symbol": "INTC",
-          "pct": 10.3,
-          "sessions": 3,
-          "close": 59.2,
-          "dvol50_M": 8128
-        },
-        {
-          "symbol": "LSCC",
-          "pct": 11.5,
-          "sessions": 3,
-          "close": 190.08,
-          "dvol50_M": 467
-        },
-        {
-          "symbol": "MCHP",
-          "pct": 9.5,
-          "sessions": 3,
-          "close": 64.93,
-          "dvol50_M": 1047
-        },
-        {
-          "symbol": "MPWR",
-          "pct": 10.8,
-          "sessions": 3,
-          "close": 1532.54,
-          "dvol50_M": 1280
-        },
-        {
-          "symbol": "MRVL",
-          "pct": 9.9,
-          "sessions": 3,
-          "close": 174.9,
-          "dvol50_M": 4846
-        },
-        {
-          "symbol": "MTSI",
-          "pct": 7.2,
-          "sessions": 3,
-          "close": 265.71,
-          "dvol50_M": 409
-        },
-        {
-          "symbol": "MXL",
-          "pct": 9.5,
-          "sessions": 3,
-          "close": 52.84,
-          "dvol50_M": 165
-        },
-        {
-          "symbol": "NVDA",
-          "pct": 14.7,
-          "sessions": 3,
-          "close": 141.44,
-          "dvol50_M": 41427
-        },
-        {
-          "symbol": "NXPI",
-          "pct": 7.8,
-          "sessions": 3,
-          "close": 272.35,
-          "dvol50_M": 1322
-        },
-        {
-          "symbol": "ON",
-          "pct": 9.9,
-          "sessions": 3,
-          "close": 71.07,
-          "dvol50_M": 711
-        },
-        {
-          "symbol": "PENG",
-          "pct": 10.7,
-          "sessions": 3,
-          "close": 42.0,
-          "dvol50_M": 139
-        },
-        {
-          "symbol": "QCOM",
-          "pct": 5.1,
-          "sessions": 3,
-          "close": 165.15,
-          "dvol50_M": 2131
-        },
-        {
-          "symbol": "RMBS",
-          "pct": 10.1,
-          "sessions": 3,
-          "close": 96.78,
-          "dvol50_M": 145
-        },
-        {
-          "symbol": "SITM",
-          "pct": 11.0,
-          "sessions": 3,
-          "close": 172.34,
-          "dvol50_M": 308
-        },
-        {
-          "symbol": "SMTC",
-          "pct": 6.3,
-          "sessions": 3,
-          "close": 122.74,
-          "dvol50_M": 378
-        },
-        {
-          "symbol": "TXN",
-          "pct": 9.4,
-          "sessions": 3,
-          "close": 299.03,
-          "dvol50_M": 2489
-        }
-      ]
-    },
-    {
-      "group": "Specialty Chemicals",
-      "since": "2026-11-25",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "ALB",
-          "pct": 7.7,
-          "sessions": 3,
-          "close": 84.24,
-          "dvol50_M": 216
-        },
-        {
-          "symbol": "ESI",
-          "pct": 6.9,
-          "sessions": 3,
-          "close": 32.77,
-          "dvol50_M": 123
-        },
-        {
-          "symbol": "SOLS",
-          "pct": 5.2,
-          "sessions": 3,
-          "close": 74.25,
-          "dvol50_M": 136
-        }
-      ],
-      "cause": {
-        "summary": "Albemarle, Element Solutions and Solstice reappeared. Bloomberg reported on Dec 11 that Albemarle was exploring the sale of China lithium refineries. That earlier reported process is not a confirmed sale, a new Dec 21 catalyst, or evidence explaining the other two members. No common catalyst verified.",
-        "verdict": "NEUTRAL Specialty Chemicals (OPINION). The flag alone does not show improving demand or margins.",
-        "caveats": "Group attribution is UNVERIFIED. A confirmed transaction or guidance would change the read.",
-        "sources": [
-          "https://www.mining.com/web/albemarle-said-to-explore-sale-of-china-lithium-refineries/",
-          "https://apnews.com/article/stocks-markets-oil-rates-trump-b38ea75d49b6660d3d5aabbbf79791b2"
-        ]
-      }
     },
     {
       "group": "Systems Software",
@@ -913,52 +334,38 @@
       "members": [
         {
           "symbol": "CRWD",
-          "pct": 8.9,
+          "pct": 5.1,
           "sessions": 3,
-          "close": 256.12,
-          "dvol50_M": 2683
+          "close": 253.46,
+          "dvol50_M": 2680
         },
         {
           "symbol": "CVLT",
-          "pct": 4.8,
-          "sessions": 2,
-          "close": 180.92,
+          "pct": 4.2,
+          "sessions": 3,
+          "close": 180.0,
           "dvol50_M": 117
         },
         {
           "symbol": "FTNT",
-          "pct": 12.1,
+          "pct": 9.6,
           "sessions": 3,
-          "close": 195.13,
-          "dvol50_M": 952
+          "close": 196.73,
+          "dvol50_M": 961
         },
         {
           "symbol": "GEN",
-          "pct": 6.2,
+          "pct": 5.3,
           "sessions": 3,
-          "close": 32.26,
+          "close": 32.49,
           "dvol50_M": 242
         },
         {
-          "symbol": "NTNX",
-          "pct": 6.0,
-          "sessions": 3,
-          "close": 50.61,
-          "dvol50_M": 177
-        },
-        {
           "symbol": "PANW",
-          "pct": 8.3,
+          "pct": 5.8,
           "sessions": 3,
-          "close": 493.26,
-          "dvol50_M": 3010
-        },
-        {
-          "symbol": "QLYS",
-          "pct": 4.3,
-          "sessions": 3,
-          "close": 233.96,
-          "dvol50_M": 179
+          "close": 492.88,
+          "dvol50_M": 3030
         }
       ]
     },
@@ -968,88 +375,25 @@
       "new_fire": false,
       "members": [
         {
-          "symbol": "DELL",
-          "pct": 10.2,
-          "sessions": 3,
-          "close": 355.68,
-          "dvol50_M": 3199
-        },
-        {
-          "symbol": "HPE",
-          "pct": 9.2,
-          "sessions": 3,
-          "close": 48.46,
-          "dvol50_M": 944
-        },
-        {
           "symbol": "HPQ",
-          "pct": 9.6,
+          "pct": 9.7,
           "sessions": 3,
-          "close": 31.09,
-          "dvol50_M": 414
+          "close": 31.78,
+          "dvol50_M": 418
         },
         {
           "symbol": "NTAP",
-          "pct": 11.7,
+          "pct": 5.0,
           "sessions": 3,
-          "close": 198.4,
-          "dvol50_M": 396
+          "close": 200.26,
+          "dvol50_M": 393
         },
         {
           "symbol": "P",
-          "pct": 13.2,
+          "pct": 7.5,
           "sessions": 3,
-          "close": 137.17,
-          "dvol50_M": 392
-        },
-        {
-          "symbol": "SMCI",
-          "pct": 14.8,
-          "sessions": 3,
-          "close": 26.45,
-          "dvol50_M": 1134
-        },
-        {
-          "symbol": "STX",
-          "pct": 7.8,
-          "sessions": 3,
-          "close": 611.68,
-          "dvol50_M": 2949
-        },
-        {
-          "symbol": "WDC",
-          "pct": 5.4,
-          "sessions": 3,
-          "close": 366.45,
-          "dvol50_M": 2594
-        }
-      ]
-    },
-    {
-      "group": "Trading Companies & Distributors",
-      "since": "2026-12-01",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "MSM",
-          "pct": 4.9,
-          "sessions": 3,
-          "close": 118.55,
-          "dvol50_M": 109
-        },
-        {
-          "symbol": "URI",
-          "pct": 6.9,
-          "sessions": 3,
-          "close": 1107.24,
-          "dvol50_M": 626
-        },
-        {
-          "symbol": "WCC",
-          "pct": 6.6,
-          "sessions": 3,
-          "close": 320.17,
-          "dvol50_M": 218
+          "close": 136.57,
+          "dvol50_M": 385
         }
       ]
     }
