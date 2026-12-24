@@ -2,100 +2,47 @@
   "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
   "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
   "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
-  "as_of": "2026-12-23",
-  "data_source": "Yahoo Finance v8 chart API, raw daily closes and share volume. Fresh Yahoo fetch: 1,494 of 1,502 universe entries had positive-volume bars for both Dec 22 and Dec 23. Eight missing or stale Dec 23 entries excluded. No backup-provider rows used.",
-  "cause_note": "No new or returning flags. Price signals do not establish a group catalyst.",
+  "as_of": "2026-12-24",
+  "data_source": "Yahoo Finance v8 chart API, raw (unadjusted) daily closes and share volume, fresh fetch 25 Dec 2026 05:49 SGT. 1,494 of 1,502 universe entries carried positive-volume bars for both the verified prior session (Dec 23) and the as-of session (Dec 24), 99.5% coverage; the same eight stale/missing entries excluded as on Dec 23 (DV, HLX, HZO, IRDM, ITGR, MKTX, OGN, PCRX). Dec 24 was a scheduled NYSE half-day closing at 13:00 ET. All seven flagged members' 1-3 session windows, 21-day SMA, close and 50-day dollar volume were recomputed from the raw bars; CPT, UDR and DELL closes cross-checked against Stock Analysis. No backup-provider rows used.",
+  "cause_note": "One new flag. Its possible cause is UNVERIFIED. Open \"Why it moved\" for the context.",
   "groups": [
     {
-      "group": "Aerospace & Defense",
-      "since": "2026-11-25",
-      "new_fire": false,
+      "group": "Multi-Family Residential REITs",
+      "since": "2026-12-24",
+      "new_fire": true,
       "members": [
         {
-          "symbol": "ATI",
-          "pct": 4.6,
-          "sessions": 3,
-          "close": 221.82,
-          "dvol50_M": 331
-        },
-        {
-          "symbol": "GE",
-          "pct": 4.9,
-          "sessions": 3,
-          "close": 356.07,
-          "dvol50_M": 1571
-        },
-        {
-          "symbol": "TXT",
-          "pct": 4.7,
-          "sessions": 3,
-          "close": 82.39,
-          "dvol50_M": 172
-        }
-      ]
-    },
-    {
-      "group": "Movies & Entertainment",
-      "since": "2026-11-04",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "DIS",
-          "pct": 4.5,
-          "sessions": 3,
-          "close": 134.94,
-          "dvol50_M": 1346
-        },
-        {
-          "symbol": "MSGK",
-          "pct": 4.8,
-          "sessions": 3,
-          "close": 336.55,
-          "dvol50_M": 104
-        },
-        {
-          "symbol": "NFLX",
-          "pct": 5.2,
-          "sessions": 3,
-          "close": 64.75,
-          "dvol50_M": 2711
-        },
-        {
-          "symbol": "TKO",
-          "pct": 5.2,
-          "sessions": 3,
-          "close": 223.87,
-          "dvol50_M": 233
-        }
-      ]
-    },
-    {
-      "group": "Oil & Gas Exploration & Production",
-      "since": "2026-11-27",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "COP",
-          "pct": 4.3,
-          "sessions": 3,
-          "close": 135.37,
-          "dvol50_M": 975
-        },
-        {
-          "symbol": "DVN",
-          "pct": 4.7,
-          "sessions": 3,
-          "close": 42.86,
-          "dvol50_M": 544
-        },
-        {
-          "symbol": "EXE",
+          "symbol": "CPT",
           "pct": 4.1,
-          "sessions": 2,
-          "close": 85.2,
-          "dvol50_M": 295
+          "sessions": 3,
+          "close": 101.76,
+          "dvol50_M": 109
+        },
+        {
+          "symbol": "MAA",
+          "pct": 4.4,
+          "sessions": 3,
+          "close": 123.54,
+          "dvol50_M": 146
+        },
+        {
+          "symbol": "UDR",
+          "pct": 4.1,
+          "sessions": 3,
+          "close": 38.71,
+          "dvol50_M": 151
         }
-      ]
+      ],
+      "cause": {
+        "summary": "UNVERIFIED: No company-specific catalyst was verified for CPT, MAA or UDR. The three stocks rose alongside real estate during the shortened Dec 24 session. The move may reflect broader sector rotation, but that link is not established.",
+        "verdict": "NEUTRAL (opinion). The move does not show a change in rents, occupancy or guidance.",
+        "caveats": "Trading was lighter than usual; the 10-year yield was little changed. Price moves alone do not establish a cause.",
+        "sources": [
+          "https://modfn.com/catalyst/UDR",
+          "https://www.frenzycap.com/heatmap",
+          "https://www.investing.com/news/forex-news/us-yields-hover-above-5-after-hitting-twoweek-highs-on-sticky-inflation-fears-5103843"
+        ]
+      }
     },
     {
       "group": "Technology Hardware, Storage & Peripherals",
@@ -103,25 +50,32 @@
       "new_fire": false,
       "members": [
         {
-          "symbol": "HPQ",
-          "pct": 7.3,
-          "sessions": 3,
-          "close": 32.02,
-          "dvol50_M": 417
+          "symbol": "DELL",
+          "pct": 6.0,
+          "sessions": 2,
+          "close": 369.71,
+          "dvol50_M": 3042
         },
         {
-          "symbol": "P",
-          "pct": 4.1,
+          "symbol": "HPE",
+          "pct": 5.1,
           "sessions": 3,
-          "close": 139.19,
-          "dvol50_M": 380
+          "close": 50.92,
+          "dvol50_M": 893
+        },
+        {
+          "symbol": "HPQ",
+          "pct": 6.0,
+          "sessions": 3,
+          "close": 32.94,
+          "dvol50_M": 415
         },
         {
           "symbol": "SMCI",
-          "pct": 5.5,
-          "sessions": 1,
-          "close": 27.4,
-          "dvol50_M": 1118
+          "pct": 6.5,
+          "sessions": 2,
+          "close": 27.68,
+          "dvol50_M": 1102
         }
       ]
     }
