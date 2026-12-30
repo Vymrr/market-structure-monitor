@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "source": "Yahoo Finance chart API, raw closes",
   "groups": [
     {
@@ -10,24 +10,24 @@
           "theme": "Cybersecurity",
           "sub_stage": "late",
           "stage_weeks": 34,
-          "ret_5d": 2.23728761834614,
-          "ret_1m": 23.492677218436377
+          "ret_5d": 6.293826284157422,
+          "ret_1m": 22.826093676000703
         },
         {
           "symbol": "IGV",
           "theme": "Software",
           "sub_stage": "late",
           "stage_weeks": 21,
-          "ret_5d": 0.0477994947577276,
-          "ret_1m": 7.310576204299113
+          "ret_5d": 2.029180130900632,
+          "ret_1m": 6.926578570015818
         },
         {
           "symbol": "XBI",
           "theme": "Biotech",
           "sub_stage": "late",
           "stage_weeks": 70,
-          "ret_5d": -2.1502618273954166,
-          "ret_1m": -2.3848572740043372
+          "ret_5d": -1.845656023914788,
+          "ret_1m": -4.761007042027554
         }
       ]
     },
@@ -39,8 +39,8 @@
           "theme": "Aerospace & defense",
           "sub_stage": "early",
           "stage_weeks": 4,
-          "ret_5d": 0.4955172835880761,
-          "ret_1m": 6.6515069138405325
+          "ret_5d": 0.6726758881782979,
+          "ret_1m": 5.113076646744585
         }
       ]
     },
@@ -48,84 +48,84 @@
       "stage": "Stage 4",
       "symbols": [
         {
-          "symbol": "AIQ",
-          "theme": "AI & technology",
-          "sub_stage": "early",
-          "stage_weeks": 7,
-          "ret_5d": -1.0577586527688587,
-          "ret_1m": 6.21845852812779
+          "symbol": "TAN",
+          "theme": "Solar",
+          "sub_stage": "mid",
+          "stage_weeks": 20,
+          "ret_5d": -0.31472001893642076,
+          "ret_1m": 2.1225069181100675
         },
         {
           "symbol": "UFO",
           "theme": "Space",
           "sub_stage": "mid",
           "stage_weeks": 20,
-          "ret_5d": -3.1776058716488698,
-          "ret_1m": 6.1346517688216196
-        },
-        {
-          "symbol": "QTUM",
-          "theme": "Quantum computing",
-          "sub_stage": "mid",
-          "stage_weeks": 7,
-          "ret_5d": -4.785547985736416,
-          "ret_1m": 5.23076999212253
+          "ret_5d": -2.5814226179240674,
+          "ret_1m": 2.098614025450929
         },
         {
           "symbol": "GRID",
           "theme": "Grid infrastructure",
           "sub_stage": "mid",
           "stage_weeks": 10,
-          "ret_5d": 0.30613863591038015,
-          "ret_1m": 4.490731812148363
+          "ret_5d": 0.5639953738052261,
+          "ret_1m": 2.062551861682538
         },
         {
-          "symbol": "TAN",
-          "theme": "Solar",
+          "symbol": "QTUM",
+          "theme": "Quantum computing",
           "sub_stage": "mid",
-          "stage_weeks": 20,
-          "ret_5d": -0.12923039244057133,
-          "ret_1m": 4.2914984759228725
+          "stage_weeks": 7,
+          "ret_5d": -1.8309357162167306,
+          "ret_1m": 1.8017317745952388
         },
         {
           "symbol": "BOTZ",
           "theme": "Robotics & automation",
           "sub_stage": "mid",
           "stage_weeks": 10,
-          "ret_5d": -0.8222650916543728,
-          "ret_1m": 3.63516316308492
+          "ret_5d": -1.3414247315807315,
+          "ret_1m": -0.9935941208669696
         },
         {
           "symbol": "URA",
           "theme": "Uranium",
           "sub_stage": "mid",
           "stage_weeks": 28,
-          "ret_5d": -0.42961357280875134,
-          "ret_1m": 3.2910493039485234
+          "ret_5d": -1.6650016269308732,
+          "ret_1m": -1.0388721995884365
         },
         {
-          "symbol": "SMH",
-          "theme": "Semiconductors",
-          "sub_stage": "mid",
+          "symbol": "AIQ",
+          "theme": "AI & technology",
+          "sub_stage": "early",
           "stage_weeks": 7,
-          "ret_5d": -4.700275629545825,
-          "ret_1m": 0.9021499892578833
+          "ret_5d": -5.0332720222125875,
+          "ret_1m": -1.0840600771088171
         },
         {
           "symbol": "LIT",
           "theme": "Lithium & batteries",
           "sub_stage": "mid",
           "stage_weeks": 13,
-          "ret_5d": -2.6301751025348152,
-          "ret_1m": -0.8684630690443673
+          "ret_5d": -1.331649933117518,
+          "ret_1m": -2.368230092541046
+        },
+        {
+          "symbol": "SMH",
+          "theme": "Semiconductors",
+          "sub_stage": "mid",
+          "stage_weeks": 7,
+          "ret_5d": -1.5117700490722141,
+          "ret_1m": -2.6891025643203004
         },
         {
           "symbol": "GDX",
           "theme": "Gold miners",
           "sub_stage": "mid",
           "stage_weeks": 11,
-          "ret_5d": -1.5953984585171277,
-          "ret_1m": -4.963374955833244
+          "ret_5d": -2.590402553123361,
+          "ret_1m": -5.013458314929952
         }
       ]
     }
@@ -135,20 +135,20 @@
       "symbol": "SPY",
       "theme": "S&P 500",
       "stage": "Stage 3",
-      "ret_5d": 0.6548421269752858,
-      "ret_1m": 1.091554828520902
+      "ret_5d": 0.12487623566455053,
+      "ret_1m": -0.4516178622188671
     },
     {
       "symbol": "QQQ",
       "theme": "Nasdaq 100",
       "stage": "Stage 4",
-      "ret_5d": -0.4823108863479808,
-      "ret_1m": 3.6452143388881586
+      "ret_5d": 0.06575149655567714,
+      "ret_1m": 1.7442801858087664
     }
   ],
   "disclaimer": "Research only. Not advice.",
   "intraday": false,
-  "quote_time": "2026-12-29T21:00:01Z",
+  "quote_time": "2026-12-30T21:00:01Z",
   "quote_time_et": "16:00 ET",
   "quote_time_sgt": "05:00 SGT"
 }
