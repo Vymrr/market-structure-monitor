@@ -2,118 +2,52 @@
   "label": "UNPROVEN watch tool (backtest verdict NOT PROVEN)",
   "rule": "A group flags when 3+ liquid members each gain >=4% over 1-3 sessions ending the as-of date AND close above their 21-day simple moving average. Group needs >=5 liquid members. since = last de-duplicated fire date (a fire counts as new only after 20 sessions with none).",
   "universe_method": "S&P 1500 constituents (Wikipedia lists) grouped by GICS Sub-Industry; liquid = 50-day average dollar volume >= $100M; raw (unadjusted) daily closes. Approximates the locked spec, which used all US common stocks and Fama-French 49 industries.",
-  "as_of": "2026-12-30",
-  "data_source": "Yahoo Finance v8 chart API, raw (unadjusted) daily closes and share volume, fresh fetch 31 Dec 2026 05:47 SGT. 1,492 of 1,501 universe entries carried positive-volume bars for both the verified prior session (Dec 29) and the as-of session (Dec 30), 99.4% coverage; the eight stale entries excluded are DV, HLX, HZO, IRDM, ITGR, MKTX, OGN and PCRX. The Wikipedia-derived universe was rebuilt this run when its 7-day cache expired, so the count moved from 1,502 to 1,501 entries; no flagged member was affected. All qualifying names' 1-3 session windows, 21-day SMA, close and 50-day dollar volume were recomputed from the raw bars. No backup-provider rows used.",
-  "cause_note": "Two returning groups, both software, both from the same verified cause: a run of high-profile cyberattacks over the holiday drove a security bid while the S&P fell 0.84%. Neither group is a new fire. Price signals do not establish a group catalyst beyond the breaches named in each cause object.",
+  "as_of": "2026-12-31",
+  "data_source": "Yahoo Finance v8 chart API, raw (unadjusted) daily closes and share volume, fresh fetch 1 Jan 2027 05:48 SGT. 1,494 of 1,501 universe entries carried positive-volume bars for both the verified prior session (Dec 30) and the as-of session (Dec 31), 99.5% coverage; the seven stale entries excluded are DV, HLX, HZO, IRDM, ITGR, MKTX and OGN (PCRX now carries both sessions). All qualifying members' 1-3 session windows, 21-day SMA, close and 50-day dollar volume were recomputed from the raw bars. No backup-provider rows used. Dec 31 was the last session of 2026; the US market is closed Jan 1.",
+  "cause_note": "One continuing group, Systems Software, on the same cyberattack-wave cause as Dec 30. Application Software dropped out and the group's two largest members, CrowdStrike and Palo Alto Networks, fell below the threshold. No new fires. Price signals do not establish a catalyst beyond the breaches named in the cause object.",
   "groups": [
-    {
-      "group": "Application Software",
-      "since": "2026-11-23",
-      "new_fire": false,
-      "members": [
-        {
-          "symbol": "DDOG",
-          "pct": 4.1,
-          "sessions": 2,
-          "close": 202.44,
-          "dvol50_M": 949
-        },
-        {
-          "symbol": "DT",
-          "pct": 5.0,
-          "sessions": 3,
-          "close": 55.47,
-          "dvol50_M": 327
-        },
-        {
-          "symbol": "OKTA",
-          "pct": 10.2,
-          "sessions": 3,
-          "close": 254.05,
-          "dvol50_M": 852
-        },
-        {
-          "symbol": "TENB",
-          "pct": 10.0,
-          "sessions": 3,
-          "close": 62.28,
-          "dvol50_M": 167
-        }
-      ],
-      "cause": {
-        "summary": "Software returned on the cybersecurity bid rather than on a group-wide catalyst. Okta and Tenable are identity and exposure-management names caught in the same attack wave, while Datadog and Dynatrace rose with the software tape on a day the S&P fell 0.84%.",
-        "verdict": "BULLISH Application Software (OPINION), narrowly: security-adjacent names led, and the driver is demand expectation from breaches, not new bookings.",
-        "caveats": "Group attribution is UNVERIFIED beyond the security names. Higher security spend expectations are not the same as signed contracts, and a sector that rallies on attacks can give the gains back when the news cycle turns.",
-        "sources": [
-          "https://www.marketwatch.com/story/cybersecurity-stocks-climb-amid-high-profile-cyberattacks-768bb166",
-          "https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls",
-          "https://finance.yahoo.com/markets/article/ai-threats-send-crowdstrike-okta-and-other-cybersecurity-stocks-higher-191155957.html"
-        ]
-      }
-    },
     {
       "group": "Systems Software",
       "since": "2026-11-27",
       "new_fire": false,
       "members": [
         {
-          "symbol": "CRWD",
-          "pct": 4.9,
-          "sessions": 2,
-          "close": 272.1,
-          "dvol50_M": 2610
-        },
-        {
           "symbol": "CVLT",
-          "pct": 7.3,
+          "pct": 6.8,
           "sessions": 3,
-          "close": 198.36,
-          "dvol50_M": 120
+          "close": 200.12,
+          "dvol50_M": 122
         },
         {
           "symbol": "FTNT",
-          "pct": 6.3,
+          "pct": 5.4,
           "sessions": 3,
-          "close": 214.82,
-          "dvol50_M": 958
+          "close": 213.67,
+          "dvol50_M": 965
         },
         {
           "symbol": "GEN",
-          "pct": 7.1,
-          "sessions": 2,
-          "close": 34.86,
-          "dvol50_M": 242
+          "pct": 6.2,
+          "sessions": 3,
+          "close": 34.59,
+          "dvol50_M": 244
         },
         {
           "symbol": "NTNX",
-          "pct": 4.4,
-          "sessions": 2,
-          "close": 52.41,
-          "dvol50_M": 165
-        },
-        {
-          "symbol": "PANW",
-          "pct": 4.6,
-          "sessions": 2,
-          "close": 522.92,
-          "dvol50_M": 3054
-        },
-        {
-          "symbol": "QLYS",
-          "pct": 7.9,
+          "pct": 5.8,
           "sessions": 3,
-          "close": 256.69,
-          "dvol50_M": 182
+          "close": 53.09,
+          "dvol50_M": 166
         }
       ],
       "cause": {
-        "summary": "Cybersecurity names carried the group: CrowdStrike, Palo Alto Networks, Fortinet, Qualys and Commvault all rose together after the Christmas breach disclosures, with CrowdStrike and Palo Alto adding index points while the S&P fell 0.84%. ",
-        "verdict": "BULLISH Systems Software (OPINION), and the clearest sourced cause on the board this week: a named set of breaches plus a state emergency declaration lifting the whole security complex.",
-        "caveats": "The catalyst is event-driven sentiment, not a change in reported demand. Beneficiaries are the sellers of protection, so the same news is a cost for everyone else. Sustained gains would need either guidance updates or evidence that budgets are being raised.",
+        "summary": "The group continues from Nov 27 on the same verified cause as Dec 30: a run of Christmas-holiday cyberattacks (a Google Cloud testing-environment breach with code copied from two Gemini models, a Wyoming state of emergency after four attacks, plus Mazda and RS Group disclosures) kept a bid under security names while the S&P fell. The membership narrowed on Dec 31: CrowdStrike and Palo Alto Networks dropped out after their own gains faded, leaving Fortinet, Commvault, Gen Digital and Nutanix.",
+        "verdict": "BULLISH Systems Software (OPINION), but weakening. The cause is still the same event-driven demand expectation, and the two largest members leaving the flag is a sign the initial impulse is spent.",
+        "caveats": "Demand expectation from attacks is not booked revenue. The group now rests on smaller names with lower dollar volume, so the signal quality is lower than on Dec 30. What would confirm it: guidance or billings commentary in January. What would falsify it: the remaining members fading next week.",
         "sources": [
           "https://www.marketwatch.com/story/cybersecurity-stocks-climb-amid-high-profile-cyberattacks-768bb166",
           "https://www.benzinga.com/markets/equities/26/12/64512392/stock-market-today-cyber-stocks-add-61-billion-dow-falls",
-          "https://www.tipranks.com/news/article/why-cybersecurity-stocks-okta-crowdstrike-and-palo-alto-are-climbing-wednesday-and-what-wall-street-sees-next"
+          "https://www.cnbc.com/2026/12/29/stock-market-today-live-updates.html"
         ]
       }
     }
